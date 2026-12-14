@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rgyax ru Llyung｜山林與河流之間：宜蘭金岳泰雅土地探究站</title>
+  <meta name="description" content="翰林版五上社會第四單元〈土地的利用與變遷〉宜蘭南澳金岳部落×宜蘭澤敖利泰雅語文化回應互動探究教材網" />
+  <style>
+    :root {
+      --ink: #1e2824;
+      --muted: #52615b;
+      --paper: #fcfaf5;
+      --sand: #f4efe3;
+      --card: #ffffff;
+      --line: #dcd4c3;
+      --forest: #234c3c;
+      --forest-soft: #e6f0eb;
+      --stream: #1d6878;
+      --stream-soft: #e4f1f4;
+      --earth: #9c4a2d;
+      --earth-soft: #f7eae4;
+      --ochre: #b57b24;
+      --ochre-soft: #fbf3e2;
+      --ok: #1f6e4a;
+      --ok-bg: #e7f6ee;
+      --warn: #9b3b24;
+      --warn-bg: #fcece8;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(30, 40, 36, 0.07);
+      --max: 1060px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.72;
+      font-size: 16px;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--forest); color: #fff; padding: 10px 16px; z-index: 1000;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 8px; }
+
+    /* Header & Nav */
+    header.topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(252, 250, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink);
+    }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--forest), var(--stream));
+      display: grid; place-items: center; color: #fff; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.04rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    nav.main-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    nav.main-nav a {
+      text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem;
+      padding: 7px 13px; border-radius: 999px; transition: background .2s, color .2s;
+    }
+    nav.main-nav a:hover { background: var(--sand); }
+    nav.main-nav a[aria-current="page"] { background: var(--forest); color: #fff; }
+    .pill-log {
+      background: var(--ochre-soft); color: #7a4f0f !important; border: 1px solid #e7d1a4;
+    }
+    .pill-log[aria-current="page"] { background: var(--ochre) !important; color: #fff !important; border-color: var(--ochre); }
+
+    /* Main Container */
+    main { max-width: var(--max); margin: 0 auto; padding: 24px 20px 64px; }
+    main:focus { outline: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #f3efe4 0%, #e7f0eb 100%);
+      border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-copy { padding: 30px 30px 28px; display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      font-size: 0.82rem; font-weight: 700; color: var(--forest);
+      background: #fff; border: 1px solid #cfe0d7; border-radius: 999px; padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.25; color: var(--forest); }
+    .hero .atayal-sub { font-size: 1.02rem; font-weight: 700; color: var(--earth); margin: 0 0 12px; }
+    .hero p.lead { margin: 0 0 20px; color: var(--muted); font-size: 1rem; }
+    .hero-media { position: relative; min-height: 270px; background: #dce7e1; }
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in;
+    }
+    .media-caption-badge {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(30, 40, 36, 0.72); color: #fff; font-size: 0.76rem;
+      padding: 4px 10px; border-radius: 999px; pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, .btn {
+      font: inherit; cursor: pointer; border-radius: 12px; padding: 10px 18px;
+      font-weight: 700; border: 1px solid transparent; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform .15s, background .2s, box-shadow .2s;
+    }
+    button:active, .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: #1a3a2d; }
+    .btn-secondary { background: #fff; color: var(--forest); border-color: #b7cbbd; }
+    .btn-secondary:hover { background: var(--forest-soft); }
+    .btn-stream { background: var(--stream); color: #fff; }
+    .btn-stream:hover { background: #15515e; }
+    .btn-earth { background: var(--earth); color: #fff; }
+    .btn-earth:hover { background: #7f3a21; }
+    .btn-sm { padding: 6px 12px; font-size: 0.86rem; border-radius: 9px; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    /* Cards & Sections */
+    .section-block {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .stage-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .tag-engage { background: var(--ochre-soft); color: #84540f; }
+    .tag-focus { background: var(--stream-soft); color: var(--stream); }
+    .tag-org { background: var(--forest-soft); color: var(--forest); }
+    .tag-transfer { background: var(--earth-soft); color: var(--earth); }
+
+    h2 { margin: 0 0 8px; font-size: 1.38rem; color: var(--ink); line-height: 1.35; }
+    h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--forest); }
+
+    /* Vocab Strip */
+    .vocab-box {
+      background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 22px;
+    }
+    .vocab-box summary {
+      font-weight: 800; color: var(--earth); cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .vocab-box summary::-webkit-details-marker { display: none; }
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px; margin-top: 14px;
+    }
+    .vocab-chip {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px;
+    }
+    .vocab-word { font-weight: 800; color: var(--forest); font-size: 1rem; }
+    .vocab-zh { font-size: 0.88rem; color: var(--ink); font-weight: 600; }
+    .vocab-note { font-size: 0.78rem; color: var(--muted); }
+    .t-word {
+      font-weight: 700; color: var(--earth);
+      background: var(--earth-soft); padding: 1px 6px; border-radius: 6px; font-size: 0.94em;
+    }
+
+    /* Route Grid */
+    .route-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .station-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .18s, border-color .2s;
+    }
+    .station-card:hover { transform: translateY(-2px); border-color: var(--forest); }
+    .station-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .station-num { font-size: 0.8rem; font-weight: 800; color: var(--stream); }
+    .status-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--sand); color: var(--muted);
+    }
+    .status-pill.done { background: var(--ok-bg); color: var(--ok); }
+    .station-meta { font-size: 0.84rem; color: var(--muted); margin: 6px 0 14px; }
+
+    /* Knowledge Cards & SVG Figures */
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 12px; }
+    .info-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .info-card .page-ref { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    figure.diagram {
+      margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden;
+    }
+    figure.diagram .diagram-stage {
+      width: 100%; display: block; cursor: zoom-in; background: #f8f6f0;
+    }
+    figure.diagram .diagram-stage img, figure.diagram .diagram-stage svg {
+      width: 100%; height: auto; display: block;
+    }
+    figure.diagram figcaption {
+      padding: 8px 12px; font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid #ede7da; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* SVG Animations */
+    .anim-plate-left, .anim-plate-right, .anim-uplift, .anim-river-path {
+      transition: transform 0.6s ease;
+    }
+    .play-plates .anim-plate-left { animation: plateLeft 2.4s ease-in-out 1; }
+    .play-plates .anim-plate-right { animation: plateRight 2.4s ease-in-out 1; }
+    .play-plates .anim-uplift { animation: mountainRise 2.4s ease-in-out 1; transform-origin: center bottom; }
+
+    /* Erosion Animation */
+    .erosion-layer { opacity: 0; pointer-events: none; }
+    .play-erosion .erosion-layer { animation: erosionShow 2.8s ease-in-out 1 forwards; }
+    .play-erosion .anim-rain { animation: rainFall 0.7s linear 4; }
+    .play-erosion .anim-wind { animation: windBlow 0.9s ease-in-out 3; }
+    .play-erosion .anim-sediment { animation: sedimentSlide 2.2s ease-in 1 forwards; }
+    .play-erosion .anim-uplift { animation: mountainErode 2.8s ease-in-out 1; transform-origin: center bottom; }
+
+    .play-river .anim-river-path {
+      stroke-dasharray: 420; stroke-dashoffset: 420;
+      animation: riverFlow 2.6s ease-out forwards;
+    }
+
+    /* Landslide Animation (不當開發山坡地) */
+    .play-landslide .anim-storm-rain { animation: stormRain 0.55s linear 5; }
+    .play-landslide .anim-debris { animation: debrisSlide 2.2s ease-in forwards; }
+    .play-landslide .anim-hotel { animation: hotelCollapse 2.4s ease-in forwards; transform-origin: 195px 176px; }
+    .play-landslide .anim-flood { animation: floodRise 2.2s ease-out forwards; transform-origin: center bottom; }
+
+    /* Subsidence Animation (超抽地下水與地層下陷) */
+    .play-subsidence .anim-pump-up { animation: pumpUp 0.65s linear 4; }
+    .play-subsidence .anim-water-drop { animation: waterDrop 2.4s ease-out forwards; transform-origin: center bottom; }
+    .play-subsidence .anim-ground-sink { animation: groundSink 2.4s ease-in-out forwards; }
+    .play-subsidence .anim-house-tilt { animation: houseTilt 2.4s ease-in-out forwards; transform-origin: 50px 92px; }
+
+    @keyframes stormRain {
+      0% { transform: translate(0, -12px); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translate(-12px, 28px); opacity: 0.2; }
+    }
+    @keyframes debrisSlide {
+      0% { transform: translate(-36px, -22px); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(42px, 38px); opacity: 1; }
+    }
+    @keyframes hotelCollapse {
+      0%, 28% { transform: rotate(0deg) translate(0, 0); }
+      65% { transform: rotate(16deg) translate(6px, 8px); }
+      100% { transform: rotate(32deg) translate(12px, 16px); }
+    }
+    @keyframes floodRise {
+      0% { transform: scaleY(0.75); }
+      100% { transform: scaleY(1.55); }
+    }
+    @keyframes pumpUp {
+      0% { transform: translateY(14px); opacity: 0.25; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-14px); opacity: 0.25; }
+    }
+    @keyframes waterDrop {
+      0% { transform: scaleY(1); }
+      100% { transform: scaleY(0.45); }
+    }
+    @keyframes groundSink {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(14px); }
+    }
+    @keyframes houseTilt {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(13px) rotate(12deg); }
+    }
+    @keyframes plateLeft {
+      0%, 100% { transform: translateX(0); }
+      45%, 70% { transform: translateX(18px); }
+    }
+    @keyframes plateRight {
+      0%, 100% { transform: translateX(0); }
+      45%, 70% { transform: translateX(-18px); }
+    }
+    @keyframes mountainRise {
+      0%, 100% { transform: scaleY(1); }
+      50%, 75% { transform: scaleY(1.22); }
+    }
+    @keyframes erosionShow {
+      0% { opacity: 0; }
+      12%, 85% { opacity: 1; }
+      100% { opacity: 0.92; }
+    }
+    @keyframes rainFall {
+      0% { transform: translate(0, -14px); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translate(-10px, 28px); opacity: 0.2; }
+    }
+    @keyframes windBlow {
+      0%, 100% { transform: translateX(-8px); opacity: 0.5; }
+      50% { transform: translateX(14px); opacity: 1; }
+    }
+    @keyframes sedimentSlide {
+      0% { transform: translate(0, 0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(-52px, 74px); opacity: 0.95; }
+    }
+    @keyframes mountainErode {
+      0% { transform: scaleY(1.08); }
+      55%, 100% { transform: scaleY(0.92); }
+    }
+    @keyframes riverFlow {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes wandSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      40% { transform: rotate(-20deg) scale(1.25); }
+      75% { transform: rotate(18deg) scale(1.15); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .wand-active { display: inline-block; animation: wandSpin .7s ease; }
+
+    /* Interactive Question Controls */
+    .q-box {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #fff; border: 1px solid var(--line); border-radius: 11px;
+      padding: 10px 12px; cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .opt-item:hover { border-color: var(--stream); background: #fafdfe; }
+    .opt-item input { margin-top: 4px; accent-color: var(--forest); flex-shrink: 0; }
+    .opt-fb { margin-top: 6px; font-size: 0.88rem; padding: 6px 10px; border-radius: 8px; }
+    .fb {
+      margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600;
+    }
+    .fb.ok, .opt-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #b8dfc9; }
+    .fb.warn, .opt-fb.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #ecc0b6; }
+    .fb.info { background: var(--stream-soft); color: var(--stream); border: 1px solid #b8d8e0; }
+
+    /* Matching Table */
+    .match-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .match-table th, .match-table td {
+      border: 1px solid var(--line); padding: 11px 12px; text-align: left; vertical-align: top;
+    }
+    .match-table th { background: var(--sand); font-weight: 800; color: var(--forest); }
+    .match-table select {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid #bfc7c1;
+      font: inherit; background: #fff;
+    }
+    .page-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 800;
+      color: var(--stream); background: var(--stream-soft);
+      border: 1px solid #bfd9df; border-radius: 6px; padding: 1px 7px; margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Teacher Prep Structured Styles */
+    .teacher-hero {
+      background: linear-gradient(135deg, #edf4ee 0%, #e4eee8 100%);
+      border: 1px solid #cddcd2; border-radius: 18px; padding: 26px 28px; margin-bottom: 22px;
+    }
+    .teacher-eyebrow {
+      font-size: 0.85rem; font-weight: 800; color: var(--earth); margin-bottom: 6px;
+    }
+    .teacher-hero h1 {
+      margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--forest); line-height: 1.25;
+    }
+    .teacher-table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 0.94rem; }
+    .teacher-table th, .teacher-table td {
+      border-bottom: 1px solid #e4dfd2; padding: 12px 14px; text-align: left; vertical-align: top;
+    }
+    .teacher-table thead th {
+      background: #e9f0ec; color: var(--forest); font-weight: 800; border-top: 1px solid #d2dfd7;
+    }
+    .teacher-table tbody tr:last-child td { border-bottom: none; }
+    .teacher-callout {
+      background: #f2f5f2; border: 1px solid #d9e3dc; border-radius: 12px;
+      padding: 14px 16px; margin-top: 14px; font-size: 0.93rem;
+    }
+    .teacher-callout strong { display: block; color: var(--forest); margin-bottom: 4px; }
+    .teacher-footnote {
+      font-size: 0.82rem; color: var(--muted); margin-top: 12px; line-height: 1.6;
+    }
+    .teacher-footnote a { color: var(--stream); font-weight: 600; }
+
+    /* Station 4 Proposal */
+    .evidence-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    .ev-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+    }
+    .ev-badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 800;
+      background: var(--stream); color: #fff; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+    }
+    .stake-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    .stake-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+    }
+    .stake-card summary { font-weight: 700; cursor: pointer; color: var(--forest); }
+    textarea, input[type="text"], select.form-select {
+      width: 100%; padding: 10px 12px; border: 1px solid #c3cbbd; border-radius: 10px;
+      font: inherit; background: #fff; color: var(--ink);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .field-group { margin-bottom: 14px; }
+    .field-group label.field-label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .char-hint { font-size: 0.8rem; color: var(--muted); text-align: right; margin-top: 3px; }
+
+    /* Extension 3-Column Vernacular Architecture */
+    .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    .arch-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+    }
+
+    /* Quiz Stimulus Box (圖/表/閱讀素養材料) */
+    .quiz-stimulus {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .quiz-stimulus svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .quiz-reading {
+      background: #f8f5ec; border-left: 4px solid var(--earth);
+      padding: 12px 15px; border-radius: 0 10px 10px 0; font-size: 0.94rem; line-height: 1.75;
+    }
+    .quiz-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .quiz-table th, .quiz-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    .quiz-table th { background: #e9f0ec; color: var(--forest); font-weight: 800; }
+    /* Progress Bar */
+    progress {
+      width: 100%; height: 12px; border-radius: 999px; overflow: hidden; accent-color: var(--forest);
+    }
+
+    /* Dialog Lightbox */
+    dialog.lightbox {
+      max-width: min(920px, 94vw); width: 100%; border: none; border-radius: 18px;
+      padding: 0; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); background: #fff;
+    }
+    dialog.lightbox::backdrop { background: rgba(15, 22, 19, 0.68); }
+    .lb-head {
+      padding: 12px 18px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .lb-body { padding: 16px; background: #f8f6f0; text-align: center; }
+    .lb-body img, .lb-body svg { max-width: 100%; max-height: 70vh; height: auto; border-radius: 10px; }
+    .lb-cap { padding: 12px 18px 16px; font-size: 0.92rem; color: var(--muted); }
+
+    /* Certificate Print View */
+    .cert-box {
+      border: 4px double var(--forest); border-radius: 16px; padding: 28px;
+      background: linear-gradient(135deg, #fffdf8 0%, #f4f7f2 100%);
+      text-align: center; margin-top: 16px;
+    }
+    .cert-title { font-size: 1.7rem; font-weight: 900; color: var(--forest); margin: 6px 0; }
+    .cert-name {
+      font-size: 1.5rem; font-weight: 800; color: var(--earth);
+      border-bottom: 2px solid var(--ochre); display: inline-block; padding: 2px 24px; margin: 10px 0;
+    }
+
+    /* Print Rules */
+    @page { size: A4 landscape; margin: 12mm; }
+    @media print {
+      header.topbar, .no-print, footer.site-footer { display: none !important; }
+      body { background: #fff; }
+      main { max-width: 100%; padding: 0; }
+      .section-block { border: none; box-shadow: none; padding: 0; }
+      .cert-box { page-break-inside: avoid; border-width: 5px; padding: 36px; }
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--line); background: var(--sand);
+      padding: 20px; text-align: center; font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* Responsive (優化小型平板單欄大圖閱讀) */
+    @media (max-width: 960px) {
+      .cards-grid, .arch-grid, .evidence-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .route-grid, .evidence-grid, .stake-grid, .arch-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要內容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19l6-11 5 8 3-4 4 7H3z"/>
+            <path d="M2 22c4-2 8 2 12 0s6-2 8 0"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Rgyax ru Llyung｜山林與河流之間</div>
+          <div class="brand-sub">宜蘭金岳泰雅土地探究站 · 五上社會第四單元</div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#home" data-nav="home">探究地圖</a>
+        <a href="#quiz" data-nav="quiz">單元檢核</a>
+        <a href="#teacher" data-nav="teacher">教師備課</a>
+        <a href="#log" data-nav="log" class="pill-log" id="nav-log-pill">我的紀錄 0/4</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div>Rgyax ru Llyung｜山林與河流之間：宜蘭南澳金岳部落泰雅土地探究站（對應翰林版五上社會第四單元 p.76–95）</div>
+    <div>Lokah su! 本教材融入宜蘭金岳部落（鹿皮溪 Ropwe、流興社 Ryohen／老武塔 Buta 脈絡）與族語E樂園「宜蘭澤敖利泰雅語」，單機離線即可使用。</div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="lb-head">
+      <strong id="lb-title">放大檢視</strong>
+      <button type="button" class="btn-secondary btn-sm" id="lb-close">關閉</button>
+    </div>
+    <div class="lb-body" id="lb-body"></div>
+    <div class="lb-cap" id="lb-cap"></div>
+  </dialog>
+
+  <script>
+  (() => {
+    /* ============================================================
+       1. 宜蘭澤敖利泰雅語詞彙表（依族語E樂園 klokah.iformosa.com.tw 校對）
+       ============================================================ */
+    const VOCAB = [
+      { word: "Lokah su!", zh: "你好！加油！", note: "課堂問候與彼此鼓勵的溫暖招呼語" },
+      { word: "Mhway su balay!", zh: "非常謝謝你！", note: "感謝 uba、uya、夥伴與大自然的回饋語" },
+      { word: "rgyax / rrgyax", zh: "山／山林", note: "環繞金岳部落、河川發源的山脈" },
+      { word: "khoni", zh: "森林", note: "祖先守護、涵養溪流水源的茂密山林" },
+      { word: "gong", zh: "溪流、小溪", note: "流經部落旁的清澈溪流（如鹿皮溪 Ropwe）" },
+      { word: "llyung", zh: "河、河流", note: "匯流奔向太平洋的大河（如南澳北溪）" },
+      { word: "’sya", zh: "水", note: "潔淨珍貴的生命水源（’sya llyung 河水）" },
+      { word: "uraw", zh: "土地、泥土", note: "滋養小米、作物與部落家園的大地" },
+      { word: "btunux", zh: "石頭、岩石", note: "溪谷巨石與山林地景的組成" },
+      { word: "alang", zh: "部落、村莊", note: "我們的家園——宜蘭南澳金岳部落" },
+      { word: "bcilung", zh: "海", note: "南澳東方遼闊的太平洋（海洋 bcilung mtux ’sya）" },
+      { word: "wagi", zh: "太陽、陽光", note: "照耀山林與農作的溫暖陽光" },
+      { word: "’cyux", zh: "魚、魚類", note: "清澈鹿皮溪裡珍貴的苦花魚生態指標" },
+      { word: "uba / uya", zh: "祖父（阿公）／祖母（阿嬤）", note: "傳承流興社、老武塔故事與山林智慧的長輩" },
+      { word: "sali / khu", zh: "房子（家）／穀倉", note: "金岳文化園區呈現的傳統家屋與高腳穀倉" },
+      { word: "Gaga", zh: "祖訓與生活規範", note: "泰雅族人與土地、溪流、族人共生的準則" }
+    ];
+
+    /* ============================================================
+       2. 程式化 SVG 教學圖解系統（零外部圖檔相依＋動態效果）
+       ============================================================ */
+    const SVG_DIAGRAMS = {
+      plates(mode = "") {
+        const cls = mode === "plates" ? "play-plates" : (mode === "erosion" ? "play-erosion" : "");
+        return `
+        <svg viewBox="0 0 640 320" class="${cls}" role="img" aria-label="菲律賓海板塊與歐亞板塊相互擠壓形成臺灣島，以及風雨河水侵蝕作用示意圖">
+          <rect width="640" height="320" fill="#eef6f8"/>
+          <rect y="200" width="640" height="120" fill="#9bc7d4"/>
+          <g class="anim-plate-left">
+            <path d="M0 215 L270 215 L295 320 L0 320 Z" fill="#c9a57b" stroke="#8a6740" stroke-width="2"/>
+            <text x="45" y="260" font-size="18" font-weight="700" fill="#3e2d18">歐亞板塊</text>
+            <path d="M165 253 L235 253" stroke="#9c4a2d" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="235,244 252,253 235,262" fill="#9c4a2d"/>
+          </g>
+          <g class="anim-plate-right">
+            <path d="M350 215 L640 215 L640 320 L325 320 Z" fill="#b38867" stroke="#6f4f37" stroke-width="2"/>
+            <text x="455" y="260" font-size="18" font-weight="700" fill="#fff">菲律賓海板塊</text>
+            <path d="M445 253 L375 253" stroke="#9c4a2d" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="375,244 358,253 375,262" fill="#9c4a2d"/>
+          </g>
+          <!-- Original height ghost outline visible during erosion -->
+          <g class="erosion-layer">
+            <polygon points="208,215 278,68 344,215" fill="none" stroke="#9c4a2d" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="122" y="92" font-size="12.5" font-weight="700" fill="#9c4a2d">原本隆起高度</text>
+          </g>
+          <g class="anim-uplift">
+            <!-- 中央山脈 -->
+            <polygon points="208,215 278,78 344,215" fill="#3f7a58" stroke="#234c3c" stroke-width="2.5"/>
+            <!-- 兩山之間狹長的花東縱谷平原 -->
+            <polygon points="338,215 346,200 398,200 406,215" fill="#c7d89c" stroke="#5b7a48" stroke-width="2"/>
+            <!-- 海岸山脈 -->
+            <polygon points="398,215 446,120 494,215" fill="#5b936d" stroke="#234c3c" stroke-width="2.2"/>
+            <!-- 隆起箭頭 -->
+            <path d="M278 78 L278 42" stroke="#9c4a2d" stroke-width="4" stroke-dasharray="6 4"/>
+            <polygon points="270,48 278,32 286,48" fill="#9c4a2d"/>
+            <text x="236" y="66" font-size="14.5" font-weight="800" fill="#234c3c">中央山脈</text>
+            <text x="418" y="108" font-size="14" font-weight="800" fill="#234c3c">海岸山脈</text>
+            <!-- 花東縱谷平原清楚標示與引線 -->
+            <line x1="372" y1="200" x2="372" y2="156" stroke="#7a4f0f" stroke-width="2" stroke-dasharray="3 3"/>
+            <rect x="316" y="132" width="112" height="24" rx="6" fill="#fffdf6" stroke="#b57b24" stroke-width="1.5"/>
+            <text x="323" y="149" font-size="12.5" font-weight="800" fill="#7a4f0f">花東縱谷平原</text>
+          </g>
+          <!-- Erosion visual layer: wind, rain, river runoff & eroded sediment -->
+          <g class="erosion-layer">
+            <g class="anim-wind" stroke="#1d6878" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M130 62 Q165 54 195 62"/>
+              <path d="M115 76 Q155 68 188 76"/>
+            </g>
+            <text x="115" y="52" font-size="12.5" font-weight="800" fill="#1d6878">風力吹蝕</text>
+            <g class="anim-rain" stroke="#2980b9" stroke-width="2.6" stroke-linecap="round">
+              <line x1="278" y1="48" x2="270" y2="70"/>
+              <line x1="304" y1="42" x2="296" y2="64"/>
+              <line x1="332" y1="48" x2="324" y2="70"/>
+              <line x1="362" y1="58" x2="354" y2="80"/>
+              <line x1="392" y1="64" x2="384" y2="86"/>
+            </g>
+            <text x="398" y="64" font-size="12.5" font-weight="800" fill="#1d6878">雨水與河水沖刷</text>
+            <g class="anim-sediment" fill="#8a5a32">
+              <circle cx="294" cy="112" r="4.5"/>
+              <circle cx="284" cy="126" r="4"/>
+              <circle cx="274" cy="142" r="5"/>
+              <circle cx="264" cy="156" r="3.8"/>
+            </g>
+            <rect x="20" y="286" width="600" height="26" rx="7" fill="#fff8eb" stroke="#e2b455"/>
+            <text x="32" y="304" font-size="12.5" font-weight="700" fill="#84540f">侵蝕作用：風、雨水、河水與海浪不斷沖刷地表、帶走泥沙，因此山脈不會無止盡升高！（課本 p.79）</text>
+          </g>
+          <text x="20" y="28" font-size="14.5" font-weight="700" fill="#1d6878">約 600 萬年前板塊推擠浮出海面，至今仍同時受到「隆起」與「侵蝕」影響（課本 p.78–79）</text>
+        </svg>`;
+      },
+      riverProfile(mode = "") {
+        const cls = mode ? "play-river" : "";
+        return `
+        <svg viewBox="0 0 640 310" class="${cls}" role="img" aria-label="順著溪流從上游山地流經中游丘陵台地到下游盆地平原入海示意圖">
+          <rect width="640" height="310" fill="#f5f9f6"/>
+          <!-- Landform layers -->
+          <path d="M0 265 L0 85 L75 45 L145 110 L215 148 L295 135 L335 170 L415 198 L535 215 L560 225 L640 225 L640 310 L0 310 Z" fill="#dce8d5" stroke="#6f8f6b" stroke-width="2"/>
+          <!-- Mountain -->
+          <polygon points="10,160 75,45 145,145" fill="#2f664b"/>
+          <polygon points="95,155 150,90 210,165" fill="#467f5f"/>
+          <!-- Hill & Tableland -->
+          <path d="M180 175 Q225 135 268 175 Z" fill="#7aa66e"/>
+          <polygon points="265,175 282,135 348,135 362,175" fill="#b49e6b"/>
+          <!-- Basin & Plain -->
+          <path d="M360 175 Q395 210 432 182 L448 205 L350 205 Z" fill="#9bb87c"/>
+          <rect x="435" y="202" width="120" height="35" fill="#c7d89c"/>
+          <!-- Sea -->
+          <rect x="545" y="218" width="95" height="92" fill="#4f9db2"/>
+          <!-- River flowing -->
+          <path class="anim-river-path" d="M88 85 C135 128, 175 162, 235 178 C305 195, 368 206, 448 214 C495 219, 535 224, 588 232"
+            fill="none" stroke="#1b829e" stroke-width="8" stroke-linecap="round"/>
+          <!-- Labels -->
+          <g font-size="13" font-weight="700" fill="#1e2824">
+            <text x="38" y="36" fill="#234c3c">山地 rgyax</text>
+            <text x="48" y="252" fill="#1d6878">▲ 河川上游（坡度大、水流急）</text>
+            <text x="200" y="130">丘陵</text>
+            <text x="296" y="128">台地</text>
+            <text x="242" y="252" fill="#1d6878">▲ 河川中游</text>
+            <text x="380" y="176">盆地</text>
+            <text x="478" y="195">平原</text>
+            <text x="420" y="252" fill="#1d6878">▲ 河川下游</text>
+            <text x="562" y="210" fill="#15515e">海洋 bcilung</text>
+          </g>
+          <!-- Legend bar -->
+          <rect x="16" y="272" width="608" height="28" rx="8" fill="#fff" stroke="#dcd4c3"/>
+          <text x="28" y="291" font-size="12.5" font-weight="700" fill="#52615b">圖例：綠深→淺＝地勢由高到低 ｜ 藍線＝gong 溪流／llyung 河流方向 ｜ 課本 p.80</text>
+        </svg>`;
+      },
+      mountainCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="山地地形 rgyax、河川發源地與太平山林業轉型永續經營示意圖">
+          <rect width="600" height="280" fill="#ebf4f1"/>
+          <!-- Distant misty peaks -->
+          <polygon points="0,245 95,88 195,245" fill="#63937a"/>
+          <polygon points="370,245 485,80 600,245" fill="#528269"/>
+          <!-- Main steep mountains (rgyax) -->
+          <polygon points="90,245 235,58 375,245" fill="#2d6349" stroke="#1e4432" stroke-width="2.5"/>
+          <polygon points="275,245 395,92 520,245" fill="#3f7a5b" stroke="#1e4432" stroke-width="2"/>
+          <!-- Stream originating from mountain valley (gong) -->
+          <path d="M250 142 Q272 182 260 218 T275 268" fill="none" stroke="#3aa0ba" stroke-width="9" stroke-linecap="round"/>
+          <path d="M250 142 Q272 182 260 218 T275 268" fill="none" stroke="#c8eff8" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <!-- Forest trees on slopes -->
+          <g fill="#1c4733">
+            <polygon points="155,185 168,155 181,185"/>
+            <polygon points="182,195 196,162 210,195"/>
+            <polygon points="335,192 348,162 361,192"/>
+            <polygon points="365,202 379,170 393,202"/>
+          </g>
+          <!-- Labels -->
+          <rect x="20" y="16" width="560" height="38" rx="10" fill="#fff" stroke="#bed8c8"/>
+          <text x="36" y="41" font-size="18" font-weight="800" fill="#234c3c">山地 rgyax：地勢高聳陡峭、河川發源地（太平山）</text>
+          <rect x="24" y="198" width="176" height="30" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
+          <text x="34" y="218" font-size="14" font-weight="800" fill="#234c3c">高聳森林涵養水源</text>
+          <rect x="305" y="198" width="275" height="30" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
+          <text x="315" y="218" font-size="14" font-weight="800" fill="#1d6878">溪流 gong 發源於此往下奔流</text>
+          <rect x="20" y="238" width="560" height="32" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+          <text x="36" y="259" font-size="14.5" font-weight="700" fill="#7a4f0f">早期林場伐木 → 民國 80 年禁伐 → 轉型森林遊樂區＆呼應 Gaga 永續</text>
+        </svg>`;
+      },
+      hillCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="丘陵地形與新竹北埔階梯茶園示意圖">
+          <rect width="600" height="280" fill="#eef6ee"/>
+          <!-- Soft rolling hills -->
+          <path d="M0 245 Q135 88 285 188 Q420 105 600 215 L600 280 L0 280 Z" fill="#6f9f64" stroke="#3f6e3a" stroke-width="2.5"/>
+          <!-- Terraced tea rows -->
+          <path d="M46 218 Q138 148 238 205" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M70 192 Q140 132 216 184" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M98 168 Q144 124 194 162" stroke="#dff0d5" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- House on gentle slope -->
+          <rect x="385" y="156" width="52" height="34" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>
+          <polygon points="376,158 411,132 446,158" fill="#b85d3b"/>
+          <!-- Drainage arrows -->
+          <path d="M210 155 L262 185" stroke="#1d6878" stroke-width="3.5" stroke-dasharray="6 4"/>
+          <polygon points="260,177 272,190 254,191" fill="#1d6878"/>
+          <rect x="20" y="18" width="560" height="38" rx="10" fill="#fff" stroke="#c8d9c4"/>
+          <text x="36" y="43" font-size="18" font-weight="800" fill="#234c3c">丘陵：地勢低緩起伏、排水良好（新竹北埔竹東丘陵）</text>
+          <rect x="285" y="218" width="295" height="44" rx="10" fill="#fffdf6" stroke="#b7cbbd"/>
+          <text x="300" y="245" font-size="15" font-weight="700" fill="#52615b">緩坡闢階梯茶園 → 轉型茶文化體驗</text>
+        </svg>`;
+      },
+      tablelandCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="台地立體地形剖面：高起平頂、低處河谷不易引水與桃園埤塘儲水示意圖">
+          <rect width="600" height="280" fill="#f8f4ea"/>
+          <!-- Surrounding lower ground & river valley at bottom -->
+          <rect x="0" y="212" width="600" height="68" fill="#d5e3c6"/>
+          <!-- Lower river flowing far below tableland -->
+          <path d="M0 236 Q48 228 92 238 L92 254 Q48 246 0 252 Z" fill="#4f9db2"/>
+          <text x="10" y="270" font-size="13.5" font-weight="800" fill="#1d6878">河谷在低處，引水不易</text>
+          <!-- 3D Elevated Tableland (steep cliff sides + wide flat top) -->
+          <polygon points="82,228 132,126 472,126 522,228" fill="#b99b63" stroke="#7d6436" stroke-width="2.5"/>
+          <polygon points="132,126 164,98 440,98 472,126" fill="#9bc26b" stroke="#5b7a48" stroke-width="2.5"/>
+          <!-- Height difference double arrow on right -->
+          <line x1="542" y1="102" x2="542" y2="222" stroke="#9c4a2d" stroke-width="3"/>
+          <polygon points="535,110 542,96 549,110" fill="#9c4a2d"/>
+          <polygon points="535,214 542,228 549,214" fill="#9c4a2d"/>
+          <text x="514" y="168" font-size="13.5" font-weight="800" fill="#9c4a2d">地勢高起</text>
+          <!-- Rain falling onto flat top -->
+          <g stroke="#2980b9" stroke-width="2.8" stroke-linecap="round">
+            <line x1="258" y1="62" x2="250" y2="88"/>
+            <line x1="292" y1="58" x2="284" y2="84"/>
+            <line x1="326" y1="62" x2="318" y2="88"/>
+          </g>
+          <!-- Multiple Ponds (埤塘) on the flat top -->
+          <ellipse cx="290" cy="113" rx="68" ry="11" fill="#3a92ad" stroke="#1d6878" stroke-width="2"/>
+          <ellipse cx="195" cy="114" rx="26" ry="7" fill="#4fa8c2" stroke="#1d6878" stroke-width="1.5"/>
+          <text x="258" y="117" font-size="13.5" font-weight="800" fill="#fff">埤塘儲水</text>
+          <text x="366" y="117" font-size="13.5" font-weight="800" fill="#234c3c">頂部平坦農田</text>
+          <!-- Title & bottom takeaway -->
+          <rect x="20" y="14" width="560" height="36" rx="10" fill="#fff" stroke="#dfd2b4"/>
+          <text x="36" y="38" font-size="18" font-weight="800" fill="#7a4f0f">台地：四周陡坡高起、頂部平坦（桃園千塘之鄉）</text>
+          <rect x="195" y="236" width="385" height="34" rx="9" fill="#fffdf6" stroke="#dfd2b4"/>
+          <text x="208" y="258" font-size="14.5" font-weight="700" fill="#52615b">挖埤塘儲雨水灌溉 → 今日轉型保護生態與文化</text>
+        </svg>`;
+      },
+      basinCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="盆地地形與臺北盆地淡水河及捷運示意圖">
+          <rect width="600" height="280" fill="#edf5f8"/>
+          <!-- Surrounding mountains & flat basin floor -->
+          <path d="M0 245 L0 102 L95 102 L158 192 L442 192 L505 102 L600 102 L600 245 Z" fill="#88a885" stroke="#4f6d5a" stroke-width="2.5"/>
+          <rect x="150" y="192" width="300" height="53" fill="#d9e5d1"/>
+          <!-- River (淡水河) -->
+          <rect x="170" y="218" width="260" height="18" rx="8" fill="#4f9db2"/>
+          <text x="266" y="232" font-size="13.5" font-weight="800" fill="#fff">淡水河</text>
+          <!-- City buildings -->
+          <rect x="190" y="138" width="32" height="54" fill="#547a88"/>
+          <rect x="230" y="120" width="36" height="72" fill="#3a5e6d"/>
+          <rect x="274" y="148" width="28" height="44" fill="#6b8f9c"/>
+          <!-- Elevated MRT train -->
+          <rect x="315" y="156" width="112" height="22" rx="7" fill="#234c3c"/>
+          <rect x="326" y="162" width="18" height="9" rx="2" fill="#dff0f5"/>
+          <rect x="352" y="162" width="18" height="9" rx="2" fill="#dff0f5"/>
+          <rect x="378" y="162" width="18" height="9" rx="2" fill="#dff0f5"/>
+          <text x="326" y="148" font-size="14.5" font-weight="800" fill="#234c3c">捷運大眾運輸</text>
+          <text x="16" y="92" font-size="14" font-weight="700" fill="#234c3c">四周高</text>
+          <text x="530" y="92" font-size="14" font-weight="700" fill="#234c3c">四周高</text>
+          <rect x="20" y="18" width="560" height="38" rx="10" fill="#fff" stroke="#bfd6dd"/>
+          <text x="36" y="43" font-size="18" font-weight="800" fill="#1d6878">盆地：四周高、中間低平（臺北盆地）</text>
+          <rect x="96" y="246" width="408" height="28" rx="8" fill="#fffdf6" stroke="#bfd6dd"/>
+          <text x="112" y="265" font-size="14.5" font-weight="700" fill="#52615b">早期河運形成市街 → 建捷運改善壅塞與空汙</text>
+        </svg>`;
+      },
+      plainCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="平原地形與屏東平原熱帶水果農業示意圖">
+          <rect width="600" height="280" fill="#f3f8ea"/>
+          <!-- Wide flat plain & irrigation canal -->
+          <rect x="0" y="165" width="600" height="115" fill="#b7d484"/>
+          <path d="M0 220 Q200 205 400 222 T600 215 L600 240 Q400 248 200 232 T0 245 Z" fill="#4f9db2"/>
+          <text x="24" y="238" font-size="14" font-weight="800" fill="#fff">充足水源灌溉</text>
+          <!-- Early sugarcane -->
+          <g stroke="#4f7c3c" stroke-width="5" stroke-linecap="round">
+            <line x1="78" y1="185" x2="78" y2="112"/>
+            <line x1="98" y1="185" x2="98" y2="108"/>
+            <line x1="118" y1="185" x2="118" y2="115"/>
+          </g>
+          <text x="58" y="100" font-size="14.5" font-weight="800" fill="#3f6e3a">早期：稻米、甘蔗</text>
+          <!-- Transition arrow -->
+          <path d="M185 148 L248 148" stroke="#9c4a2d" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="246,138 265,148 246,158" fill="#9c4a2d"/>
+          <!-- Tropical wax apples (蓮霧) & Expo -->
+          <circle cx="315" cy="148" r="18" fill="#d9534f"/><path d="M315 130 L322 120" stroke="#3f6e3a" stroke-width="4"/>
+          <circle cx="362" cy="142" r="18" fill="#c93b37"/><path d="M362 124 L369 114" stroke="#3f6e3a" stroke-width="4"/>
+          <text x="284" y="102" font-size="14.5" font-weight="800" fill="#9c4a2d">轉型：蓮霧等熱帶水果</text>
+          <rect x="438" y="122" width="136" height="62" rx="10" fill="#fffdf6" stroke="#b7cbbd" stroke-width="2"/>
+          <text x="454" y="148" font-size="15" font-weight="800" fill="#234c3c">熱帶農業博覽會</text>
+          <text x="454" y="170" font-size="13.5" fill="#52615b">結合觀光與創新</text>
+          <rect x="20" y="18" width="560" height="38" rx="10" fill="#fff" stroke="#cdd9b8"/>
+          <text x="36" y="43" font-size="18" font-weight="800" fill="#2f664b">平原：地勢平坦、水源充足（屏東平原）</text>
+        </svg>`;
+      },
+      westCoastCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="西部平緩沙岸、沙洲、潟湖與蚵架魚塭示意圖">
+          <rect width="600" height="280" fill="#eef6f8"/>
+          <!-- Flat coastal land & fish ponds -->
+          <rect x="0" y="152" width="195" height="128" fill="#d9c698"/>
+          <rect x="20" y="172" width="70" height="36" rx="5" fill="#5da8bd" stroke="#1d6878" stroke-width="2"/>
+          <rect x="102" y="172" width="70" height="36" rx="5" fill="#5da8bd" stroke="#1d6878" stroke-width="2"/>
+          <text x="56" y="226" font-size="14.5" font-weight="800" fill="#5e491f">平緩沙岸與魚塭</text>
+          <!-- Sea & Lagoon (潟湖) -->
+          <rect x="195" y="164" width="405" height="116" fill="#4f9db2"/>
+          <!-- Oyster racks inside lagoon -->
+          <g stroke="#7a542e" stroke-width="3">
+            <line x1="235" y1="184" x2="340" y2="184"/>
+            <line x1="245" y1="176" x2="245" y2="202"/>
+            <line x1="285" y1="176" x2="285" y2="202"/>
+            <line x1="325" y1="176" x2="325" y2="202"/>
+          </g>
+          <text x="236" y="224" font-size="15" font-weight="800" fill="#fff">潟湖（鹹淡水養蚵）</text>
+          <!-- Sandbar (沙洲) -->
+          <path d="M398 164 Q445 142 492 164 L506 184 L384 184 Z" fill="#e6cf98" stroke="#9e8248" stroke-width="2"/>
+          <text x="424" y="174" font-size="14.5" font-weight="800" fill="#6b5424">沙洲</text>
+          <!-- Outer sea waves -->
+          <path d="M518 194 Q542 184 568 194" stroke="#d8f1f8" stroke-width="3" fill="none"/>
+          <text x="518" y="224" font-size="14.5" font-weight="800" fill="#d8f1f8">外海</text>
+          <!-- Title & takeaway -->
+          <rect x="20" y="16" width="560" height="38" rx="10" fill="#fff" stroke="#c3dce3"/>
+          <text x="36" y="41" font-size="18" font-weight="800" fill="#1d6878">西部海岸：平緩沙岸、沙洲與潟湖（臺南七股、北門）</text>
+          <rect x="20" y="238" width="560" height="30" rx="8" fill="#fffdf6" stroke="#c3dce3"/>
+          <text x="36" y="258" font-size="14.5" font-weight="700" fill="#52615b">河川出海口堆積形成沙洲潟湖 → 適合製鹽、魚塭與牡蠣養殖</text>
+        </svg>`;
+      },
+      northCoastCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="北部曲折海岸、岬角、避風海灣漁港與野柳奇岩示意圖">
+          <rect width="600" height="280" fill="#4f95b0"/>
+          <!-- Sea waves outside -->
+          <path d="M380 95 Q420 82 460 95 T540 95" stroke="#bfe3f0" stroke-width="3" fill="none"/>
+          <path d="M410 128 Q450 116 490 128" stroke="#bfe3f0" stroke-width="3" fill="none"/>
+          <!-- Curved headland (岬角) & sheltered bay (海灣) -->
+          <path d="M0 64 L320 64 L365 112 L275 118 Q210 132 238 175 Q266 205 385 182 L435 215 L350 236 L0 236 Z" fill="#829973" stroke="#475e3c" stroke-width="2.5"/>
+          <!-- Fishing boat sheltered inside bay -->
+          <polygon points="278,158 334,158 324,172 288,172" fill="#fff" stroke="#234c3c" stroke-width="2"/>
+          <rect x="298" y="144" width="16" height="14" fill="#d9534f"/>
+          <!-- Weird rock (野柳女王頭意象) -->
+          <ellipse cx="388" cy="196" rx="14" ry="8" fill="#c9a57b" stroke="#7d5c38" stroke-width="2"/>
+          <rect x="382" y="176" width="12" height="16" fill="#c9a57b"/>
+          <circle cx="388" cy="169" r="11" fill="#c9a57b" stroke="#7d5c38" stroke-width="2"/>
+          <!-- Labels -->
+          <rect x="368" y="138" width="120" height="26" rx="7" fill="#fffdf6" stroke="#7d5c38"/>
+          <text x="378" y="156" font-size="13.5" font-weight="800" fill="#7a4f0f">岬角（野柳奇岩）</text>
+          <rect x="24" y="132" width="184" height="52" rx="9" fill="#fffdf6" stroke="#1d6878"/>
+          <text x="36" y="154" font-size="14.5" font-weight="800" fill="#1d6878">凹進處：海灣</text>
+          <text x="36" y="175" font-size="13.5" font-weight="700" fill="#52615b">擋風避浪 → 深澳漁港</text>
+          <!-- Title & takeaway -->
+          <rect x="20" y="16" width="560" height="38" rx="10" fill="#fff" stroke="#c0d3dc"/>
+          <text x="36" y="41" font-size="18" font-weight="800" fill="#1d6878">北部海岸：曲折岬灣地形（深澳漁港、野柳地質公園）</text>
+          <rect x="20" y="240" width="560" height="30" rx="8" fill="#fffdf6" stroke="#c0d3dc"/>
+          <text x="36" y="260" font-size="14.5" font-weight="700" fill="#52615b">突出處為岬角、凹進處為海灣 → 利於天然良港、漁業與地質觀光</text>
+        </svg>`;
+      },
+      eastCoastCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="東部清水斷崖、山海公路鐵路與豐濱海階梯田示意圖">
+          <rect width="600" height="280" fill="#eaf3f6"/>
+          <!-- Pacific Ocean -->
+          <rect x="265" y="176" width="335" height="104" fill="#3a819e"/>
+          <path d="M350 206 Q390 196 430 206 T510 206" stroke="#bce3f2" stroke-width="3" fill="none"/>
+          <text x="455" y="232" font-size="16" font-weight="800" fill="#fff">太平洋</text>
+          <!-- Steep cliff (清水斷崖) -->
+          <polygon points="0,240 0,68 188,76 238,162 292,240" fill="#466953" stroke="#234c3c" stroke-width="2.5"/>
+          <!-- Highway & railway cut along cliff -->
+          <rect x="205" y="150" width="54" height="14" rx="3" fill="#e2b455" stroke="#7a4f0f" stroke-width="1.5"/>
+          <text x="268" y="162" font-size="14" font-weight="800" fill="#7a4f0f">沿崖建公路與鐵路</text>
+          <!-- Coastal terraces (豐濱梯田) -->
+          <polygon points="18,175 130,175 148,195 18,195" fill="#89b86c" stroke="#3f6e3a" stroke-width="1.5"/>
+          <polygon points="18,195 148,195 166,215 18,215" fill="#9bc77e" stroke="#3f6e3a" stroke-width="1.5"/>
+          <polygon points="18,215 166,215 184,235 18,235" fill="#add690" stroke="#3f6e3a" stroke-width="1.5"/>
+          <text x="26" y="166" font-size="14.5" font-weight="800" fill="#fff">花蓮豐濱：海階梯田</text>
+          <text x="36" y="106" font-size="15.5" font-weight="800" fill="#fff">清水斷崖（陡峭屏障）</text>
+          <!-- Title & takeaway -->
+          <rect x="20" y="16" width="560" height="38" rx="10" fill="#fff" stroke="#c3d8c9"/>
+          <text x="36" y="41" font-size="18" font-weight="800" fill="#234c3c">東部海岸：陡峭斷崖與山海交界（清水斷崖、豐濱）</text>
+          <rect x="20" y="240" width="560" height="30" rx="8" fill="#fffdf6" stroke="#c3d8c9"/>
+          <text x="36" y="260" font-size="14.5" font-weight="700" fill="#52615b">山脈阻隔且陡峭不易登陸 → 開發較晚保留生態，沿岸階地闢梯田</text>
+        </svg>`;
+      },
+      southCoastCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="南部熱帶溫暖海水、珊瑚礁海岸與墾丁國家公園保育示意圖">
+          <rect width="600" height="280" fill="#fef7e6"/>
+          <!-- Tropical sun -->
+          <circle cx="515" cy="96" r="24" fill="#f2b84b"/>
+          <text x="412" y="102" font-size="14.5" font-weight="800" fill="#9c4a2d">熱帶溫暖氣候</text>
+          <!-- Clear turquoise water -->
+          <rect x="0" y="128" width="600" height="152" fill="#46a8bd"/>
+          <!-- Coral reef formations -->
+          <path d="M0 240 L0 165 Q65 135 135 170 Q205 142 285 178 Q360 150 445 186 Q515 162 600 192 L600 240 Z" fill="#d98268" stroke="#9c4a2d" stroke-width="2.5"/>
+          <!-- Branching corals & fish -->
+          <g fill="#f3c169">
+            <circle cx="95" cy="176" r="10"/><circle cx="112" cy="184" r="8"/>
+            <circle cx="255" cy="182" r="11"/><circle cx="380" cy="190" r="9"/>
+          </g>
+          <ellipse cx="185" cy="146" rx="14" ry="7" fill="#ffe169"/>
+          <polygon points="170,146 160,140 160,152" fill="#ffe169"/>
+          <ellipse cx="330" cy="154" rx="13" ry="6" fill="#ff9f68"/>
+          <polygon points="316,154 307,148 307,160" fill="#ff9f68"/>
+          <!-- Labels -->
+          <rect x="28" y="186" width="225" height="36" rx="9" fill="#fffdf6" stroke="#9c4a2d"/>
+          <text x="40" y="209" font-size="14.5" font-weight="800" fill="#9c4a2d">溫暖乾淨海水 → 珊瑚礁生長</text>
+          <rect x="330" y="186" width="242" height="36" rx="9" fill="#fffdf6" stroke="#234c3c"/>
+          <text x="342" y="209" font-size="14.5" font-weight="800" fill="#234c3c">設墾丁國家公園保育生態</text>
+          <!-- Title & takeaway -->
+          <rect x="20" y="16" width="560" height="38" rx="10" fill="#fff" stroke="#e2d1bc"/>
+          <text x="36" y="41" font-size="18" font-weight="800" fill="#9c4a2d">南部海岸：獨特珊瑚礁海岸（墾丁國家公園）</text>
+          <rect x="20" y="240" width="560" height="30" rx="8" fill="#fffdf6" stroke="#e2d1bc"/>
+          <text x="36" y="260" font-size="14.5" font-weight="700" fill="#52615b">礁岸不易上岸開發較晚 → 透過國家公園保護珊瑚礁兼顧自然體驗</text>
+        </svg>`;
+      },
+      slopeBalance(mode = "") {
+        const cls = mode === "landslide" ? "play-landslide" : "";
+        return `
+        <svg viewBox="0 0 640 275" class="${cls}" role="img" aria-label="祖先山林共生與不當開發山坡地造成土石流對比動態示意圖">
+          <rect width="640" height="275" fill="#fcfaf5"/>
+          <!-- Left: Sustainable -->
+          <g transform="translate(14,14)">
+            <rect width="298" height="246" rx="14" fill="#eef6f0" stroke="#bed8c4"/>
+            <text x="16" y="30" font-size="15" font-weight="800" fill="#1f6e4a">順應自然與 Gaga 共生智慧</text>
+            <!-- Same rain falls, but trees hold soil firmly -->
+            <g class="anim-storm-rain" stroke="#3a7ca5" stroke-width="2.5" stroke-linecap="round">
+              <line x1="58" y1="44" x2="50" y2="62"/><line x1="108" y1="42" x2="100" y2="60"/><line x1="158" y1="46" x2="150" y2="64"/>
+            </g>
+            <path d="M16 202 L16 86 L160 158 L282 202 Z" fill="#639a67"/>
+            <!-- Trees with deep roots -->
+            <circle cx="52" cy="88" r="16" fill="#234c3c"/><rect x="49" y="102" width="6" height="16" fill="#6d4c3d"/>
+            <circle cx="96" cy="110" r="15" fill="#2e6b4f"/><rect x="93" y="122" width="6" height="16" fill="#6d4c3d"/>
+            <circle cx="142" cy="134" r="14" fill="#234c3c"/><rect x="139" y="146" width="6" height="15" fill="#6d4c3d"/>
+            <rect x="195" y="186" width="87" height="18" fill="#4f9db2"/>
+            <text x="16" y="228" font-size="12.5" fill="#234c3c" font-weight="700">林木抓牢土壤、避開行水區 → 強降雨依然穩固</text>
+          </g>
+          <!-- Right: Overdevelopment -->
+          <g transform="translate(328,14)">
+            <rect width="298" height="246" rx="14" fill="#fceee9" stroke="#e7bfb3"/>
+            <text x="16" y="30" font-size="15" font-weight="800" fill="#9b3b24">不當開發山坡地（如廬山溫泉）</text>
+            <path d="M16 202 L16 86 L160 158 L282 202 Z" fill="#b89272"/>
+            <!-- Heavy storm rain -->
+            <g class="anim-storm-rain" stroke="#2980b9" stroke-width="3" stroke-linecap="round">
+              <line x1="48" y1="42" x2="36" y2="66"/><line x1="84" y1="40" x2="72" y2="64"/>
+              <line x1="120" y1="42" x2="108" y2="66"/><line x1="156" y1="44" x2="144" y2="68"/>
+            </g>
+            <!-- Debris / Mudslide rolling down -->
+            <g class="anim-debris">
+              <path d="M58 106 Q112 134 156 168" stroke="#7d4a2b" stroke-width="9" stroke-dasharray="9 5" fill="none" stroke-linecap="round"/>
+              <circle cx="96" cy="130" r="6" fill="#6b3e22"/>
+              <circle cx="122" cy="144" r="7" fill="#5c331a"/>
+              <circle cx="144" cy="160" r="5.5" fill="#6b3e22"/>
+            </g>
+            <!-- Hotel built right on riverbank collapsing -->
+            <g class="anim-hotel">
+              <rect x="172" y="138" width="48" height="38" rx="3" fill="#d97a63" stroke="#7d3320" stroke-width="2"/>
+              <rect x="180" y="146" width="10" height="8" fill="#fff3e6"/><rect x="198" y="146" width="10" height="8" fill="#fff3e6"/>
+              <rect x="180" y="160" width="10" height="8" fill="#fff3e6"/><rect x="198" y="160" width="10" height="8" fill="#fff3e6"/>
+              <text x="176" y="132" font-size="11.5" font-weight="800" fill="#7d3320">溪畔飯店</text>
+            </g>
+            <!-- Rising muddy floodwater -->
+            <rect class="anim-flood" x="195" y="186" width="87" height="18" fill="#8b6f56"/>
+            <text x="16" y="228" font-size="12.5" fill="#9b3b24" font-weight="700">強降雨＋水土流失 → 溪水暴漲、土石流沖倒飯店</text>
+          </g>
+        </svg>`;
+      },
+      subsidenceCard(mode = "") {
+        const cls = mode === "subsidence" ? "play-subsidence" : "";
+        return `
+        <svg viewBox="0 0 600 295" class="${cls}" role="img" aria-label="西南沿海養殖漁業超抽地下水造成地層下陷動態示意圖">
+          <rect width="600" height="295" fill="#fcfaf5"/>
+          <!-- Title -->
+          <rect x="18" y="14" width="564" height="36" rx="10" fill="#fff" stroke="#dfd2bc"/>
+          <text x="32" y="38" font-size="17.5" font-weight="800" fill="#84540f">超抽地下水與地層下陷：成因與永續對策（課本 p.91）</text>
+
+          <!-- Left Half: Cause & Subsidence (Animated) -->
+          <g transform="translate(18,60)">
+            <rect width="276" height="220" rx="12" fill="#fceee9" stroke="#e5bdb2"/>
+            <text x="14" y="25" font-size="14.5" font-weight="800" fill="#9b3b24">問題：過度抽取地下水</text>
+            <!-- Original ground level dashed line (stays fixed so students see the drop!) -->
+            <line x1="14" y1="84" x2="262" y2="84" stroke="#9b3b24" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="158" y="76" font-size="12" font-weight="700" fill="#9b3b24">原本的地面高度</text>
+            <!-- Underground depleted aquifer (drops downward) -->
+            <rect x="14" y="152" width="248" height="48" rx="4" fill="#e6dfd3"/>
+            <rect class="anim-water-drop" x="14" y="152" width="248" height="48" rx="4" fill="#7fc1d6"/>
+            <!-- Sinking ground & pond -->
+            <g class="anim-ground-sink">
+              <path d="M14 86 Q138 112 262 86 L262 152 L14 152 Z" fill="#c9ae82" stroke="#8c7248" stroke-width="2"/>
+              <rect x="192" y="76" width="58" height="22" rx="4" fill="#5ca8be" stroke="#1d6878" stroke-width="1.5"/>
+              <text x="206" y="91" font-size="11.5" font-weight="800" fill="#fff">魚塭</text>
+              <path d="M158 92 L158 112" stroke="#b33924" stroke-width="3.5"/>
+              <polygon points="151,108 158,120 165,108" fill="#b33924"/>
+              <text x="168" y="114" font-size="12" font-weight="800" fill="#9b3b24">地層下陷</text>
+            </g>
+            <!-- Sinking & tilting house -->
+            <g class="anim-house-tilt">
+              <rect x="28" y="58" width="44" height="32" fill="#e08b72" stroke="#7d3320" stroke-width="1.8"/>
+              <polygon points="22,60 50,42 78,60" fill="#9b3b24"/>
+            </g>
+            <!-- Well pipe & pumping UP arrows -->
+            <rect x="128" y="72" width="12" height="114" fill="#4f6d7a"/>
+            <g class="anim-pump-up">
+              <path d="M116 142 L116 96" stroke="#1d6878" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="108,104 116,88 124,104" fill="#1d6878"/>
+            </g>
+            <text x="68" y="138" font-size="12" font-weight="800" fill="#1d6878">猛抽水</text>
+            <text x="22" y="212" font-size="12.5" font-weight="800" fill="#15515e">地下水位下降 → 地表凹陷、房屋傾斜易淹水</text>
+          </g>
+
+          <!-- Right Half: Solutions -->
+          <g transform="translate(306,60)">
+            <rect width="276" height="220" rx="12" fill="#eef6f0" stroke="#bed8c4"/>
+            <text x="14" y="25" font-size="14.5" font-weight="800" fill="#1f6e4a">對策：減緩下陷與保育溼地</text>
+            <!-- Solution 1: Sorghum -->
+            <rect x="14" y="42" width="248" height="74" rx="9" fill="#fffdf6" stroke="#c8decb"/>
+            <g stroke="#b57b24" stroke-width="4" stroke-linecap="round">
+              <line x1="36" y1="100" x2="36" y2="64"/><line x1="50" y1="100" x2="50" y2="60"/>
+            </g>
+            <circle cx="36" cy="58" r="7" fill="#c87d28"/><circle cx="50" cy="54" r="7" fill="#c87d28"/>
+            <text x="72" y="67" font-size="14" font-weight="800" fill="#234c3c">1. 改種省水作物（高粱）</text>
+            <text x="72" y="89" font-size="12.5" fill="#52615b">用水量少＋政府提供補助</text>
+            <text x="72" y="107" font-size="12.5" fill="#1f6e4a" font-weight="700">→ 大幅減少抽取地下水</text>
+            <!-- Solution 2: Wetland Reserve -->
+            <rect x="14" y="128" width="248" height="76" rx="9" fill="#fffdf6" stroke="#c8decb"/>
+            <rect x="24" y="166" width="44" height="24" rx="5" fill="#5ca8be"/>
+            <circle cx="36" cy="158" r="9" fill="#3f7a58"/><circle cx="54" cy="160" r="8" fill="#5b936d"/>
+            <text x="78" y="154" font-size="14" font-weight="800" fill="#1d6878">2. 設置自然保留區</text>
+            <text x="78" y="176" font-size="12.5" fill="#52615b">減緩溼地陸化與生態破壞</text>
+            <text x="78" y="194" font-size="12.5" fill="#1f6e4a" font-weight="700">→ 讓土地與生態永續發展</text>
+          </g>
+        </svg>`;
+      },
+      riverCareCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="河川從農藥工廠廢水汙染，經汙水下水道整治成為親水愛河示意圖">
+          <rect width="600" height="280" fill="#f3f8fa"/>
+          <rect x="18" y="14" width="564" height="36" rx="10" fill="#fff" stroke="#bfd9df"/>
+          <text x="32" y="38" font-size="17.5" font-weight="800" fill="#1d6878">守護 gong（溪流）與 llyung（河川）：從汙染到親水（p.92）</text>
+
+          <!-- Left: Polluted River -->
+          <g transform="translate(18,62)">
+            <rect width="260" height="202" rx="12" fill="#f9ece8" stroke="#e4bfb5"/>
+            <text x="14" y="26" font-size="14.5" font-weight="800" fill="#9b3b24">過去：廢水與農藥汙染</text>
+            <!-- Factory & pipe -->
+            <rect x="22" y="48" width="54" height="44" fill="#7c878e"/>
+            <rect x="58" y="32" width="12" height="20" fill="#5a656b"/>
+            <path d="M76 80 L108 118" stroke="#6d5642" stroke-width="7" stroke-linecap="round"/>
+            <text x="90" y="64" font-size="12.5" font-weight="700" fill="#7d3320">工廠廢水</text>
+            <text x="90" y="84" font-size="12.5" font-weight="700" fill="#7d3320">家庭汙水、過量農藥</text>
+            <!-- Murky river -->
+            <rect x="14" y="114" width="232" height="40" rx="8" fill="#8c7a65"/>
+            <text x="42" y="139" font-size="13.5" font-weight="800" fill="#fff">水質發臭、魚蝦棲地受損</text>
+            <text x="14" y="182" font-size="12.5" font-weight="700" fill="#9b3b24">汙染飲水、農作物與河川生態</text>
+          </g>
+
+          <!-- Center Arrow -->
+          <path d="M284 162 L314 162" stroke="#234c3c" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="310,152 326,162 310,172" fill="#234c3c"/>
+
+          <!-- Right: Restored River (愛河) -->
+          <g transform="translate(328,62)">
+            <rect width="254" height="202" rx="12" fill="#ebf6ef" stroke="#bdd8c6"/>
+            <text x="14" y="26" font-size="14.5" font-weight="800" fill="#1f6e4a">整治後：高雄愛河親水新風貌</text>
+            <!-- Green park & trees -->
+            <circle cx="42" cy="74" r="16" fill="#2f664b"/><rect x="39" y="88" width="6" height="16" fill="#6d4c3d"/>
+            <circle cx="212" cy="76" r="15" fill="#3f7a58"/><rect x="209" y="88" width="6" height="16" fill="#6d4c3d"/>
+            <rect x="68" y="54" width="120" height="44" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
+            <text x="78" y="74" font-size="12.5" font-weight="800" fill="#234c3c">興建汙水下水道</text>
+            <text x="78" y="92" font-size="12" fill="#52615b">打造親水河畔公園</text>
+            <!-- Clean blue river with fish -->
+            <rect x="14" y="114" width="226" height="40" rx="8" fill="#46a3bd"/>
+            <ellipse cx="95" cy="134" rx="12" ry="6" fill="#fff3b0"/><polygon points="82,134 74,129 74,139" fill="#fff3b0"/>
+            <ellipse cx="165" cy="136" rx="11" ry="5.5" fill="#ffe169"/><polygon points="153,136 146,131 146,141" fill="#ffe169"/>
+            <text x="14" y="182" font-size="12.5" font-weight="700" fill="#1f6e4a">生物棲地復育，成為親近自然景點</text>
+          </g>
+        </svg>`;
+      },
+      oceanCareCard() {
+        return `
+        <svg viewBox="0 0 600 280" role="img" aria-label="海岸廢棄物汙染與世界海洋日淨灘、日常減塑行動示意圖">
+          <rect width="600" height="280" fill="#eef6f9"/>
+          <rect x="18" y="14" width="564" height="36" rx="10" fill="#fff" stroke="#c2dac6"/>
+          <text x="32" y="38" font-size="17.5" font-weight="800" fill="#234c3c">守護 bcilung（海洋）資源與日常減塑（課本 p.93）</text>
+
+          <!-- Left: Ocean Threat -->
+          <g transform="translate(18,62)">
+            <rect width="268" height="202" rx="12" fill="#fceee9" stroke="#e5bdb2"/>
+            <text x="14" y="26" font-size="14.5" font-weight="800" fill="#9b3b24">海岸危機：垃圾與人工化</text>
+            <!-- Beach & polluted sea -->
+            <rect x="14" y="116" width="240" height="42" rx="6" fill="#5b93a8"/>
+            <polygon points="14,158 14,104 125,134 125,158" fill="#d9c698"/>
+            <!-- Plastic waste icons -->
+            <rect x="42" y="124" width="16" height="9" rx="2" fill="#e06d53" transform="rotate(-18 50 128)"/>
+            <rect x="82" y="136" width="18" height="10" rx="2" fill="#fff" stroke="#9b3b24"/>
+            <rect x="155" y="128" width="16" height="9" rx="2" fill="#f3c169" transform="rotate(14 163 132)"/>
+            <text x="20" y="64" font-size="13" font-weight="700" fill="#7d3320">• 隨意丟棄的塑膠廢棄物</text>
+            <text x="20" y="86" font-size="13" font-weight="700" fill="#7d3320">• 海岸人工化與過度開發</text>
+            <text x="14" y="184" font-size="12.5" font-weight="700" fill="#9b3b24">造成海洋生態難以復原的破壞</text>
+          </g>
+
+          <!-- Right: Ocean Protection -->
+          <g transform="translate(302,62)">
+            <rect width="280" height="202" rx="12" fill="#ebf6ef" stroke="#bdd8c6"/>
+            <text x="14" y="26" font-size="14.5" font-weight="800" fill="#1f6e4a">守護行動：6/8 世界海洋日與減塑</text>
+            <!-- 3 action pills -->
+            <rect x="14" y="42" width="252" height="42" rx="9" fill="#fffdf6" stroke="#bfd9df"/>
+            <text x="26" y="68" font-size="13.5" font-weight="800" fill="#1d6878">1. 自發參與淨灘，清理海岸垃圾</text>
+            <rect x="14" y="92" width="252" height="42" rx="9" fill="#fffdf6" stroke="#c8decb"/>
+            <text x="26" y="118" font-size="13.5" font-weight="800" fill="#234c3c">2. 日常落實減塑（自備環保杯袋）</text>
+            <rect x="14" y="142" width="252" height="44" rx="9" fill="#fffdf6" stroke="#dfd2b4"/>
+            <text x="26" y="169" font-size="13.5" font-weight="800" fill="#84540f">3. 推動海岸整體管理與海洋教育</text>
+          </g>
+        </svg>`;
+      },
+    };
+
+    /* ============================================================
+       3. 課程資料結構（緊扣翰林五上社會 p.76–95 與泰雅文化脈絡）
+       ============================================================ */
+    const WARMUPS = [
+      {
+        id: "w1",
+        q: "1. 打開課本 p.80 的地形與河川圖時，最先應該看哪個部分，才能知道不同顏色和藍線代表什麼？",
+        options: ["圖例", "頁碼", "圖片外框顏色"],
+        answer: 0,
+        ok: "答對了！先看「圖例」，就能把顏色對應到山地、丘陵、台地、盆地與平原，也能辨認溪流符號。（課本 p.80）",
+        hint: "再想一想。地圖上專門用來說明各種顏色與符號意義的區塊叫什麼？（課本 p.80）"
+      },
+      {
+        id: "w2",
+        q: "2. 順著部落旁的 gong（溪流）與 llyung（河流）觀察，臺灣大多數河川的流動方向是怎麼走的？",
+        options: [
+          "從海邊往高山流",
+          "發源於山地（上游），流經中游、下游，最後流入大海",
+          "只停在盆地裡面不會流動"
+        ],
+        answer: 1,
+        ok: "完全正確！水往低處流，臺灣河川大多發源於中央山地，順著上游、中游、下游奔向 bcilung（海洋）。（課本 p.80）",
+        hint: "想想看雨下在 rgyax（高山）後會往哪裡流？（課本 p.80）"
+      }
+    ];
+
+    const LESSONS = {
+      land: {
+        id: "land",
+        num: "第一站",
+        title: "山林與河流：地形如何影響生活",
+        pages: "課本 p.78–85",
+        summary: "從金岳部落背倚的 rgyax（山）與鹿皮溪 gong（溪流）出發，認識臺灣五大地形的土地利用與轉型。",
+        predictPrompt: "Lokah su! uba（阿公）問你：「如果我們順著金岳部落旁的鹿皮溪 gong（溪流）匯進南澳北溪 llyung（河流），一路走到太平洋 bcilung（海），沿途不同地形上的人們，會用同樣的方式使用 uraw（土地）嗎？」先記下你的直覺預測：",
+        predictOptions: [
+          "會一樣，大家都在平地上蓋大樓或種稻子。",
+          "會不一樣，人們會看山坡、水流和平地的條件來決定怎麼生活。",
+          "只有山地能住人，其他地形都不適合利用。"
+        ],
+        cards: [
+          {
+            title: "1. 臺灣島的誕生與隆起（含侵蝕作用）",
+            page: "課本 p.78–79",
+            body: "大約 600 萬年前，菲律賓海板塊與歐亞板塊長期擠壓，讓臺灣浮出海面並隆起高聳的中央山脈與海岸山脈，兩座山脈之間夾著一條狹長的「花東縱谷平原」。至今板塊仍在推擠，但同時受到風、雨水、河水與海浪的「侵蝕作用」沖刷，山脈才沒有明顯一直升高。",
+            diagram: "plates",
+            animBtns: [
+              { label: "▶ 播放板塊推擠（隆起）", key: "plates", mode: "plates", style: "btn-stream" },
+              { label: "▶ 播放風雨侵蝕（削平）", key: "plates", mode: "erosion", style: "btn-earth" }
+            ],
+            caption: "觀察中央山脈、花東縱谷平原與海岸山脈的位置；點擊按鈕可比較「隆起」與「侵蝕」。"
+          },
+          {
+            title: "2. 順著 gong（溪流）與 llyung（河流）看五大地形",
+            page: "課本 p.80",
+            body: "臺灣河川大多發源於 rgyax（山地），因島嶼狹長，流經山地的河川「坡度大、長度短」，水資源不易蓄存。從淡水河、濁水溪到高屏溪，人們沿著上游、中游、下游善用不同地形建立家園。",
+            diagram: "riverProfile",
+            animBtns: [
+              { label: "▶ 播放河水入海動畫", key: "riverProfile", mode: "river", style: "btn-stream" }
+            ],
+            caption: "觀察溪流如何串起山地、丘陵、台地、盆地、平原與海洋。"
+          },
+          {
+            title: "3. rgyax（山地）與 khoni（森林）的轉型：太平山 × 金岳 Gaga 智慧",
+            page: "課本 p.81",
+            body: "山地是 ’sya（水）與河川的發源地，就像金岳部落上游的鹿皮溪與金岳瀑布，全靠茂密的 khoni（森林）涵養水源。宜蘭太平山過去是著名伐木林場，民國 80 年禁伐天然林後轉型為國家森林遊樂區；這與我們祖先從深山舊社 Ryohen（流興社）、Buta（老武塔）一路傳承的 Gaga 護林、輪耕休耕永續智慧相呼應。",
+            diagram: "mountainCard",
+            caption: "山地地形獨立大圖：觀察高聳山勢、溪流發源與森林永續轉型（點擊可再放大）。"
+          },
+          {
+            title: "4. 丘陵的適應：竹東丘陵（北埔茶園）",
+            page: "課本 p.82",
+            body: "河川中游經過地勢低緩起伏的丘陵，雖然可用平地有限，但排水良好。新竹北埔居民在緩坡建造房屋、開闢階梯狀茶園，近年更結合茶文化與休閒觀光體驗。",
+            diagram: "hillCard",
+            caption: "丘陵地形獨立大圖：觀察緩坡、排水與階梯茶園（點擊可再放大）。"
+          },
+          {
+            title: "5. 台地的適應：桃園台地（千塘之鄉）",
+            page: "課本 p.83",
+            body: "台地頂部平坦但地勢較高，造成取水不易。桃園台地先民挖掘數千口「埤塘」儲存雨水灌溉；今日部分因工商業被填平，許多師生與居民則積極保護埤塘生態與文化。",
+            diagram: "tablelandCard",
+            caption: "台地地形獨立大圖：觀察地勢高起與埤塘儲水智慧（點擊可再放大）。"
+          },
+          {
+            title: "6. 盆地的適應：臺北盆地（河運到捷運）",
+            page: "課本 p.84",
+            body: "盆地四周高、中間低平。早期淡水河具航運功能，人們沿河岸開墾交易形成市街；隨著人口與汽機車大增帶來環境汙染，政府興建捷運等大眾運輸改善交通與空汙。",
+            diagram: "basinCard",
+            caption: "盆地地形獨立大圖：觀察四周高起、淡水河與現代捷運（點擊可再放大）。"
+          },
+          {
+            title: "7. 平原的適應：屏東平原（農產轉型）",
+            page: "課本 p.85",
+            body: "平原地勢平坦且水源充足，是農業精華區。屏東平原早期種稻米與甘蔗，製糖業沒落後，善用炎熱氣候改種蓮霧等熱帶水果，近年並舉辦熱帶農業博覽會吸引觀光。",
+            diagram: "plainCard",
+            caption: "平原地形獨立大圖：觀察平坦農地從甘蔗轉型熱帶水果（點擊可再放大）。"
+          }
+        ],
+        evidence: {
+          prompt: "對照「板塊推擠圖」與「溪流地形剖面圖」，勾選出【圖上有證據支持】的說法（可複選）：",
+          items: [
+            {
+              text: "臺灣的中央山脈與海岸山脈之間，夾著一條狹長的花東縱谷平原。",
+              correct: true,
+              fb: "有證據！板塊示意圖與課本 p.79 都清楚畫出兩條山脈之間的花東縱谷平原。"
+            },
+            {
+              text: "每一條臺灣的溪流都一定先流過盆地，再流過平原，最後才入海。",
+              correct: false,
+              fb: "再看圖。示意圖是把常見地形放在一起比較，並不是每條河都同時經過全部五種地形，不可過度推論。"
+            },
+            {
+              text: "臺灣河川多發源於高山，由上游往中、下游流向大海，山地段坡度較陡。",
+              correct: true,
+              fb: "有證據！從溪流剖面圖的高低落差與水流方向可以清楚看出（課本 p.80）。"
+            },
+            {
+              text: "只要板塊持續推擠，中央山脈就會無止盡長高，完全不會被破壞。",
+              correct: false,
+              fb: "再看圖與課文 p.79。大自然的風、雨、河水會產生「侵蝕作用」，所以山脈沒有明顯一直升高。"
+            }
+          ]
+        },
+        tool: {
+          title: "條件配對表：人們怎麼適應不同地形？（課本 p.81–85）",
+          desc: "請對照課本 p.81–85，依據左欄的「地形與環境條件」，在右欄選出最符合課本案例的土地利用方式：",
+          options: [
+            "禁伐天然林，轉型國家森林遊樂區與永續經營（太平山）",
+            "在排水良好的緩坡開闢茶園，結合茶文化觀光（新竹北埔）",
+            "挖掘埤塘儲存雨水灌溉，並保留生態埤塘（桃園台地）",
+            "早期河運成市，人口集中後建捷運減緩交通汙染（臺北盆地）",
+            "平坦水足，從稻米甘蔗轉型種熱帶水果與農博（屏東平原）"
+          ],
+          rows: [
+            { cond: "山地 rgyax：河川發源地、森林資源豐富", page: "課本 p.81", ans: 0, explain: "太平山從早期伐木轉型為永續森林遊樂區（課本 p.81）。" },
+            { cond: "丘陵：地勢低緩起伏、排水良好但平地有限", page: "課本 p.82", ans: 1, explain: "竹東丘陵（北埔）利用緩坡種茶並發展體驗觀光（課本 p.82）。" },
+            { cond: "台地：頂部平坦但地勢較高、取水不易", page: "課本 p.83", ans: 2, explain: "桃園台地先民挖埤塘儲水，有「千塘之鄉」美稱（課本 p.83）。" },
+            { cond: "盆地：四周高、中間低平，河運帶動工商業", page: "課本 p.84", ans: 3, explain: "臺北盆地以大眾運輸改善汽機車壅塞與空汙（課本 p.84）。" },
+            { cond: "平原：河川沖積、地勢平坦且水源充足", page: "課本 p.85", ans: 4, explain: "屏東平原從糖業轉型熱帶水果與農業展覽（課本 p.85）。" }
+          ]
+        },
+        tasks: [
+          {
+            q: "挑戰 1：為什麼流經臺灣山地的河川，水資源比較不容易蓄存？",
+            options: ["因為山地完全不會下雨", "因為臺灣狹長，流經山地的河川坡度大、長度短", "因為河水都往高山上流"],
+            answer: 1,
+            ok: "答對了！坡度大、長度短讓雨水很快奔流進大海，因此水土保持與涵養水源格外重要（課本 p.80）。",
+            hint: "回想課本 p.80 提到臺灣狹長地形對河川坡度與長度的影響。"
+          },
+          {
+            q: "挑戰 2：比較太平山早期的「林木採伐」與現今的「國家森林遊樂區」，這種轉變反映什麼觀念？",
+            options: ["山地已經沒有任何樹木", "從重視短期開採，轉變為兼顧生態保育與永續經營", "人們不再喜歡進入山林"],
+            answer: 1,
+            ok: "抓到重點了！保育觀念成熟後，土地利用走向永續經營，就像泰雅族 Gaga 重視山林生生不息（課本 p.81）。",
+            hint: "看看課本 p.81「早期利用 → 發展轉型 → 永續經營」的三階段變化。"
+          },
+          {
+            q: "挑戰 3：桃園台地過去被稱為「千塘之鄉」，但後來有些埤塘被填平，主要是因為什麼需求？",
+            options: ["人口增加與工商業、住宅發展需求", "台地變成高山", "桃園不再下雨"],
+            answer: 0,
+            ok: "正確！隨著工商業與住宅需求增加，部分埤塘被填平，但也促成師生與居民重視埤塘生態保存（課本 p.83）。",
+            hint: "回到課本 p.83「台地的規劃」查看發展轉型的原因。"
+          }
+        ],
+        scenarios: [
+          {
+            q: "生活遷移 1：部落族人打算在山區溪谷附近種植高經濟作物，如果只看「能不能賺錢」而不看「坡度與水土保持」，最可能帶來什麼問題？",
+            options: [
+              "完全不會有任何影響，因為山坡地很堅固",
+              "可能破壞地表植被，遇強降雨時容易水土流失、影響下游溪流與部落安全",
+              "會讓山地變成平原"
+            ],
+            answer: 1,
+            ok: "很棒的遷移思考！理解地形條件與限制，才能在滿足生活需求時也保護家園安全。",
+            hint: "想想看山地坡度大、河川急的特性，若失去林木抓地力會發生什麼事？"
+          },
+          {
+            q: "生活遷移 2：住在桃園台地的親戚帶你參觀農田，你發現當地地勢高起、河谷在低處不易引水，當地先民最可能怎麼克服灌溉用水問題？",
+            options: [
+              "挖掘埤塘儲存雨水作為灌溉用途",
+              "直接引海水上台地澆花",
+              "把整座台地推平變成盆地"
+            ],
+            answer: 0,
+            ok: "答對了！桃園台地「千塘之鄉」的埤塘正是先民因應台地高起取水不易的智慧（課本 p.83）。",
+            hint: "回想台地地形獨立大圖中，人們怎麼把雨水留在台頂上？（課本 p.83）"
+          }
+        ]
+      },
+
+      coast: {
+        id: "coast",
+        num: "第二站",
+        title: "跟著溪水去看海：多元海岸與產業",
+        pages: "課本 p.86–89",
+        summary: "沿著溪流抵達 bcilung（海洋），把臺灣東西南北四種海岸放在一起比一比，看人們如何善用不同海岸。",
+        predictPrompt: "對住在山林 alang（部落）的我們來說，溪水最後都會流進大海。你覺得臺灣四面的海岸線都長得一樣嗎？",
+        predictOptions: [
+          "差不多，應該全部都是平坦的沙灘。",
+          "不一樣，有些地方平坦有沙洲，有些地方是峭壁或彎曲的港灣。",
+          "全臺灣都是珊瑚礁海岸。"
+        ],
+        cards: [
+          {
+            title: "1. 西部：平緩沙岸、沙洲與潟湖",
+            page: "課本 p.86",
+            body: "中央山脈把臺灣分成東西兩側。西部地形較平緩，河川在出海口堆積出沙灘與沙洲。早期移民以小船登陸，並善用鹹淡水交會的潟湖與沙岸製鹽、建魚塭與養殖牡蠣（如臺南七股、北門）。",
+            diagram: "westCoastCard",
+            caption: "西部海岸獨立大圖：觀察沙岸、沙洲、潟湖與蚵架魚塭（點擊可再放大）。"
+          },
+          {
+            title: "2. 北部：曲折的岬角與海灣",
+            page: "課本 p.87",
+            body: "北部海岸線曲折，突出海面的是「岬角」，凹進去的是「海灣」。海灣可以擋風避浪，形成天然良港（如深澳漁港），有利漁業與海運；野柳則以奇特岩石發展地質觀光。",
+            diagram: "northCoastCard",
+            caption: "北部海岸獨立大圖：觀察突出岬角與避風海灣漁港（點擊可再放大）。"
+          },
+          {
+            title: "3. 東部：陡峭斷崖與天然屏障（連結南澳與蘇花山海）",
+            page: "課本 p.88",
+            body: "從我們宜蘭南澳金岳部落往東就能望見遼闊的太平洋 bcilung（海），往南走就是像花蓮清水斷崖般陡峭的東部海岸！因為峭壁與高聳 rgyax（山脈）作為天然屏障，早期外來移民不易登陸、開發較晚，反而保留了珍貴自然生態；花蓮豐濱居民則善用抬升階地開闢海景梯田。",
+            diagram: "eastCoastCard",
+            caption: "東部海岸獨立大圖：觀察清水斷崖、海濱公路鐵路與豐濱梯田（點擊可再放大）。"
+          },
+          {
+            title: "4. 南部：溫暖清澈的珊瑚礁海岸",
+            page: "課本 p.88–89",
+            body: "臺灣南部屬熱帶氣候，溫暖乾淨的海水適合珊瑚生長，形成獨特的珊瑚礁海岸。因為礁岸不易上岸而開發較晚，現今透過設立墾丁國家公園，兼顧生態保育與自然體驗。",
+            diagram: "southCoastCard",
+            caption: "南部海岸獨立大圖：觀察熱帶溫暖海水與珊瑚礁保育（點擊可再放大）。"
+          }
+        ],
+        evidence: {
+          prompt: "對照上方「四張海岸地形大圖」與課本 p.86–88，勾選出【有證據支持】的說法（可複選）：",
+          items: [
+            {
+              text: "北部海岸凹進去的「海灣」能躲避風雨，因此適合發展成天然港口。",
+              correct: true,
+              fb: "有證據！圖中標示海灣避風與課本 p.87 深澳漁港案例相符。"
+            },
+            {
+              text: "東部海岸因為非常平緩，所以是最早被大量外來移民登陸開發的地區。",
+              correct: false,
+              fb: "再看圖。東部是陡峭斷崖（如清水斷崖）且有山脈屏障，外來移民不易登陸，開發較晚（課本 p.88）。"
+            },
+            {
+              text: "西部臺南北門潟湖因鹹水與淡水交互作用，有利於蚵架上的牡蠣生長。",
+              correct: true,
+              fb: "有證據！課本 p.86 明確說明西部沙洲潟湖適合養殖牡蠣、魚塭與製鹽。"
+            },
+            {
+              text: "臺灣所有海岸線都適合種植梯田與興建大型漁港。",
+              correct: false,
+              fb: "再看圖。不同海岸條件差異很大，例如礁岸不易上岸、沙岸水淺，需依地形發展不同產業。"
+            }
+          ]
+        },
+        tool: {
+          title: "交叉比對表：四種海岸怎麼利用？（課本 p.86–89）",
+          desc: "請對照課本 p.86–89，把左欄的「海岸區域與地形特徵」配對到右欄正確的「產業與發展」：",
+          options: [
+            "利用平緩沙岸與潟湖製鹽、開闢魚塭、養殖牡蠣",
+            "利用海灣避風建天然良港，並發展漁業與地質觀光",
+            "開發較晚保留自然景觀，沿岸抬升階地開闢梯田",
+            "設立國家公園保護珊瑚礁生態，發展自然體驗觀光"
+          ],
+          rows: [
+            { cond: "西部海岸（沙灘、沙洲、潟湖）", page: "課本 p.86", ans: 0, explain: "臺南七股、北門善用沙岸與潟湖發展養殖與鹽業（課本 p.86）。" },
+            { cond: "北部海岸（岬角、海灣、奇岩）", page: "課本 p.87", ans: 1, explain: "深澳漁港與野柳地質公園是北部典型案例（課本 p.87）。" },
+            { cond: "東部海岸（清水斷崖、山脈緊鄰海岸）", page: "課本 p.88", ans: 2, explain: "東部陡峭不易登陸，花蓮豐濱在海階闢梯田（課本 p.88）。" },
+            { cond: "南部海岸（熱帶溫暖乾淨海水、珊瑚礁）", page: "課本 p.88–89", ans: 3, explain: "墾丁國家公園兼顧珊瑚礁保育與觀光（課本 p.88–89）。" }
+          ]
+        },
+        tasks: [
+          {
+            q: "挑戰 1：同樣是靠海，為什麼北部容易發展漁港，而西部早期以小型船舶停靠、發展魚塭與養蚵為主？",
+            options: ["因為北部沒有魚", "因為北部海岸曲折有避風海灣，西部則是平緩沙岸與潟湖", "因為西部天氣太冷"],
+            answer: 1,
+            ok: "完全正確！海岸地形的差異直接影響了人們發展的產業型態（課本 p.86–87）。",
+            hint: "比較西部沙岸與北部岬灣的地形特色。"
+          },
+          {
+            q: "挑戰 2：花蓮豐濱鄉居民在東部海岸被抬升的階地上開闢梯田，這展現了什麼精神？",
+            options: ["破壞海岸地形", "因應當地地形條件，善用有限土地資源的適應智慧", "只是為了好看"],
+            answer: 1,
+            ok: "答對了！不論在山林還是海岸，人們都會細心觀察環境條件找出合適的耕作方式（課本 p.88）。",
+            hint: "回到課本 p.88 圖 1 的說明文字。"
+          },
+          {
+            q: "挑戰 3：如果想探究「某座漁港為什麼建在這裡」，除了看海岸是否凹進去，還需要查哪些圖上沒畫出的條件？",
+            options: ["水深夠不夠船停靠、聯外交通與漁場遠近", "海水的顏色好不好看", "港口名字好不好聽"],
+            answer: 0,
+            ok: "很棒的探究思維！讀示意圖時，能想到「還缺哪些資料要查證」，就是進階探究員的能力。",
+            hint: "想想船隻進出港口除了避風，還需要什麼實際條件？"
+          }
+        ],
+        scenarios: [
+          {
+            q: "生活遷移 1：班上規劃去南部墾丁看珊瑚礁海岸，出發前同學討論「怎樣玩才不會傷害珊瑚礁」，哪個做法最符合保育概念？",
+            options: [
+              "踩在珊瑚礁上拍照，順便撿幾塊帶回部落當紀念品",
+              "遵守國家公園規範、不踩踏珊瑚、不留垃圾並選用海洋友善防曬",
+              "把塑膠袋埋在沙灘裡就看不見了"
+            ],
+            answer: 1,
+            ok: "答對了！帶著 Gaga 尊重自然的心去到海邊，就能當負責任的旅人。",
+            hint: "珊瑚礁需要乾淨不受干擾的海水環境才能生長（課本 p.88–89）。"
+          },
+          {
+            q: "生活遷移 2：有位朋友想找一個「凹進去能避風雨、適合漁船停靠」的天然漁港，也想順便欣賞奇特岩石景觀，他最應該往臺灣哪一區海岸找？",
+            options: [
+              "北部岬灣海岸（如深澳漁港、野柳）",
+              "東部陡峭斷崖海岸（如清水斷崖）",
+              "西部平緩沙岸與潟湖（如臺南七股）"
+            ],
+            answer: 0,
+            ok: "完全正確！北部海岸曲折多岬角與海灣，既能避風建良港，也有豐富地質景觀（課本 p.87）。",
+            hint: "回頭看上方四張海岸地形大圖，哪一張標示著「海灣」擋風避浪與「野柳奇岩」？（課本 p.87）"
+          }
+        ]
+      },
+
+      future: {
+        id: "future",
+        num: "第三站",
+        title: "開發與守護：當山林與溪流遇見挑戰",
+        pages: "課本 p.90–93",
+        summary: "從原住民族與山林共生的智慧出發，讀懂過度開發帶來的風險，學習兼顧生活與環境的永續做法。",
+        predictPrompt: "如果一個地方為了賺更多錢，在溪邊蓋滿飯店、或在農田與工廠排放未處理的廢水，你覺得幾年之後會發生什麼事？",
+        predictOptions: [
+          "大家會永遠更有錢，環境會自己變好。",
+          "可能引發土石流、地層下陷或水源汙染，最後反而傷害人們的生活。",
+          "只會影響魚，不會影響到人類。"
+        ],
+        cards: [
+          {
+            title: "1. 山林共生智慧 vs. 坡地不當開發",
+            page: "課本 p.90",
+            body: "課本特別指出：早期原住民族學習祖先的山林知識，無論農耕或狩獵都與環境共生。反之，南投廬山溫泉在塔羅灣溪兩側蓋滿飯店，民國 97 年辛樂克颱風來襲引發暴漲與飯店倒塌，政府因此輔導遷建至埔里福興農場。",
+            diagram: "slopeBalance",
+            animBtns: [
+              { label: "▶ 播放強降雨與土石流動畫", key: "slopeBalance", mode: "landslide", style: "btn-earth" }
+            ],
+            caption: "點擊按鈕觀察強降雨下「順應自然」與「不當開發山坡地（飯店倒塌）」的對比（課本 p.90）。"
+          },
+          {
+            title: "2. 地下水超抽與地層下陷",
+            page: "課本 p.91",
+            body: "臺灣西南沿海因養殖漁業與灌溉過度抽取地下水，造成地層下陷。積極做法包含：政府鼓勵改種用水量少的高粱並提供補助、設置自然保留區減緩溼地陸化。",
+            diagram: "subsidenceCard",
+            animBtns: [
+              { label: "▶ 播放超抽地下水下陷動畫", key: "subsidenceCard", mode: "subsidence", style: "btn-stream" }
+            ],
+            caption: "點擊按鈕觀察猛抽地下水後「地下水位下降 → 地表下陷與房屋傾斜」過程（課本 p.91）。"
+          },
+          {
+            title: "3. 守護 gong（溪流）與 llyung（河川）：從汙染到親水",
+            page: "課本 p.92",
+            body: "農地過度噴藥、工廠與家庭廢水排入河川會破壞生態與 ’sya（水源）。高雄愛河曾因都市化嚴重汙染，後來政府興建汙水下水道並改造親水河畔；這也提醒我們珍惜金岳部落旁清澈碧綠的鹿皮溪與南澳北溪，絕不讓廢水與垃圾進入溪谷。",
+            diagram: "riverCareCard",
+            caption: "河川汙染與愛河汙水下水道整治對照大圖（點擊可再放大，課本 p.92）。"
+          },
+          {
+            title: "4. 守護海洋與日常減塑",
+            page: "課本 p.93",
+            body: "河川垃圾最終會流入海洋，造成廢棄物汙染與海岸人工化破壞。聯合國訂 6 月 8 日為「世界海洋日」，我們除了配合海岸管理，也能參與淨灘、在生活中落實減塑，從源頭守護山海。",
+            diagram: "oceanCareCard",
+            caption: "海洋危機與世界海洋日淨灘、源頭減塑行動大圖（點擊可再放大，課本 p.93）。"
+          }
+        ],
+        evidence: {
+          prompt: "對照下方「山坡地對比圖」與課本 p.90–93，勾選出【有證據支持】的說法（可複選）：",
+          refDiagram: {
+            key: "slopeBalance",
+            title: "對照圖：順應自然與 Gaga 共生 vs. 不當開發山坡地（課本 p.90）",
+            cap: "對照這張山坡地對比圖與本課知識卡，找出有證據支持的說法（點擊圖面可放大）。"
+          },
+          items: [
+            {
+              text: "南投廬山溫泉因塔羅灣溪暴漲受創且仍有地層滑動風險，政府因此規劃輔導業者遷建至埔里福興農場。",
+              correct: true,
+              fb: "有證據！課本 p.90 完整記錄了辛樂克颱風衝擊與後續永續遷建規劃。"
+            },
+            {
+              text: "只要我們住在山上，亂丟垃圾就不會影響到海洋。",
+              correct: false,
+              fb: "再想一想。溪流會把上游的廢水與垃圾一路帶往中下游與大海，山林與海洋是連在一起的！"
+            },
+            {
+              text: "為了減緩西南沿海地層下陷，改種用水量較少的作物（如高粱）是一種積極做法。",
+              correct: true,
+              fb: "有證據！課本 p.91 圖 2 明確介紹鼓勵改種高粱以減少抽地下水。"
+            },
+            {
+              text: "高雄愛河經過汙水下水道工程與河畔改造後，已從嚴重汙染恢復成親水景點。",
+              correct: true,
+              fb: "有證據！課本 p.92 呈現了愛河從汙染到整治復育的歷程。"
+            }
+          ]
+        },
+        tool: {
+          title: "因果對策配對表：環境問題怎麼解？（課本 p.90–93）",
+          desc: "請對照課本 p.90–93，把左欄的「開發帶來的環境問題」，配對到右欄最合適的「永續對策」：",
+          options: [
+            "做好水土保持，避開地層滑動危險區並輔導遷建保育",
+            "減少抽取地下水，改種省水作物並設置溼地自然保留區",
+            "減少農藥與廢水排放，興建汙水下水道與棲地復育",
+            "減少一次性塑膠、參與淨灘並推動海岸整體永續管理"
+          ],
+          rows: [
+            { cond: "山坡地不當開發，強降雨時引發山崩與土石流", page: "課本 p.90", ans: 0, explain: "如廬山溫泉遷建與山林保育（課本 p.90）。" },
+            { cond: "養殖漁業與灌溉過度抽取地下水，導致地層下陷", page: "課本 p.91", ans: 1, explain: "改種省水高粱與設立自然保留區（課本 p.91）。" },
+            { cond: "工廠廢水、家庭汙水與過量農藥排入河川", page: "課本 p.92", ans: 2, explain: "如愛河興建汙水下水道並打造親水環境（課本 p.92）。" },
+            { cond: "海岸廢棄物堆積與過度人工化破壞海洋生態", page: "課本 p.93", ans: 3, explain: "落實減塑、淨灘與海岸整體管理（課本 p.93）。" }
+          ]
+        },
+        tasks: [
+          {
+            q: "挑戰 1：課本 p.90 為什麼在介紹山坡地土石流之前，先提到「早期原住民族與環境共生」的知識？",
+            options: ["只是隨便舉例", "對比「順應自然、適度取用」與「過度開發」的差異，提醒我們學習先民永續智慧", "因為原住民族不需要使用土地"],
+            answer: 1,
+            ok: "非常深刻的理解！這正是本單元的核心：人類需要土地，但必須像祖先一樣懂得節制與順應自然。",
+            hint: "對照課本 p.76 單元導言與 p.90 的前後段落。"
+          },
+          {
+            q: "挑戰 2：為什麼政府要輔導廬山溫泉業者遷移到埔里福興農場，而不是直接在原河床繼續蓋更高的飯店？",
+            options: ["因為調查發現當地仍有地層滑動現象，安全與土地保育比短期獲利更重要", "因為廬山沒有溫泉水了", "因為遊客不喜歡去山裡"],
+            answer: 0,
+            ok: "答對了！面對持續的地質風險，尊重自然環境條件才是長久之計（課本 p.90）。",
+            hint: "回讀課本 p.90 最後一段的調查結果。"
+          },
+          {
+            q: "挑戰 3：我們小學生住在部落裡，也能做到哪些保護河川與海洋的日常行動？",
+            options: ["自備環保水壺餐具減塑、不亂丟垃圾到溪畔、向家人分享護溪觀念", "等長大當官再說，現在什麼都不能做", "把垃圾丟進溪流讓水沖走"],
+            answer: 0,
+            ok: "沒錯！保護溪流與海洋從上游部落的日常生活就能開始（課本 p.93）。",
+            hint: "想想看課本 p.93 提到的日常行動與減塑。"
+          }
+        ],
+        scenarios: [
+          {
+            q: "生活遷移 1：部落外圍有建商想把一整片陡峭的竹林砍光，改建成大型水泥停車場。依據你在第三站學到的證據，你會先提醒大家注意什麼？",
+            options: [
+              "趕快蓋，越大越好，反正下雨沒關係",
+              "先評估坡度、水土保持與強降雨土石流風險，不能犧牲部落與溪流安全",
+              "只要塗成綠色就不會水土流失"
+            ],
+            answer: 1,
+            ok: "很棒的公民判斷！提出「先查證坡度與水土風險」，就是用證據守護家園。",
+            hint: "聯想廬山溫泉與山林抓地力的關係。"
+          },
+          {
+            q: "生活遷移 2：部落辦完活動後，大家發現溪畔留下許多一次性塑膠杯與吸管。為了避免垃圾隨溪流漂進大海，哪種做法最能「從源頭」改善？",
+            options: [
+              "趁沒人看見時把垃圾踢進溪裡沖走",
+              "活動改採自備環保杯與重複使用餐具，並設置清楚的分類回收點",
+              "以後乾脆都不要辦任何部落活動"
+            ],
+            answer: 1,
+            ok: "答對了！從日常生活與活動源頭落實減塑，才能同時守住部落的 gong（溪流）與遠方的海洋（課本 p.93）。",
+            hint: "想想看課本 p.93 除了淨灘之外，還強調哪一種日常源頭行動？"
+          }
+        ]
+      }
+    };
+
+    /* 第四站：宜蘭金岳部落行動提案 — 鹿皮溪（Ropwe）與金岳瀑布生態復育與觀光平衡 */
+    const TRANSFER_DATA = {
+      evidences: [
+        {
+          id: "A",
+          img: "images/ev-a-ropwe-fish.jpg",
+          alt: "鹿皮溪與金岳瀑布碧綠清澈溪谷及水中苦花魚插畫",
+          title: "資料 A｜鹿皮溪（Ropwe）與金岳瀑布生態調查",
+          body: "金岳部落旁的鹿皮溪（泰雅舊稱 Ropwe，水鹿出沒之地）與上游金岳瀑布，溪水清澈碧綠，棲息著珍貴的 ’cyux（苦花魚）。調查顯示苦花魚需要乾淨、含氧高且 btunux（石縫）不受踩踏的棲地；若大量遊客在潭區烤肉、塗防曬油戲水，水質會迅速惡化。"
+        },
+        {
+          id: "B",
+          img: "images/ev-b-elders-gaga.jpg",
+          alt: "穿著傳統泰雅族服飾的金岳部落長輩 uba 與 uya 在溪畔向孩子述說 Gaga 智慧插畫",
+          title: "資料 B｜uba 與 uya 傳承自 Ryohen（流興社）的 Gaga 智慧",
+          body: "部落長輩（uba 阿公、uya 阿嬤）說：祖先早年從深山舊部落 Ryohen（流興社）與 Buta（老武塔）遷徙到南澳北溪與鹿皮溪交會處，始終遵守 Gaga——「進 khoni（森林）與 gong（溪流）要懷著敬畏，只取夠用的、絕不汙染 ’sya（水源）」，因為下游還連著農田與大海。"
+        },
+        {
+          id: "C",
+          img: "images/ev-c-jinyue-culture.jpg",
+          alt: "金岳部落泰雅族人以木臼與長木杵合作搗小米麻糬文化體驗插畫",
+          title: "資料 C｜金岳返鄉青年與文化體驗（搗小米麻糬）",
+          body: "返鄉推動金岳社區創生的青年表示：結合部落歷史文化園區（傳統家屋 sali 與穀倉 khu）、傳統搗小米麻糬、薯榔染布與楓香步道走讀，能帶來有深度的收入讓年輕人留在 alang（部落）照顧長輩；但如果放任免費溯溪人潮亂丟垃圾，風景毀了，文化觀光也無法長久。"
+        },
+        {
+          id: "D",
+          img: "images/ev-d-flash-flood.jpg",
+          alt: "南澳山區午後雷陣雨造成溪水暴漲沖刷河床巨石防災插畫",
+          title: "資料 D｜南澳山區氣象與溪谷行水區安全資料",
+          body: "南澳山區坡度大、集水快，夏季午後雷陣雨常在十幾分鐘內讓鹿皮溪與金岳瀑布溪水暴漲。水利與防災單位提醒：溪谷行水區不可興建固定水泥廣場或烤肉台，以免豪雨沖毀造成遊客危險與環境汙染。"
+        }
+      ],
+      plans: [
+        {
+          id: "planA",
+          name: "方案甲｜在鹿皮溪畔全面開發水泥親水廣場與免費烤肉區",
+          desc: "在溪床旁鋪設大片水泥地、無限制開放戲水烤肉與垂釣，短期內湧入大量人潮，但會破壞苦花魚棲地並增加午後暴漲風險。"
+        },
+        {
+          id: "planB",
+          name: "方案乙｜永久全面封閉鹿皮溪與金岳瀑布，禁止所有外地人進入",
+          desc: "整個溪谷拉起封鎖線，除了保育人員外禁止外客進入與導覽。溪谷最不受干擾，但返鄉青年的生態導覽與部落文化體驗收入將大幅減少。"
+        },
+        {
+          id: "planC",
+          name: "方案丙｜分區護魚＋預約制文化生態導覽（串聯金岳文化園區）",
+          desc: "核心溪段護魚禁入；外圍遠離行水區設置自然木棧觀察點，由部落導覽員帶領認識 Gaga 護溪文化、鹿皮溪生態與部落文化園區（薯榔染布、小米體驗），採總量管制、垃圾不落地。"
+        }
+      ],
+      stakeholders: [
+        { role: "金岳部落長輩（uba / uya）", voice: "「Lokah su! 我們支持年輕人留在家鄉，但鹿皮溪（Ropwe）的 ’sya（水）是祖先留下的命脈，一定要守住 Gaga，不能讓 ’cyux（魚）消失。」" },
+        { role: "金岳返鄉導覽與創生青年", voice: "「我們希望遊客來不只是玩水丟垃圾，而是預約走讀金岳瀑布、聽 Ryohen 流興社故事、體驗小米與染布，人少但有質感才能長久！」" },
+        { role: "外地親子遊客", voice: "「金岳瀑布真的好美！我們願意遵守總量管制與減塑規定、跟著部落老師認識泰雅文化，只希望有安全清楚的觀察步道。」" },
+        { role: "學校自然與族語老師", voice: "「鹿皮溪與部落就是最好的教室！若能帶學生定期監測水質與 ’cyux 數量，並用宜蘭澤敖利語記錄生態，孩子更能守護自己的 alang。」" }
+      ]
+    };
+
+    /* 15 題單元檢核：第 1–10 題為高誘答概念檢核，第 11–15 題為臺灣素養探索題（有圖、有表、有閱讀） */
+    const QUIZ = [
+      {
+        tag: "概念檢核 1｜板塊與地形",
+        q: "臺灣島大約在 600 萬年前因板塊長期推擠而浮出海面，至今仍不斷推擠。下列關於臺灣板塊運動與地形的敘述，哪一項正確？",
+        opts: [
+          "歐亞板塊與菲律賓海板塊相互擠壓，造成中央山脈與海岸山脈隆起",
+          "歐亞板塊與太平洋板塊相互拉開，因此形成中央山脈與臺灣海峽",
+          "板塊在 600 萬年前推擠形成臺灣島後就已經停止移動，現今不再發生地震",
+          "海岸山脈每年向東遠離中央山脈，使花東縱谷平原越來越寬廣"
+        ],
+        ans: 0,
+        ref: "課本 p.78–79",
+        exp: "臺灣位處歐亞板塊與菲律賓海板塊交界處，至今仍持續推擠碰撞，使中央山脈隆起、海岸山脈向西靠攏並導致地震頻繁。"
+      },
+      {
+        tag: "概念檢核 2｜河川特性",
+        q: "臺灣雨量其實相當豐沛，但流經山地的河川卻常被指出「水資源不易蓄存」，最主要與哪一項地形條件有關？",
+        opts: [
+          "臺灣島南北寬廣、河川流路極長，水分都在途中蒸發完畢",
+          "臺灣島形狀狹長且中央多高山，使流經山地的河川坡度大、長度短、水流急",
+          "臺灣河川多發源於西部平原，往中央山地流去時被山脈阻擋",
+          "臺灣山地岩石完全不透水，因此雨水無法形成河川流入下游"
+        ],
+        ans: 1,
+        ref: "課本 p.80",
+        exp: "因臺灣島狹長且山地高聳，河川坡度大、長度短，雨水很快奔流入海而不易蓄存。"
+      },
+      {
+        tag: "概念檢核 3｜山地轉型與永續",
+        q: "比較宜蘭太平山「早期作為著名伐木林場」與「現今轉型為國家森林遊樂區」的歷程，造成這種土地利用轉變的關鍵原因為何？",
+        opts: [
+          "山地地形因侵蝕作用變成平原，已不再適合樹木生長",
+          "政府民國 80 年起禁伐天然林木，加上山地保育與永續經營觀念成熟",
+          "伐木業改為在太平山大量挖掘埤塘發展水稻農業",
+          "為了開發深水漁港與海運，才停止原本的山地林業"
+        ],
+        ans: 1,
+        ref: "課本 p.81",
+        exp: "隨著民國 80 年禁伐天然林政策與保育觀念成熟，太平山轉型為兼顧生態與觀光的國家森林遊樂區，呼應永續經營精神。"
+      },
+      {
+        tag: "概念檢核 4｜丘陵土地利用",
+        q: "新竹縣北埔居民善用竹東丘陵發展出階梯狀茶園，近年更結合茶文化與觀光體驗。早期居民選擇在丘陵種茶，主要看中丘陵的哪項環境條件？",
+        opts: [
+          "四周高山環繞、中間低平且河川航運發達",
+          "地勢高起平坦但取水不易，適合挖掘大型埤塘",
+          "地勢低緩起伏且排水良好，適合耐旱怕積水的茶樹生長",
+          "屬於河川沖積而成的廣闊平原，水源最為充足"
+        ],
+        ans: 2,
+        ref: "課本 p.82",
+        exp: "竹東丘陵雖可用平地有限，但坡度較緩、排水良好，非常適合種植茶樹並發展休閒茶文化。"
+      },
+      {
+        tag: "概念檢核 5｜盆地與平原比較",
+        q: "比較「臺北盆地」與「屏東平原」的土地利用轉變，下列哪一項配對完全正確？",
+        opts: [
+          "臺北盆地：由早期甘蔗糖業轉型熱帶水果；屏東平原：興建捷運改善交通空汙",
+          "臺北盆地：早期沿淡水河發展市街，人口集中後建捷運改善壅塞與空汙；屏東平原：從稻米甘蔗轉型種植蓮霧等熱帶水果",
+          "臺北盆地：在緩坡開闢階梯茶園；屏東平原：挖掘數千口埤塘解決取水不易",
+          "兩地皆因坡度陡峭、交通不便，至今仍以傳統林業與狩獵為主"
+        ],
+        ans: 1,
+        ref: "課本 p.84–85",
+        exp: "臺北盆地由河運市街發展成都會區，以大眾運輸減緩空汙；屏東平原水源充足、氣候炎熱，從製糖業轉型熱帶水果與熱帶農博。"
+      },
+      {
+        tag: "概念檢核 6｜西部海岸利用",
+        q: "早期外來移民多以小型船舶在臺灣西部海岸登陸，當地居民並發展出製鹽、魚塭與養殖牡蠣（如臺南七股、北門），這與西部海岸哪項特徵最相關？",
+        opts: [
+          "海岸線曲折多深水海灣，適合大型遠洋貨輪直接停靠",
+          "地形平緩，河川在出海口堆積出沙灘、沙洲與鹹淡水交會的潟湖",
+          "海岸斷崖陡峭緊鄰高山，有利在海階上開闢大片梯田",
+          "海水溫暖清澈且分布廣大珊瑚礁，適合發展潛水養殖"
+        ],
+        ans: 1,
+        ref: "課本 p.86",
+        exp: "西部地形平緩，河川堆積形成沙洲與潟湖；鹹淡水交會的潟湖環境讓蚵架上的牡蠣品質更佳。"
+      },
+      {
+        tag: "概念檢核 7｜東部海岸適應",
+        q: "臺灣東部海岸有像花蓮清水斷崖般陡峭的地形與山脈屏障，但花蓮豐濱鄉的居民仍展現順應土地的智慧。他們主要是如何利用當地的地形條件？",
+        opts: [
+          "在沿岸被抬升的階地上開闢梯田耕作",
+          "在平緩沙洲外圍大量興建鹽田與魚塭",
+          "在曲折避風的天然海灣建置深水工業港",
+          "挖掘數千口埤塘儲存雨水作為主要灌溉來源"
+        ],
+        ans: 0,
+        ref: "課本 p.88",
+        exp: "花蓮豐濱鄉居民充分運用沿岸被抬升的海階地形開墾梯田，展現因地制宜的智慧。"
+      },
+      {
+        tag: "概念檢核 8｜地下水與地層下陷",
+        q: "臺灣西南沿海部分地區因養殖漁業與農作灌溉過度抽取地下水，引發地層下陷問題。下列哪一組做法最符合課本提到的「積極永續對策」？",
+        opts: [
+          "改挖更深的水井抽水，並將所有溼地填平蓋住宅區",
+          "鼓勵農民改種用水量較少的高粱（提供補助），並設置自然保留區減緩溼地陸化",
+          "在沿海大量興建消波塊與水泥堤防，同時持續抽水養殖",
+          "將西南沿海魚塭全部改建成高山森林遊樂區"
+        ],
+        ans: 1,
+        ref: "課本 p.91",
+        exp: "課本 p.91 指出可透過改種省水作物（高粱）與設置自然保留區，減緩地層下陷與溼地陸化。"
+      },
+      {
+        tag: "概念檢核 9｜河川整治與復育",
+        q: "高雄愛河過去曾因城市發展與工廠、家庭廢水排入而嚴重汙染，後來卻成功恢復成熱門的親水景點。這項轉變主要歸功於哪項關鍵作為？",
+        opts: [
+          "將愛河全面加蓋改成地下停車場，隔離臭味",
+          "禁止高雄市所有居民居住在河川兩岸",
+          "政府投入經費興建汙水下水道工程，並改造河畔景觀打造親水環境",
+          "在愛河出海口開闢大型魚塭與蚵架來過濾廢水"
+        ],
+        ans: 2,
+        ref: "課本 p.92",
+        exp: "透過興建汙水下水道截流汙水、減少未處理廢水排入，並改造河畔景觀，使愛河重現親水風貌。"
+      },
+      {
+        tag: "概念檢核 10｜海洋與日常守護",
+        q: "聯合國訂定每年 6 月 8 日為「世界海洋日」。對於住在山區部落（alang）的我們而言，下列哪一種說法最正確地描述我們與海洋的關係？",
+        opts: [
+          "部落離海很遠，只要不靠近沙灘就不會影響海洋生態",
+          "部落旁的 gong（溪流）最終會匯入河流並流向大海，因此在日常生活中落實減塑與護溪，就是從源頭守護海洋",
+          "守護海洋完全是海邊漁民與政府的責任，山區小學生無法參與",
+          "只有每年的 6 月 8 日當天去海邊淨灘才有幫助，平常不需要減少塑膠使用"
+        ],
+        ans: 1,
+        ref: "課本 p.93",
+        exp: "山林溪流與海洋相連，上游的垃圾與汙水最終會流入海洋；除了參與淨灘，日常減塑與護溪更是源頭守護的關鍵。"
+      },
+      {
+        tag: "素養探索 11｜讀圖推論",
+        stimulus: `
+          <svg viewBox="0 0 600 220" role="img" aria-label="臺灣東西向簡化地形剖面與板塊侵蝕示意圖">
+            <rect width="600" height="220" fill="#eef6f8"/>
+            <rect y="162" width="600" height="58" fill="#63a8be"/>
+            <path d="M55 162 L175 162 L235 128 L310 56 L382 152 L428 152 L470 92 L512 162 Z" fill="#6a9e69" stroke="#234c3c" stroke-width="2.5"/>
+            <polygon points="376,162 384,148 426,148 434,162" fill="#d4e3a3" stroke="#5b7a48" stroke-width="1.5"/>
+            <path d="M80 190 L150 190" stroke="#9c4a2d" stroke-width="4"/><polygon points="148,183 162,190 148,197" fill="#9c4a2d"/>
+            <path d="M520 190 L450 190" stroke="#9c4a2d" stroke-width="4"/><polygon points="452,183 438,190 452,197" fill="#9c4a2d"/>
+            <text x="172" y="195" font-size="13" font-weight="800" fill="#fff">歐亞板塊與菲律賓海板塊持續推擠</text>
+            <g stroke="#1d6878" stroke-width="2.5" stroke-linecap="round">
+              <line x1="286" y1="26" x2="278" y2="46"/><line x1="312" y1="22" x2="304" y2="42"/><line x1="338" y1="26" x2="330" y2="46"/>
+            </g>
+            <text x="348" y="38" font-size="12.5" font-weight="800" fill="#1d6878">風雨侵蝕作用</text>
+            <circle cx="118" cy="144" r="14" fill="#fff" stroke="#1d6878" stroke-width="2"/><text x="111" y="149" font-size="14" font-weight="800" fill="#1d6878">甲</text>
+            <circle cx="310" cy="96" r="14" fill="#fff" stroke="#234c3c" stroke-width="2"/><text x="303" y="101" font-size="14" font-weight="800" fill="#234c3c">乙</text>
+            <circle cx="405" cy="128" r="14" fill="#fff" stroke="#84540f" stroke-width="2"/><text x="398" y="133" font-size="14" font-weight="800" fill="#84540f">丙</text>
+            <circle cx="515" cy="126" r="14" fill="#fff" stroke="#9c4a2d" stroke-width="2"/><text x="508" y="131" font-size="14" font-weight="800" fill="#9c4a2d">丁</text>
+            <text x="14" y="24" font-size="13" font-weight="800" fill="#234c3c">西（臺灣海峽）</text>
+            <text x="498" y="24" font-size="13" font-weight="800" fill="#234c3c">東（太平洋）</text>
+          </svg>
+        `,
+        q: "觀察上方「臺灣東西向簡化地形剖面圖」，小泰寫下四個推論，哪一項【最符合圖上的地理與科學證據】？",
+        opts: [
+          "因板塊持續推擠，乙處中央山脈只會一直升高，侵蝕作用對山脈高度沒有影響",
+          "乙處山脈同時受板塊推擠隆起與風雨侵蝕；丙處則是夾在兩座山脈間狹長的花東縱谷平原",
+          "甲處西部海岸坡度最為陡峭，因此早期外來移民大多選擇從丁處平緩海岸登陸",
+          "丙處因為位於最西側平原，所以是臺灣面積最廣闊的農業精華區"
+        ],
+        ans: 1,
+        ref: "課本 p.78–79、p.88",
+        exp: "圖中同時呈現板塊推擠與風雨侵蝕，使山脈高度維持動態平衡；丙處夾於中央山脈與海岸山脈之間為花東縱谷平原；甲處較平緩、丁處東部海岸較陡峭。"
+      },
+      {
+        tag: "素養探索 12｜讀表分析",
+        stimulus: `
+          <div style="font-weight:800;color:var(--forest);margin-bottom:8px;">臺灣四處海岸環境條件調查表</div>
+          <div style="overflow-x:auto;">
+            <table class="quiz-table">
+              <thead><tr><th>代號</th><th>海岸地形特徵</th><th>水域與氣候條件</th><th>開發歷程特色</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A 地</strong></td><td>地勢平緩，有沙洲與潟湖</td><td>鹹水與淡水交會、浪較平緩</td><td>早期小船登陸，發展鹽業與養殖</td></tr>
+                <tr><td><strong>B 地</strong></td><td>海岸線曲折，有突出岬角與凹進海灣</td><td>海灣可擋風避浪，奇岩景觀多</td><td>天然良港利漁業與地質觀光</td></tr>
+                <tr><td><strong>C 地</strong></td><td>斷崖陡峭，後方緊鄰高聳山脈</td><td>直接面對太平洋深海</td><td>交通屏障多、開發較晚保留生態</td></tr>
+                <tr><td><strong>D 地</strong></td><td>沿岸分布大片珊瑚礁</td><td>熱帶氣候，海水溫暖乾淨</td><td>不易上岸，今設國家公園保育</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        q: "依據上表條件推理：若漁民想找一處「能擋風避浪、讓漁船安全停靠」的天然良港，而蚵農想找「鹹淡水交會、適合架設蚵架養牡蠣」的海岸，兩人分別最適合選擇哪兩地？",
+        opts: [
+          "漁民選 B 地（如深澳漁港）；蚵農選 A 地（如臺南北門潟湖）",
+          "漁民選 A 地（沙洲可完全阻擋深水大船）；蚵農選 B 地（海灣水深最利養蚵）",
+          "漁民選 C 地（斷崖面對深海最方便停船）；蚵農選 D 地（珊瑚礁最利架設蚵架）",
+          "漁民選 D 地（熱帶海水最利建漁港）；蚵農選 C 地（山脈屏障最適合製鹽）"
+        ],
+        ans: 0,
+        ref: "課本 p.86–88",
+        exp: "B 地曲折海灣能擋風避浪，適合建天然良港（北部岬灣）；A 地平緩沙岸與鹹淡水交會的潟湖最適合養殖牡蠣（西部沙岸）。"
+      },
+      {
+        tag: "素養探索 13｜數據趨勢判讀",
+        stimulus: `
+          <svg viewBox="0 0 600 205" role="img" aria-label="桃園台地埤塘數量三個時期變化趨勢圖">
+            <rect width="600" height="205" fill="#faf7ef"/>
+            <text x="20" y="28" font-size="15" font-weight="800" fill="#7a4f0f">桃園台地埤塘數量變化趨勢示意圖（單位：相對數量）</text>
+            <line x1="60" y1="158" x2="560" y2="158" stroke="#52615b" stroke-width="2"/>
+            <line x1="60" y1="45" x2="60" y2="158" stroke="#52615b" stroke-width="2"/>
+            <rect x="105" y="56" width="95" height="102" rx="6" fill="#4f9db2"/>
+            <text x="118" y="49" font-size="13" font-weight="800" fill="#1d6878">數千口高峰</text>
+            <text x="96" y="178" font-size="13" font-weight="700" fill="#1e2824">早期農業時期</text>
+            <text x="98" y="195" font-size="11.5" fill="#52615b">（千塘之鄉）</text>
+            <rect x="265" y="114" width="95" height="44" rx="6" fill="#c9845b"/>
+            <text x="274" y="106" font-size="13" font-weight="800" fill="#9c4a2d">大幅減少</text>
+            <text x="248" y="178" font-size="13" font-weight="700" fill="#1e2824">人口與工商業發展</text>
+            <text x="262" y="195" font-size="11.5" fill="#52615b">（部分填平）</text>
+            <rect x="425" y="118" width="95" height="40" rx="6" fill="#3f7a58"/>
+            <text x="434" y="110" font-size="13" font-weight="800" fill="#1f6e4a">趨穩保育</text>
+            <text x="424" y="178" font-size="13" font-weight="700" fill="#1e2824">近年永續轉型</text>
+            <text x="422" y="195" font-size="11.5" fill="#52615b">（生態公園）</text>
+          </svg>
+        `,
+        q: "結合「台地地形特徵」與上方桃園埤塘數量的變化趨勢圖，下列哪一項解讀【最合理】？",
+        opts: [
+          "早期埤塘多是因台地四周高、中間低平容易積水；後來改建捷運後才自然乾涸",
+          "早期因台地地勢高起、取水不易，先民挖大量埤塘儲雨水灌溉；後來因人口與工商業需求被填平減少，近年則轉向保護生態與文化",
+          "因為政府近年大力推動養殖漁業，才把早期的高山茶園改成數千口生態埤塘",
+          "圖表顯示桃園埤塘因過度抽取地下水而全部消失，現今已無法看見任何埤塘"
+        ],
+        ans: 1,
+        ref: "課本 p.83",
+        exp: "台地頂部平坦但地勢高起不易引河水，故早期開挖數千口埤塘儲水；隨工商業與住宅需求增加部分被填平，現今師生與居民重視保育，保留部分轉型為生態公園。"
+      },
+      {
+        tag: "素養探索 14｜閱讀理解與防災思辨",
+        stimulus: `
+          <div class="quiz-reading">
+            <strong>【山區災害調查紀實】</strong><br/>
+            南投廬山溫泉因水質佳，過去在塔羅灣溪兩側蓋滿溫泉飯店。民國 97 年辛樂克颱風帶來強降雨，塔羅灣溪暴漲沖刷河岸，造成溫泉飯店傾斜倒塌在河床上。後續地質調查更發現，當地山坡近年仍有<strong>地層滑動</strong>現象。因此縣府規劃土地保育與永續計畫，輔導當地業者遷移至鄰近的埔里福興農場重建。
+          </div>
+        `,
+        q: "讀完上方調查紀實，若有人提議「為了節省搬遷經費並留住原本客源，在原河床加高水泥堤防繼續蓋新飯店」，依據文章證據與泰雅族 Gaga 永續精神，最合理的回應是哪一項？",
+        opts: [
+          "贊成，只要將飯店改用鋼骨與加高水泥堤防，就能完全消除山坡地層滑動風險",
+          "反對。調查證實當地仍有地層滑動與溪水暴漲風險，不能為短期利益犧牲生命安全，應尊重自然條件遷建保育",
+          "贊成，因為民國 97 年的颱風屬於偶發事件，只要在乾季營業就不會有地質安全問題",
+          "反對，應將塔羅灣溪改道並把整座山頭剷平，就能改建成平地觀光區"
+        ],
+        ans: 1,
+        ref: "課本 p.90",
+        exp: "文本明確指出「仍有地層滑動現象」，面對持續地質風險與強降雨威脅，唯有順應自然、避開危險行水區並遷建保育，才能守護生命與土地永續。"
+      },
+      {
+        tag: "素養探索 15｜跨文本綜合比較",
+        stimulus: `
+          <div style="font-weight:800;color:var(--forest);margin-bottom:8px;">臺灣三種傳統風土建築智慧對照表</div>
+          <div style="overflow-x:auto;">
+            <table class="quiz-table">
+              <thead><tr><th>風土建築</th><th>面對的自然環境挑戰</th><th>就地取材與建築設計智慧</th></tr></thead>
+              <tbody>
+                <tr><td><strong>泰雅族高腳穀倉（khu）</strong></td><td>山區潮濕多雨、林間鼠害</td><td>取竹木架高底座通風防潮，柱頂加裝圓形防鼠板守護小米</td></tr>
+                <tr><td><strong>澎湖花宅聚落與菜宅</strong></td><td>離島強勁海風、平地少樹</td><td>取珊瑚礁岩（硓𥑮石）與玄武岩建屋，築菜宅矮牆幫作物擋風</td></tr>
+                <tr><td><strong>魯凱族好茶石板屋</strong></td><td>山區強風豪雨、屋內生火排煙</td><td>取板岩頁岩不加膠著物堆疊成會呼吸的牆，屋頂如鱗片防風雨</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        q: "綜合比較上表中三種不同族群的傳統建築，它們共同展現了本單元哪一項【最核心的人地互動概念】？",
+        opts: [
+          "三種建築都必須大量開採同款石材，才能抵抗臺灣各地一致的氣候環境",
+          "人們會細心觀察所在地的自然環境限制與資源，就地取材、順應環境發展出永續共生的生活智慧",
+          "傳統風土建築只考慮防禦外敵功能，並未考慮通風、防風或防潮等氣候因素",
+          "各地先民皆以大規模改變地形、填海造陸的方式來建立聚落"
+        ],
+        ans: 1,
+        ref: "課本 p.94–95＋泰雅文化延伸",
+        exp: "不論山林、離島或河谷，各族群先民都因應當地的潮濕、強風或豪雨條件，就地取材發展出與自然共生的風土智慧。"
+      }
+    ];
+
+    /* ============================================================
+       4. 狀態管理與本機儲存（localStorage 降級保護）
+       ============================================================ */
+    const STORE_KEY = "atayal-culi-land-inquiry-v1";
+    let storageOK = true;
+    function defaultState() {
+      return {
+        warmups: {},
+        predictions: {},
+        evidence: {},
+        tools: {},
+        tasks: {},
+        scenarios: {},
+        transfer: { plan: "", cited: [], role: "", reason: "", monitor: "", submitted: false },
+        quizIdx: 0,
+        quizAnswers: {},
+        quizDone: false,
+        bestScore: null,
+        bestWrongRefs: [],
+        certName: ""
+      };
+    }
+    let state = defaultState();
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) state = Object.assign(defaultState(), JSON.parse(saved));
+    } catch (e) { storageOK = false; }
+
+    function saveState() {
+      updateNavPill();
+      if (!storageOK) return;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { storageOK = false; }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function isLessonDone(id) {
+      const L = LESSONS[id];
+      if (!L) return false;
+      const ev = state.evidence[id];
+      const evOk = ev && ev.passed;
+      const toolOk = state.tools[id] && state.tools[id].passed;
+      const tasksOk = L.tasks.every((_, i) => state.tasks[`${id}-${i}`] === L.tasks[i].answer);
+      const scenOk = L.scenarios.every((s, i) => state.scenarios[`${id}-${i}`] === s.answer);
+      return Boolean(evOk && toolOk && tasksOk && scenOk);
+    }
+
+    function getDoneCount() {
+      return ["land", "coast", "future"].filter(isLessonDone).length + (state.transfer.submitted ? 1 : 0);
+    }
+
+    function updateNavPill() {
+      const pill = document.getElementById("nav-log-pill");
+      if (pill) pill.textContent = `我的紀錄 ${getDoneCount()}/4`;
+    }
+
+    /* ============================================================
+       5. 燈箱檢視（放大圖片或 SVG）
+       ============================================================ */
+    const lb = document.getElementById("lightbox");
+    const lbTitle = document.getElementById("lb-title");
+    const lbBody = document.getElementById("lb-body");
+    const lbCap = document.getElementById("lb-cap");
+    document.getElementById("lb-close").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+
+    function openLightbox(title, htmlContent, caption) {
+      lbTitle.textContent = title;
+      lbBody.innerHTML = htmlContent;
+      lbCap.textContent = caption || "";
+      if (typeof lb.showModal === "function") lb.showModal();
+    }
+
+    /* ============================================================
+       6. 各頁面渲染函式
+       ============================================================ */
+    const app = document.getElementById("app");
+
+    function renderHome() {
+      const doneCount = getDoneCount();
+      const stationList = [
+        { id: "land", num: "第一站", title: "山林與河流：地形如何影響生活", pages: "課本 p.78–85", desc: "從 rgyax（山地）順著 gong（溪流）與 llyung（河流）往下走，認識五大地形與土地利用轉型。", done: isLessonDone("land") },
+        { id: "coast", num: "第二站", title: "跟著溪水去看海：多元海岸與產業", pages: "課本 p.86–89", desc: "沿著溪流入海，比較西部沙岸潟湖、北部岬灣、東部斷崖與南部珊瑚礁。", done: isLessonDone("coast") },
+        { id: "future", num: "第三站", title: "開發與守護：山林與溪流的挑戰", pages: "課本 p.90–93", desc: "對照祖先 Gaga 智慧與廬山溫泉、地層下陷、愛河整治案例，學習永續抉擇。", done: isLessonDone("future") },
+        { id: "transfer", num: "第四站", title: "部落行動提案：護溪與觀光平衡", pages: "在地遷移＋p.94–95", desc: "綜合 4 份田野資料與多方視角，為家鄉溪流提出有證據的行動建議，並探索泰雅穀倉智慧。", done: state.transfer.submitted }
+      ];
+
+      app.innerHTML = `
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Lokah su! 翰林版五上社會第四單元 · 宜蘭南澳金岳部落文化回應版</span>
+            <h1>山林與河流之間</h1>
+            <p class="atayal-sub">Rgyax ru Llyung — 宜蘭金岳泰雅土地探究站</p>
+            <p class="lead">
+              從我們金岳部落（<span class="t-word">alang</span>）背倚的 <span class="t-word">rgyax（山）</span> 與 <span class="t-word">khoni（森林）</span> 出發，沿著鹿皮溪 <span class="t-word">gong（溪流）</span>、南澳北溪 <span class="t-word">llyung（河流）</span> 走到太平洋 <span class="t-word">bcilung（海）</span>。人們怎麼順應土地生活？這些選擇又會如何改變家園？
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#land">Lokah! 開始第一站探究</a>
+              <a class="btn btn-secondary" href="#warmup-box">先練習讀圖暖身</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="images/hero-mountain-stream.jpg" alt="從臺灣高山森林沿著清澈溪流流經山谷部落、丘陵平原到遠方海洋的全景插畫" data-zoom-img="images/hero-mountain-stream.jpg" data-zoom-title="Rgyax ru Llyung｜從金岳山林到太平洋的臺灣地景" data-zoom-cap="順著清澈的溪流，我們能一路看見山地、山谷部落、丘陵、平原與遠方的大海。"/>
+            <span class="media-caption-badge">點擊圖片可放大觀察</span>
+          </div>
+        </section>
+
+        <section class="section-block" style="background:linear-gradient(135deg,#f8f4ea,#edf4ee);padding:18px 22px;">
+          <span class="stage-tag tag-transfer">認識我們的家鄉｜宜蘭南澳金岳部落（alang）</span>
+          <h3 style="margin:4px 0 6px;">依山傍水的 Ropwe（鹿皮溪）與 Ryohen（流興社）記憶</h3>
+          <p style="margin:0;font-size:.94rem;color:var(--ink);">
+            我們的家鄉<strong>金岳部落</strong>位於南澳北溪與<strong>鹿皮溪（舊稱 Ropwe，水鹿出沒之地）</strong>交會處的山腳下，往上游是壯麗的<strong>金岳瀑布</strong>與茂密 <span class="t-word">khoni（森林）</span>，往東即是遼闊的太平洋 <span class="t-word">bcilung（海）</span>。早年祖先從深山舊部落 <strong>Ryohen（流興社）</strong> 與 <strong>Buta（老武塔）</strong> 遷徙而來，在 <span class="t-word">uraw（土地）</span> 上傳承 <span class="t-word">Gaga</span>、小米文化、薯榔染布與 <span class="t-word">sali / khu</span>（家屋與穀倉）智慧。帶著對家鄉的認識，一起出發探索全臺灣的土地故事吧！
+          </p>
+        </section>
+
+        <details class="vocab-box" open>
+          <summary>
+            <span>✦ 宜蘭澤敖利泰雅語（族語E樂園校對）本單元母語詞彙小卡（點此收合 / 展開）</span>
+            <span style="font-size:.82rem;color:var(--muted);">共 ${VOCAB.length} 個核心詞與招呼語</span>
+          </summary>
+          <div class="vocab-grid">
+            ${VOCAB.map(v => `
+              <div class="vocab-chip">
+                <div class="vocab-word">${escapeHtml(v.word)}</div>
+                <div class="vocab-zh">${escapeHtml(v.zh)}</div>
+                <div class="vocab-note">${escapeHtml(v.note)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <p style="margin:10px 0 0;font-size:.82rem;color:var(--muted);">※ 詞彙參考來源：<a href="https://klokah.iformosa.com.tw/" target="_blank" rel="noopener">族語E樂園（宜蘭澤敖利泰雅語）</a>。上課時也可向部落 uba（阿公）、uya（阿嬤）或族語老師請教在地慣用語喔！</p>
+        </details>
+
+        <section class="section-block">
+          <div class="section-head">
+            <div>
+              <span class="stage-tag tag-org">探究路線</span>
+              <h2>四大探究站（已完成 ${doneCount} / 4 站）</h2>
+            </div>
+            <progress value="${doneCount}" max="4" style="max-width:220px;"></progress>
+          </div>
+          <div class="route-grid">
+            ${stationList.map(s => `
+              <article class="station-card">
+                <div>
+                  <div class="station-top">
+                    <span class="station-num">${s.num} · ${s.pages}</span>
+                    <span class="status-pill ${s.done ? 'done' : ''}">${s.done ? '✓ 已完成' : '待探究'}</span>
+                  </div>
+                  <h3>${s.title}</h3>
+                  <p class="station-meta">${s.desc}</p>
+                </div>
+                <div>
+                  <a class="btn ${s.done ? 'btn-secondary' : 'btn-primary'} btn-sm" href="#${s.id}">${s.done ? '再次回顧' : '進入這一站 →'}</a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section-block" id="warmup-box">
+          <span class="stage-tag tag-engage">出發前暖身</span>
+          <h2>讀圖暖身：帶上讀圖工具再上路</h2>
+          <p style="color:var(--muted);margin-top:0;">開始探究前，先完成這 2 題讀圖練習，學會看圖例與判斷河流方向。</p>
+          ${WARMUPS.map(w => {
+            const picked = state.warmups[w.id];
+            const hasPicked = typeof picked === "number";
+            const isOk = hasPicked && picked === w.answer;
+            return `
+              <div class="q-box">
+                <div class="q-title">${w.q}</div>
+                <div class="opt-list">
+                  ${w.options.map((opt, idx) => `
+                    <label class="opt-item">
+                      <input type="radio" name="warm-${w.id}" value="${idx}" ${picked === idx ? "checked" : ""}/>
+                      <span>${opt}</span>
+                    </label>
+                  `).join("")}
+                </div>
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn-stream btn-sm" data-check-warm="${w.id}">檢查答案</button>
+                </div>
+                ${hasPicked ? `<div class="fb ${isOk ? 'ok' : 'warn'}" role="status">${isOk ? w.ok : w.hint}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function renderLesson(id) {
+      const L = LESSONS[id];
+      const pred = state.predictions[id];
+      const evState = state.evidence[id] || { checked: [], checkedOnce: false, passed: false };
+      const toolState = state.tools[id] || { answers: [], checkedOnce: false, passed: false };
+      const done = isLessonDone(id);
+      const nextMap = { land: { hash: "#coast", label: "前往第二站：跟著溪水去看海 →" }, coast: { hash: "#future", label: "前往第三站：開發與守護 →" }, future: { hash: "#transfer", label: "前往第四站：部落行動提案 →" } };
+
+      app.innerHTML = `
+        <div class="btn-row" style="margin-bottom:14px;">
+          <a class="btn btn-secondary btn-sm" href="#home">← 回探究地圖</a>
+          <span class="status-pill ${done ? 'done' : ''}" style="align-self:center;">${done ? '✓ 本站 7 項任務皆已完成' : '完成下方證據檢核、配對、三題挑戰與兩題遷移即可過關'}</span>
+        </div>
+
+        <section class="section-block" style="background:linear-gradient(135deg,#f4efe3,#ebf2ee);">
+          <span class="stage-tag tag-org">${L.num} · ${L.pages}</span>
+          <h2>${L.title}</h2>
+          <p style="margin:0;color:var(--muted);">${L.summary}</p>
+        </section>
+
+        <!-- 1. 投入：先做預測 -->
+        <section class="section-block">
+          <span class="stage-tag tag-engage">投入｜先做一個預測</span>
+          <h3>讀圖之前，先寫下你的想法</h3>
+          <p>${L.predictPrompt}</p>
+          <div class="opt-list">
+            ${L.predictOptions.map((opt, idx) => `
+              <label class="opt-item">
+                <input type="radio" name="pred-${id}" value="${idx}" ${pred === idx ? "checked" : ""} data-pred="${id}"/>
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          ${typeof pred === "number" ? `<div class="fb info" role="status">已記下你的預測！讀完下面的圖解與知識卡後，可以隨時回來看看想法有沒有改變。</div>` : ""}
+        </section>
+
+        <!-- 2. 聚焦：知識卡與互動圖解 -->
+        <section class="section-block">
+          <span class="stage-tag tag-focus">聚焦｜知識卡與動態圖解</span>
+          <h3>仔細讀圖，找出線索</h3>
+          <div class="cards-grid">
+            ${L.cards.map((c, idx) => `
+              <article class="info-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h3 style="margin:0;">${c.title}</h3>
+                  <span class="page-ref">${c.page}</span>
+                </div>
+                <p style="margin:0;font-size:.95rem;">${c.body}</p>
+                ${c.diagram ? `
+                  <figure class="diagram">
+                    <div class="diagram-stage" id="diag-${id}-${idx}" data-zoom-svg="${c.diagram}" data-zoom-title="${escapeHtml(c.title)}" data-zoom-cap="${escapeHtml(c.caption || '')}">
+                      ${SVG_DIAGRAMS[c.diagram]("")}
+                    </div>
+                    <figcaption>
+                      <span>${c.caption || "點擊圖面可放大"}</span>
+                      ${c.animBtns ? `
+                        <div class="btn-row" style="gap:6px;">
+                          ${c.animBtns.map(b => `<button type="button" class="${b.style || 'btn-stream'} btn-sm" data-play-anim="${b.key}" data-anim-mode="${b.mode}" data-target="diag-${id}-${idx}">${b.label}</button>`).join("")}
+                        </div>
+                      ` : ""}
+                    </figcaption>
+                  </figure>
+                ` : ""}
+              </article>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- 3. 聚焦：魔法棒證據檢核 -->
+        <section class="section-block">
+          <span class="stage-tag tag-focus">聚焦｜魔法棒證據檢核</span>
+          <h3>辨別「圖上有證據」與「過度猜測」</h3>
+          <p>${L.evidence.prompt}</p>
+          ${L.evidence.refDiagram ? `
+            <figure class="diagram" style="margin-bottom:14px;">
+              <div class="diagram-stage" id="ev-ref-${id}" data-zoom-svg="${L.evidence.refDiagram.key}" data-zoom-title="${escapeHtml(L.evidence.refDiagram.title)}" data-zoom-cap="${escapeHtml(L.evidence.refDiagram.cap)}">
+                ${SVG_DIAGRAMS[L.evidence.refDiagram.key]("")}
+              </div>
+              <figcaption>
+                <span>${L.evidence.refDiagram.cap}</span>
+                ${L.evidence.refDiagram.key === "slopeBalance" ? `<button type="button" class="btn-earth btn-sm" data-play-anim="slopeBalance" data-anim-mode="landslide" data-target="ev-ref-${id}">▶ 重播強降雨與土石流動畫</button>` : ""}
+              </figcaption>
+            </figure>
+          ` : ""}
+          <div class="opt-list">
+            ${L.evidence.items.map((item, idx) => {
+              const checked = (evState.checked || []).includes(idx);
+              const showFb = evState.checkedOnce && checked;
+              return `
+                <label class="opt-item" style="flex-direction:column;">
+                  <div style="display:flex;gap:10px;align-items:flex-start;">
+                    <input type="checkbox" name="ev-${id}" value="${idx}" ${checked ? "checked" : ""}/>
+                    <span>${item.text}</span>
+                  </div>
+                  ${showFb ? `<div class="opt-fb ${item.correct ? 'ok' : 'warn'}">${item.fb}</div>` : ""}
+                </label>
+              `;
+            }).join("")}
+          </div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-earth" data-check-evidence="${id}"><span id="wand-${id}">✦</span> 用魔法棒檢核證據</button>
+          </div>
+          ${evState.checkedOnce ? `
+            <div class="fb ${evState.passed ? 'ok' : 'warn'}" role="status">
+              ${evState.passed
+                ? "✦ 魔法棒確認：有證據的說法都找齊了，也沒有勾到過度推論的干擾項！"
+                : `目前找到 ${evState.foundCorrect} / ${evState.totalCorrect} 條正確證據${evState.wrongPicked ? `（另有 ${evState.wrongPicked} 條缺乏圖上證據，請看上方提示修正）` : "，還有遺漏的證據喔！"}`
+              }
+            </div>
+          ` : ""}
+        </section>
+
+        <!-- 4. 組織：條件配對表 -->
+        <section class="section-block">
+          <span class="stage-tag tag-org">組織｜條件配對表</span>
+          <h3>${L.tool.title}</h3>
+          <p>${L.tool.desc}</p>
+          <div style="overflow-x:auto;">
+            <table class="match-table">
+              <thead>
+                <tr><th style="width:42%;">環境條件與地形</th><th>對應的土地利用或永續對策</th></tr>
+              </thead>
+              <tbody>
+                ${L.tool.rows.map((row, rIdx) => {
+                  const chosen = toolState.answers ? toolState.answers[rIdx] : "";
+                  const isOk = toolState.checkedOnce && String(chosen) === String(row.ans);
+                  const isWrong = toolState.checkedOnce && String(chosen) !== String(row.ans);
+                  return `
+                    <tr>
+                      <td>
+                        <strong>${row.cond}</strong>
+                        ${row.page ? `<span class="page-badge">${row.page}</span>` : ""}
+                      </td>
+                      <td>
+                        <select data-tool-row="${id}-${rIdx}" aria-label="${escapeHtml(row.cond)}">
+                          <option value="">— 請選擇 —</option>
+                          ${L.tool.options.map((o, oIdx) => `<option value="${oIdx}" ${String(chosen) === String(oIdx) ? "selected" : ""}>${o}</option>`).join("")}
+                        </select>
+                        ${isOk ? `<div class="opt-fb ok">配對正確！${row.explain}</div>` : ""}
+                        ${isWrong ? `<div class="opt-fb warn">再對照左欄條件與上方知識卡線索想一想。</div>` : ""}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn-primary" data-check-tool="${id}">檢查全部配對</button>
+          ${toolState.checkedOnce ? `<div class="fb ${toolState.passed ? 'ok' : 'warn'}" role="status">${toolState.passed ? "太棒了！全部配對正確，你已整理出清楚的因果關聯。" : "還有幾列需要調整，請參考每列下方的提示修改後再檢查一次。"}</div>` : ""}
+        </section>
+
+        <!-- 5. 組織：三道探究挑戰 -->
+        <section class="section-block">
+          <span class="stage-tag tag-org">組織｜三道探究挑戰</span>
+          <h3>用剛整理的線索回答問題</h3>
+          ${L.tasks.map((t, tIdx) => {
+            const picked = state.tasks[`${id}-${tIdx}`];
+            const hasPicked = typeof picked === "number";
+            const ok = hasPicked && picked === t.answer;
+            return `
+              <div class="q-box">
+                <div class="q-title">${t.q}</div>
+                <div class="opt-list">
+                  ${t.options.map((opt, oIdx) => `
+                    <label class="opt-item">
+                      <input type="radio" name="task-${id}-${tIdx}" value="${oIdx}" ${picked === oIdx ? "checked" : ""}/>
+                      <span>${opt}</span>
+                    </label>
+                  `).join("")}
+                </div>
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn-stream btn-sm" data-check-task="${id}" data-tidx="${tIdx}">確認這題</button>
+                </div>
+                ${hasPicked ? `<div class="fb ${ok ? 'ok' : 'warn'}" role="status">${ok ? t.ok : t.hint}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </section>
+
+        <!-- 6. 遷移：用在生活裡（兩題） -->
+        <section class="section-block">
+          <span class="stage-tag tag-transfer">遷移｜用在生活裡（共 2 題）</span>
+          <h3>把學到的概念帶回部落與日常生活</h3>
+          ${L.scenarios.map((s, sIdx) => {
+            const sp = state.scenarios[`${id}-${sIdx}`];
+            const hasSp = typeof sp === "number";
+            const ok = hasSp && sp === s.answer;
+            return `
+              <div class="q-box" ${sIdx === L.scenarios.length - 1 ? 'style="margin-bottom:0;"' : ''}>
+                <div class="q-title">${s.q}</div>
+                <div class="opt-list">
+                  ${s.options.map((opt, oIdx) => `
+                    <label class="opt-item">
+                      <input type="radio" name="scen-${id}-${sIdx}" value="${oIdx}" ${sp === oIdx ? "checked" : ""}/>
+                      <span>${opt}</span>
+                    </label>
+                  `).join("")}
+                </div>
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn-earth btn-sm" data-check-scen="${id}" data-sidx="${sIdx}">送出生活判斷</button>
+                </div>
+                ${hasSp ? `<div class="fb ${ok ? 'ok' : 'warn'}" role="status">${ok ? s.ok : s.hint}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </section>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <a class="btn btn-secondary" href="#home">← 回探究地圖</a>
+          <a class="btn btn-primary" href="${nextMap[id].hash}">${nextMap[id].label}</a>
+        </div>
+      `;
+    }
+
+    function renderTransfer() {
+      const tr = state.transfer;
+      app.innerHTML = `
+        <div class="btn-row" style="margin-bottom:14px;">
+          <a class="btn btn-secondary btn-sm" href="#home">← 回探究地圖</a>
+          <span class="status-pill ${tr.submitted ? 'done' : ''}" style="align-self:center;">${tr.submitted ? '✓ 部落行動提案已送出' : '完成下方表單並至少引用 2 份資料即可過關'}</span>
+        </div>
+
+        <section class="section-block" style="background:linear-gradient(135deg,#f4efe3,#e6f0eb);">
+          <span class="stage-tag tag-transfer">第四站｜宜蘭金岳部落在地遷移任務</span>
+          <h2>金岳部落行動提案：鹿皮溪（Ropwe）與金岳瀑布的護溪與觀光平衡</h2>
+          <p style="color:var(--muted);margin-bottom:14px;">
+            我們金岳 <span class="t-word">alang（部落）</span> 旁的鹿皮溪 <span class="t-word">gong（溪流）</span> 與金岳瀑布清澈碧綠，近年成為熱門溯溪秘境，卻也出現垃圾與干擾 <span class="t-word">’cyux（苦花魚）</span> 的憂慮；同時，返鄉青年正努力結合文化園區、染布與小米體驗推動部落創生。請小五探究員依據下方 4 份田野資料，為金岳提出一份有證據的行動建議！
+          </p>
+          <figure class="diagram">
+            <div class="diagram-stage" data-zoom-img="images/stream-restoration.jpg" data-zoom-title="家鄉溪流生態復育與自然觀察步道" data-zoom-cap="長輩帶著孩子在木造觀察台靜靜欣賞溪中苦花魚，對岸山林保持完整覆蓋。">
+              <img src="images/stream-restoration.jpg" loading="lazy" decoding="async" alt="部落長輩與國小學生在溪邊木棧觀察台觀察清澈溪流中的苦花魚" />
+            </div>
+            <figcaption><span>情境圖：部落溪流護魚與友善觀察空間（點擊可放大）</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="section-block">
+          <span class="stage-tag tag-focus">步驟一｜閱讀 4 份部落田野資料</span>
+          <h3>做決定之前，先蒐集多方證據</h3>
+          <div class="evidence-grid">
+            ${TRANSFER_DATA.evidences.map(ev => `
+              <article class="ev-card">
+                <span class="ev-badge">資料 ${ev.id}</span>
+                ${ev.img ? `
+                  <figure class="diagram" style="margin:6px 0 10px;">
+                    <div class="diagram-stage" data-zoom-img="${ev.img}" data-zoom-title="${escapeHtml(ev.title)}" data-zoom-cap="${escapeHtml(ev.body)}">
+                      <img src="${ev.img}" loading="lazy" decoding="async" alt="${escapeHtml(ev.alt || ev.title)}" />
+                    </div>
+                  </figure>
+                ` : ""}
+                <h3 style="font-size:1rem;">${ev.title}</h3>
+                <p style="margin:0;font-size:.93rem;color:var(--ink);">${ev.body}</p>
+              </article>
+            `).join("")}
+          </div>
+
+          <h3 style="margin-top:18px;">傾聽四種人的聲音（點開閱讀）</h3>
+          <div class="stake-grid">
+            ${TRANSFER_DATA.stakeholders.map(st => `
+              <details class="stake-card">
+                <summary>${st.role}</summary>
+                <p style="margin:8px 0 0;font-size:.92rem;color:var(--muted);">${st.voice}</p>
+              </details>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section-block">
+          <span class="stage-tag tag-transfer">步驟二｜撰寫我的部落行動提案</span>
+          <h3>比較三種方案，提出有證據的建議</h3>
+          <form id="transfer-form" novalidate>
+            <div class="field-group">
+              <label class="field-label">1. 你最支持哪一種方案？（單選）</label>
+              <div class="opt-list">
+                ${TRANSFER_DATA.plans.map(p => `
+                  <label class="opt-item">
+                    <input type="radio" name="tr-plan" value="${p.id}" ${tr.plan === p.id ? "checked" : ""}/>
+                    <div><strong>${p.name}</strong><div style="font-size:.88rem;color:var(--muted);">${p.desc}</div></div>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">2. 你引用了哪幾份田野資料當證據？（請至少勾選 2 份）</label>
+              <div class="btn-row">
+                ${TRANSFER_DATA.evidences.map(ev => `
+                  <label class="opt-item" style="flex:1;min-width:190px;">
+                    <input type="checkbox" name="tr-cited" value="${ev.id}" ${(tr.cited || []).includes(ev.id) ? "checked" : ""}/>
+                    <span><strong>資料 ${ev.id}</strong>：${ev.title.split("｜")[1]}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tr-role">3. 執行方案前，你會最優先找哪一位角色一起討論合作？</label>
+              <select id="tr-role" class="form-select">
+                <option value="">— 請選擇 —</option>
+                ${TRANSFER_DATA.stakeholders.map(st => `<option value="${escapeHtml(st.role)}" ${tr.role === st.role ? "selected" : ""}>${st.role}</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tr-reason">4. 寫出你的理由，以及需要留意的環境或生計影響（至少 15 字，最多 500 字）：</label>
+              <textarea id="tr-reason" maxlength="500" placeholder="例如：我支持方案丙，因為資料 A 顯示苦花魚需要不受干擾的棲地，資料 B 的 Gaga 智慧也提醒我們要為下游守住乾淨溪水；同時方案丙讓返鄉青年能帶預約導覽……">${escapeHtml(tr.reason)}</textarea>
+              <div class="char-hint"><span id="cnt-reason">${(tr.reason || "").length}</span> / 500 字</div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tr-monitor">5. 方案開始後，部落與學校可以怎麼追蹤成效？（至少 10 字，最多 350 字）：</label>
+              <textarea id="tr-monitor" maxlength="350" placeholder="例如：每個月和老師一起記錄苦花魚數量、檢查溪畔有沒有垃圾，並問問導覽青年與長輩的想法是否需要調整。">${escapeHtml(tr.monitor)}</textarea>
+              <div class="char-hint"><span id="cnt-monitor">${(tr.monitor || "").length}</span> / 350 字</div>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-primary">送出我的部落行動提案</button>
+            </div>
+            <div id="tr-msg" role="status">
+              ${tr.submitted ? `<div class="fb ok">✓ 提案已儲存到「我的紀錄」！你現在可以展開下方的對照示例，檢視自己的論證是否完整。</div>` : ""}
+            </div>
+          </form>
+
+          ${tr.submitted ? `
+            <details class="vocab-box" style="margin-top:16px;margin-bottom:0;">
+              <summary>✦ 提案完成後，點此對照一個示範示例（自我檢核）</summary>
+              <div style="margin-top:10px;font-size:.93rem;">
+                <p><strong>示例方向（方案丙）：</strong>依據資料 A（封溪 2 年苦花魚回升 3 倍）與資料 D（山區溪水易暴漲、不適合在行水區蓋水泥），不適合採方案甲；但若採方案乙全面封鎖，會讓返鄉青年失去生計（資料 C）。因此支持<strong>方案丙</strong>，結合資料 B 的 <strong>Gaga 護溪規範</strong>，以架高木棧觀察台、預約制導覽與總量管制兼顧保育、安全與部落生計。</p>
+                <p style="margin-bottom:0;"><strong>追蹤方式示例：</strong>每季由學校師生與部落巡守隊記錄水質、垃圾量與苦花魚族群變化，並定期向部落會議回報調整人數上限。</p>
+              </div>
+            </details>
+          ` : ""}
+        </section>
+
+        <!-- 延伸單元：風土建築跨族群對照（p.94-95 + 泰雅穀倉） -->
+        <section class="section-block">
+          <span class="stage-tag tag-org">延伸學習｜課本 p.94–95＋泰雅風土建築</span>
+          <h2>順應自然的家：泰雅傳統家屋（sali）× 澎湖花宅 × 魯凱石板屋</h2>
+          <p style="color:var(--muted);margin-top:0;">不論住在高山、山谷還是離島，臺灣各地先民都就地取材，打造出與環境共生的建築智慧（點擊任一張圖皆可放大細看結構）。</p>
+          <div class="arch-grid">
+            <article class="arch-card">
+              <figure class="diagram" style="margin-bottom:10px;">
+                <div class="diagram-stage" data-zoom-img="images/atayal-sali.jpg" data-zoom-title="泰雅族傳統積木式原木家屋（sali）" data-zoom-cap="就地取山林原木橫向層層堆疊成厚實牆面防寒防風，牆腳墊青灰石塊防潮，斜屋頂以竹竿與藤條壓鎮抵擋山區強風豪雨。">
+                  <img src="images/atayal-sali.jpg" loading="lazy" decoding="async" alt="泰雅族傳統積木式原木家屋 sali 插畫" />
+                </div>
+              </figure>
+              <h3>泰雅族傳統家屋（<span class="t-word">sali</span>）與穀倉（<span class="t-word">khu</span>）</h3>
+              <p style="font-size:.9rem;margin:0;">家屋 <span class="t-word">sali</span> 以山林原木<strong>橫向積木式堆疊</strong>成厚牆防寒，牆腳墊石防潮，屋頂鋪層並以<strong>長竹竿與藤條壓鎮防風</strong>；部落另設有架高防潮與防鼠板的穀倉 <span class="t-word">khu</span> 守護小米。</p>
+            </article>
+            <article class="arch-card">
+              <figure class="diagram" style="margin-bottom:10px;">
+                <div class="diagram-stage" data-zoom-img="images/penghu-huazhai.jpg" data-zoom-title="澎湖望安花宅聚落與菜宅防風牆（課本 p.94）" data-zoom-cap="面海背靠小山丘，以在地珊瑚礁岩（硓𥑮石）與玄武岩建古厝，並築菜宅矮牆為農作物擋強風。">
+                  <img src="images/penghu-huazhai.jpg" loading="lazy" decoding="async" alt="澎湖花宅聚落硓𥑮石古厝與菜宅防風矮牆插畫" />
+                </div>
+              </figure>
+              <h3>澎湖花宅聚落（課本 p.94）</h3>
+              <p style="font-size:.9rem;margin:0;">面海背靠小山丘，取在地<strong>珊瑚礁岩（硓𥑮石）與玄武岩</strong>建屋，並築起<strong>菜宅矮牆</strong>幫農作物抵擋強勁海風。</p>
+            </article>
+            <article class="arch-card">
+              <figure class="diagram" style="margin-bottom:10px;">
+                <div class="diagram-stage" data-zoom-img="images/rukai-slate-house.jpg" data-zoom-title="魯凱族屏東好茶舊社石板屋（課本 p.95）" data-zoom-cap="背山面溪，以板岩與頁岩不用膠著物堆疊成會呼吸的牆面，屋頂如鱗片排列防強風豪雨，單一低矮出口可防禦。">
+                  <img src="images/rukai-slate-house.jpg" loading="lazy" decoding="async" alt="魯凱族好茶舊社石板屋背山面溪與鱗片狀屋頂插畫" />
+                </div>
+              </figure>
+              <h3>魯凱族石板屋（課本 p.95）</h3>
+              <p style="font-size:.9rem;margin:0;">屏東好茶舊社背山面溪，以<strong>板岩與頁岩</strong>不加膠著物堆疊，縫隙能通風散煙（會呼吸的房子），屋頂如百步蛇鱗片防風雨。</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <a class="btn btn-secondary" href="#future">← 回第三站</a>
+          <a class="btn btn-primary" href="#quiz">前往 15 題單元檢核（含 5 題素養探索）→</a>
+        </div>
+      `;
+
+      // Bind live draft & submit
+      const form = document.getElementById("transfer-form");
+      const reasonEl = document.getElementById("tr-reason");
+      const monitorEl = document.getElementById("tr-monitor");
+      const syncDraft = () => {
+        const plan = form.querySelector('input[name="tr-plan"]:checked')?.value || "";
+        const cited = Array.from(form.querySelectorAll('input[name="tr-cited"]:checked')).map(i => i.value);
+        const role = document.getElementById("tr-role").value;
+        state.transfer.plan = plan;
+        state.transfer.cited = cited;
+        state.transfer.role = role;
+        state.transfer.reason = reasonEl.value;
+        state.transfer.monitor = monitorEl.value;
+        document.getElementById("cnt-reason").textContent = reasonEl.value.length;
+        document.getElementById("cnt-monitor").textContent = monitorEl.value.length;
+        saveState();
+      };
+      form.addEventListener("input", syncDraft);
+      form.addEventListener("change", syncDraft);
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        syncDraft();
+        const errs = [];
+        if (!state.transfer.plan) errs.push("請選擇一個支持的方案");
+        if (state.transfer.cited.length < 2) errs.push("請至少勾選 2 份田野資料當作證據");
+        if (!state.transfer.role) errs.push("請選擇優先傾聽與合作的角色");
+        if (state.transfer.reason.trim().length < 15) errs.push("理由與影響說明請至少寫滿 15 個字");
+        if (state.transfer.monitor.trim().length < 10) errs.push("追蹤成效的方法請至少寫滿 10 個字");
+        const msgBox = document.getElementById("tr-msg");
+        if (errs.length) {
+          msgBox.innerHTML = `<div class="fb warn">還差一點點喔！請補齊以下項目：<br>• ${errs.join("<br>• ")}</div>`;
+          return;
+        }
+        state.transfer.submitted = true;
+        saveState();
+        renderTransfer();
+      });
+    }
+
+    function renderQuiz() {
+      if (state.quizDone) {
+        let correct = 0;
+        const wrongRefs = [];
+        QUIZ.forEach((item, idx) => {
+          if (state.quizAnswers[idx] === item.ans) correct++;
+          else wrongRefs.push(`${item.ref}（第 ${idx + 1} 題）`);
+        });
+        const score = Math.round((correct / QUIZ.length) * 100);
+        if (state.bestScore === null || score > state.bestScore) {
+          state.bestScore = score;
+          state.bestWrongRefs = wrongRefs;
+          saveState();
+        }
+        app.innerHTML = `
+          <section class="section-block">
+            <span class="stage-tag tag-org">單元檢核結果</span>
+            <h2>本次成績：${correct} / ${QUIZ.length} 題答對（${score} 分）</h2>
+            <p style="color:var(--muted);">本機歷史最高分：<strong>${state.bestScore} 分</strong>（達 80 分且完成 4 站即可在「我的紀錄」解鎖學習證書！）</p>
+            ${wrongRefs.length
+              ? `<div class="fb warn">建議回頭翻閱課本複習：${wrongRefs.join("、")}</div>`
+              : `<div class="fb ok">太強了！15 題（含 5 題臺灣素養探索題）全部答對，你非常擅長從圖表與文本中找證據做判斷！</div>`}
+            <div class="btn-row" style="margin-top:16px;">
+              <button type="button" class="btn-primary" id="quiz-restart">重新練習一次</button>
+              <a class="btn btn-secondary" href="#log">前往「我的紀錄」查看證書</a>
+            </div>
+            <details class="vocab-box" style="margin-top:18px;margin-bottom:0;">
+              <summary>展開回看 15 題逐題解析</summary>
+              <div style="margin-top:12px;">
+                ${QUIZ.map((item, idx) => {
+                  const ua = state.quizAnswers[idx];
+                  const ok = ua === item.ans;
+                  return `
+                    <div class="q-box">
+                      <div class="q-title">${idx + 1}. ${item.q} <span class="status-pill ${ok ? 'done' : ''}">${ok ? '✓ 答對' : '✗ 需複習'}</span></div>
+                      <div style="font-size:.9rem;">你的作答：${item.opts[ua] ?? "未作答"} ｜ 正解：<strong>${item.opts[item.ans]}</strong>（${item.ref}）</div>
+                      <div style="font-size:.88rem;color:var(--muted);margin-top:4px;">解析：${item.exp}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </details>
+          </section>
+        `;
+        document.getElementById("quiz-restart").addEventListener("click", () => {
+          state.quizIdx = 0; state.quizAnswers = {}; state.quizDone = false;
+          saveState(); renderQuiz();
+        });
+        return;
+      }
+
+      let idx = state.quizIdx || 0;
+      if (idx >= QUIZ.length) { idx = 0; state.quizIdx = 0; }
+      const item = QUIZ[idx];
+      const answered = typeof state.quizAnswers[idx] === "number";
+      const ok = answered && state.quizAnswers[idx] === item.ans;
+
+      app.innerHTML = `
+        <section class="section-block">
+          <div class="section-head">
+            <div>
+              <span class="stage-tag tag-focus">${item.tag || `單元素養檢核`} · 第 ${idx + 1} / ${QUIZ.length} 題</span>
+              <h2>單元檢核（共 15 題：10 題概念＋5 題臺灣素養探索）</h2>
+            </div>
+            <div style="min-width:180px;">
+              <div style="font-size:.82rem;color:var(--muted);text-align:right;">進度 ${idx + 1} / ${QUIZ.length}</div>
+              <progress value="${idx + 1}" max="${QUIZ.length}"></progress>
+            </div>
+          </div>
+
+          ${item.stimulus ? `<div class="quiz-stimulus">${item.stimulus}</div>` : ""}
+
+          <div class="q-box">
+            <div class="q-title">${idx + 1}. ${item.q}</div>
+            <div class="opt-list">
+              ${item.opts.map((opt, oIdx) => `
+                <label class="opt-item">
+                  <input type="radio" name="q-curr" value="${oIdx}" ${state.quizAnswers[idx] === oIdx ? "checked" : ""} ${answered ? "disabled" : ""}/>
+                  <span>${opt}</span>
+                </label>
+              `).join("")}
+            </div>
+            <div class="btn-row" style="margin-top:14px;">
+              ${!answered ? `<button type="button" class="btn-primary" id="q-submit">送出這題</button>` : ""}
+              ${answered && idx < QUIZ.length - 1 ? `<button type="button" class="btn-stream" id="q-next">下一題 →</button>` : ""}
+              ${answered && idx === QUIZ.length - 1 ? `<button type="button" class="btn-earth" id="q-finish">查看總成績 →</button>` : ""}
+            </div>
+            ${answered ? `
+              <div class="fb ${ok ? 'ok' : 'warn'}" role="status">
+                ${ok ? "✓ 答對了！" : `再確認一下，正確答案是「${item.opts[item.ans]}」。`}<br/>
+                ${item.exp}（${item.ref}）
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+
+      const submitBtn = document.getElementById("q-submit");
+      if (submitBtn) {
+        submitBtn.addEventListener("click", () => {
+          const picked = app.querySelector('input[name="q-curr"]:checked');
+          if (!picked) { alert("請先選擇一個答案再送出喔！"); return; }
+          state.quizAnswers[idx] = Number(picked.value);
+          saveState(); renderQuiz();
+        });
+      }
+      const nextBtn = document.getElementById("q-next");
+      if (nextBtn) nextBtn.addEventListener("click", () => { state.quizIdx = idx + 1; saveState(); renderQuiz(); });
+      const finBtn = document.getElementById("q-finish");
+      if (finBtn) finBtn.addEventListener("click", () => { state.quizDone = true; saveState(); renderQuiz(); });
+    }
+
+    function renderTeacher() {
+      app.innerHTML = `
+        <section class="teacher-hero">
+          <div class="teacher-eyebrow">教師備課 · 翰林版五上社會第四單元（宜蘭南澳金岳部落×宜蘭澤敖利泰雅語文化回應版）</div>
+          <h1>教材分析與教學安排</h1>
+          <p style="margin:0;color:var(--muted);">單元提問：自然環境如何影響人們使用土地的方式？人的選擇又如何改變環境？</p>
+        </section>
+
+        <section class="section-block">
+          <h2>文本的概念結構</h2>
+          <p style="color:var(--muted);margin-top:0;">核心概念是人地互動與 Gaga 永續共生。從宜蘭金岳部落（鹿皮溪 Ropwe、南澳北溪、流興社 Ryohen 與老武塔 Buta 遷徙脈絡）出發，依序讀出環境條件、人的選擇、對生活與環境的影響，用不同地方或時段的證據檢查自己提出的解釋。</p>
+          <div style="overflow-x:auto;">
+            <table class="teacher-table">
+              <thead>
+                <tr>
+                  <th style="width:22%;">教材範圍</th>
+                  <th style="width:36%;">事例與概念</th>
+                  <th>預期學生可以說明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>第 1 課 · p.78–85</strong></td>
+                  <td>板塊隆起與侵蝕作用、河川上下游、五種地形獨立大圖常例。概念：空間、適應、變遷。</td>
+                  <td>地形與水源會帶來機會及限制。太平山、桃園埤塘的利用也會隨政策、產業與保育觀念變動（並連結金岳部落 rgyax、khoni 與鹿皮溪 gong 的生活經驗）。</td>
+                </tr>
+                <tr>
+                  <td><strong>第 2 課 · p.86–89</strong></td>
+                  <td>四區海岸獨立大圖（七股潟湖、北部岬灣、東部清水斷崖與豐濱梯田、南部珊瑚礁）。概念：區域差異、適應。</td>
+                  <td>先以圖讀比較岸形或水域條件（連結南澳金岳面東太平洋與蘇花斷崖），再解釋哪種活動適合。港口是否可用仍需水深、風浪等證據。</td>
+                </tr>
+                <tr>
+                  <td><strong>第 3 課 · p.90–93</strong></td>
+                  <td>原民山林共生智慧、廬山溫泉土石流（動畫）、超抽地下水地層下陷（動畫）、愛河、海洋垃圾。概念：因果、風險、永續。</td>
+                  <td>從開發需求檢視可能影響，再用安全、生活及生態三項條件與 Gaga 倫理評估做法，並連結金岳鹿皮溪與南澳北溪水源守護。</td>
+                </tr>
+                <tr>
+                  <td><strong>課本延伸 · p.94–99</strong></td>
+                  <td>風土建築（泰雅積木式原木家屋 sali 與穀倉 khu、澎湖花宅、魯凱石板屋）與臺灣農業發展年表。概念：調適、延續與改變。</td>
+                  <td>網站以泰雅傳統家屋、花宅與石板屋作為遷移延伸；課堂可另讀 p.96–99，追問水利、工具與作物如何改變土地利用。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="teacher-callout">
+            <strong>可遷移的概念通則</strong>
+            人們會因應環境條件與當時需求，選擇不同的土地利用方式。人的選擇也會改變環境，因而需要根據證據與 Gaga 永續精神調整做法。
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2>108 課綱與可見的學習成果</h2>
+          <p style="color:var(--muted);margin-top:0;">依據《十二年國教社會領域課程綱要》（第三學習階段），將課綱條文轉為學生在網站中可完成的讀圖、比較、解釋與論證。</p>
+          <div style="overflow-x:auto;">
+            <table class="teacher-table">
+              <thead>
+                <tr>
+                  <th style="width:44%;">課綱重點（依官方領綱原文）</th>
+                  <th>網站中的學習證據</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ab-Ⅲ-3（學習內容）</strong><br/>自然環境、自然災害及經濟活動，和生活空間的使用有關聯性。</td>
+                  <td>依五種地形獨立大圖、四種海岸或廬山溫泉案例，說出一組環境條件、災害風險與土地利用方式的關聯。</td>
+                </tr>
+                <tr>
+                  <td><strong>Bb-Ⅲ-1（學習內容）</strong><br/>自然與人文環境的交互影響，造成生活空間型態的差異與多元。</td>
+                  <td>比較山地（部落 rgyax／gong 與太平山）、丘陵、台地、盆地、平原與四種海岸，並對照泰雅高腳穀倉 khu、澎湖花宅與魯凱石板屋的空間適應。</td>
+                </tr>
+                <tr>
+                  <td><strong>Af-Ⅲ-1（學習內容）</strong><br/>為了確保基本人權、維護生態環境的永續發展，全球須共同關心許多議題。</td>
+                  <td>從山坡地開發、超抽地下水、愛河汙水與海洋垃圾案例，辨別哪些永續做法能降低對環境的傷害。</td>
+                </tr>
+                <tr>
+                  <td><strong>3b-Ⅲ-2（學習表現）</strong><br/>摘取及整理社會議題相關資料的重點，判讀其正確性及價值，並加以描述和解釋。</td>
+                  <td>用 p.78–80、p.86–88 的圖例、位置與「魔法棒證據檢核」判讀圖文證據，辨別過度推論與圖上線索的限制。</td>
+                </tr>
+                <tr>
+                  <td><strong>1c-Ⅲ-2（學習表現）</strong><br/>檢視社會現象或事件之間的關係，並想像在不同的條件下，推測其可能的發展。</td>
+                  <td>藉條件配對表與交叉比對表解釋地形／海岸利用差異，改變一項條件（如溪水暴漲或遊客人數）再推測可能影響。</td>
+                </tr>
+                <tr>
+                  <td><strong>3d-Ⅲ-2（學習表現）</strong><br/>探究社會議題發生的原因與影響，評估與選擇合適的解決方案。</td>
+                  <td>比較家鄉溪流復育與觀光的三個方案，引用至少兩份田野資料，說明取捨理由及後續追蹤方法。</td>
+                </tr>
+                <tr>
+                  <td><strong>社-E-A2、社-E-B1、社-E-C1（核心素養）</strong><br/>敏覺環境變遷並思考解決方法；運用文字及圖像表徵解釋訊息；關懷自然環境並養成社會責任感。</td>
+                  <td>查考過程與影響，運用圖像及文字表達行動提案，關懷部落（alang）自然環境與公共利益；課堂討論可結合 <strong>3c-Ⅲ-1</strong>（聆聽他人意見，表達自我觀點，並能與他人討論）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="teacher-footnote">
+            <a href="https://stv.naer.edu.tw/data/course_outline/pta_18535_6408773_60398.pdf" target="_blank" rel="noopener">正式課綱｜國家教育研究院（十二年國教社會領域課程綱要 PDF）</a>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2>九節課建議走法</h2>
+          <div style="overflow-x:auto;">
+            <table class="teacher-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">節次</th>
+                  <th style="width:26%;">探究策略</th>
+                  <th>教材與形成性評量</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>第 1–2 節 · 地形</strong></td>
+                  <td>看圖預測、動畫觀察、證據句挑、條件與用途配對</td>
+                  <td>p.78–85。操作 3 組動畫（板塊隆起、風雨侵蝕、河水入海），依五種地形獨立大圖整理「條件、行動、結果」，對照太平山與金岳部落 khoni（森林）與鹿皮溪的永續變遷（排課緊湊時亦可採 40 分鐘精實版一節走完第一站）。</td>
+                </tr>
+                <tr>
+                  <td><strong>第 3–4 節 · 海岸</strong></td>
+                  <td>比較與對照、交叉比對表</td>
+                  <td>p.86–89。運用四區海岸獨立大圖，先比七股和岬灣，再加入東部（連結南澳蘇花海岸）及南部珊瑚礁。學生說明一條圖像證據與一項資料限制。</td>
+                </tr>
+                <tr>
+                  <td><strong>第 5–6 節 · 保育</strong></td>
+                  <td>看圖讀事件、災害動畫因果鏈、對比表</td>
+                  <td>p.90–93。操作 2 組新動畫（強降雨山坡地土石流倒塌、超抽地下水地層下陷），將廬山開發、災害、調查與遷徙依序串起，並對照愛河整治與海洋減塑。</td>
+                </tr>
+                <tr>
+                  <td><strong>第 7 節 · 統整</strong></td>
+                  <td>概念歸納、單元檢核</td>
+                  <td>寫下兩個案例共同呈現的通則，再用不同的第三個例子檢驗；完成站內 15 題高誘答單元檢核（10 題概念＋5 題讀圖/讀表/閱讀臺灣素養探索題）。</td>
+                </tr>
+                <tr>
+                  <td><strong>第 8–9 節 · 遷移</strong></td>
+                  <td>多元觀點與證據提案</td>
+                  <td>閱讀金岳部落 4 份圖文田野資料（鹿皮溪 Ropwe 苦花魚、uba/uya 與 Ryohen/Buta 的 Gaga、搗小米麻糬文化體驗、山區午後暴漲），在網站寫下行動提案並對照泰雅積木式家屋 sali、花宅與石板屋。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="teacher-callout">
+            <strong>追問句</strong>
+            「指給我看，你從圖上哪裡找到線索？」、「你引用的資料能證明什麼？」、「如果溪水暴漲或遊客人數改變，你的方案要調整哪裡？」
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2>部落護溪行動提案評量規準</h2>
+          <p style="color:var(--muted);margin-top:0;">用口頭說明或站內文字作為評量作品，依下表給回饋。</p>
+          <div style="overflow-x:auto;">
+            <table class="teacher-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">觀察面向</th>
+                  <th style="width:24%;">發展中</th>
+                  <th style="width:28%;">達成</th>
+                  <th style="width:30%;">進階</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>證據與推論</strong></td>
+                  <td>說出自己的喜好或一條線索。</td>
+                  <td>引用兩份資料，說明它們如何支持方案。</td>
+                  <td>說出資料的限制，並提出還需要查的資料。</td>
+                </tr>
+                <tr>
+                  <td><strong>比較與取捨</strong></td>
+                  <td>說出做法。</td>
+                  <td>說出方案的好處和一項可衡量的影響。</td>
+                  <td>能說明不同角色（如 uba/uya、返鄉青年、遊客）的觀點，提出調整方式。</td>
+                </tr>
+                <tr>
+                  <td><strong>行動與追蹤</strong></td>
+                  <td>提出籠統的希望。</td>
+                  <td>提出可觀察的項目和時間。</td>
+                  <td>說明如何比較行動前後的資料（如 ’cyux 數量、垃圾量），依結果修正。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="teacher-footnote">
+            網站示意圖依《翰林版國小社會五上》第四單元改編，家鄉溪流生態復育與觀光平衡為課堂模擬情境。<br/>
+            族語詞彙依 <a href="https://klokah.iformosa.com.tw/" target="_blank" rel="noopener">族語E樂園（宜蘭澤敖利泰雅語）</a> 校對（可於程式碼頂端 <code>VOCAB</code> 陣列依部落腔調微調）；全站圖文嚴守原住民族傳統智慧創作專用權規範，未使用受保護之特定部落神聖圖騰。
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLog() {
+      const doneCount = getDoneCount();
+      const score = state.bestScore;
+      const unlocked = doneCount === 4 && score !== null && score >= 80;
+      const tr = state.transfer;
+      const chosenPlan = TRANSFER_DATA.plans.find(p => p.id === tr.plan);
+
+      app.innerHTML = `
+        <section class="section-block no-print">
+          <span class="stage-tag tag-org">學習歷程總覽</span>
+          <h2>我的探究紀錄</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0;">
+            <div class="ev-card">
+              <div style="font-size:.85rem;color:var(--muted);">四站探究完成度</div>
+              <div style="font-size:1.6rem;font-weight:900;color:var(--forest);">${doneCount} / 4 站</div>
+              <progress value="${doneCount}" max="4"></progress>
+            </div>
+            <div class="ev-card">
+              <div style="font-size:.85rem;color:var(--muted);">單元檢核最高分</div>
+              <div style="font-size:1.6rem;font-weight:900;color:var(--stream);">${score === null ? "尚未測驗" : `${score} 分`}</div>
+              <div style="font-size:.82rem;color:var(--muted);">達 80 分符合證書條件</div>
+            </div>
+          </div>
+
+          <h3>我的部落行動提案摘要</h3>
+          ${tr.submitted ? `
+            <div class="q-box">
+              <p style="margin:0 0 6px;"><strong>支持方案：</strong>${escapeHtml(chosenPlan ? chosenPlan.name : "")}</p>
+              <p style="margin:0 0 6px;"><strong>引用資料：</strong>資料 ${(tr.cited || []).join("、資料 ")} ｜ <strong>優先合作對象：</strong>${escapeHtml(tr.role)}</p>
+              <p style="margin:0 0 6px;"><strong>理由與影響：</strong>${escapeHtml(tr.reason)}</p>
+              <p style="margin:0;"><strong>追蹤方式：</strong>${escapeHtml(tr.monitor)}</p>
+            </div>
+          ` : `<p style="color:var(--muted);">尚未送出第四站「部落行動提案」，<a href="#transfer">點此前往撰寫</a>。</p>`}
+        </section>
+
+        <section class="section-block">
+          <div class="no-print">
+            <span class="stage-tag tag-transfer">學習證書</span>
+            <h2>泰雅土地小探究員證書</h2>
+            ${unlocked
+              ? `<p style="color:var(--ok);font-weight:700;">恭喜你完成全部 4 站探究且單元檢核達 80 分以上！請輸入姓名或族名後列印或另存 PDF：</p>`
+              : `<p style="color:var(--muted);">完成 <strong>4 站探究</strong>（目前 ${doneCount}/4）且 <strong>單元檢核達 80 分以上</strong>（目前 ${score === null ? "尚未測驗" : score + " 分"}）後即可正式解鎖列印證書。</p>`}
+            <div class="btn-row" style="align-items:center;margin-bottom:14px;">
+              <input type="text" id="cert-name-input" placeholder="請輸入學生姓名或族名" value="${escapeHtml(state.certName)}" style="max-width:260px;" ${unlocked ? "" : "disabled"}/>
+              <button type="button" class="btn-primary" id="btn-print-cert" ${unlocked ? "" : "disabled"}>列印或另存 PDF（A4 橫式）</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-reset-all" style="margin-left:auto;">清除本機全部紀錄</button>
+            </div>
+          </div>
+
+          ${unlocked ? `
+            <div class="cert-box" id="cert-preview">
+              <div style="font-size:.92rem;font-weight:700;color:var(--stream);letter-spacing:.12em;">RGYAX RU LLYUNG · 宜蘭南澳金岳部落泰雅土地探究站</div>
+              <div class="cert-title">臺灣土地探究結業證書</div>
+              <p style="margin:8px 0;">Lokah su! 茲證明金岳小探究員</p>
+              <div class="cert-name" id="cert-name-display">${escapeHtml(state.certName || "（請輸入姓名）")}</div>
+              <p style="max-width:620px;margin:10px auto;color:var(--ink);">
+                完成翰林版五上社會第四單元〈土地的利用與變遷〉四大站點探究，並以證據提出「金岳部落鹿皮溪（Ropwe）與金岳瀑布生態復育與觀光平衡」行動提案，單元檢核成績達 <strong>${score} 分</strong>，Mhway su balay！特頒此狀，以資鼓勵！
+              </p>
+              <div style="margin-top:20px;font-size:.88rem;color:var(--muted);">
+                發證日期：${new Date().toLocaleDateString("zh-TW")} ｜ 核心精神：順應 uraw、遵循 Gaga、守護 rgyax ru gong
+              </div>
+            </div>
+          ` : ""}
+        </section>
+      `;
+
+      const nameInput = document.getElementById("cert-name-input");
+      if (nameInput) {
+        nameInput.addEventListener("input", () => {
+          state.certName = nameInput.value;
+          saveState();
+          const disp = document.getElementById("cert-name-display");
+          if (disp) disp.textContent = state.certName || "（請輸入姓名）";
+        });
+      }
+      const printBtn = document.getElementById("btn-print-cert");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+      const resetBtn = document.getElementById("btn-reset-all");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (confirm("確定要清除這台裝置上的所有作答與提案紀錄嗎？")) {
+            state = defaultState();
+            saveState();
+            renderLog();
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       7. 頂層事件委派與 Hash 路由
+       ============================================================ */
+    document.addEventListener("click", (e) => {
+      // 燈箱：放大圖片
+      const zImg = e.target.closest("[data-zoom-img]");
+      if (zImg) {
+        openLightbox(
+          zImg.dataset.zoomTitle || "放大檢視",
+          `<img src="${zImg.dataset.zoomImg}" alt="${escapeHtml(zImg.dataset.zoomTitle || '')}"/>`,
+          zImg.dataset.zoomCap || ""
+        );
+        return;
+      }
+      // 燈箱：放大 SVG（避開內部按鈕）
+      if (!e.target.closest("button")) {
+        const zSvg = e.target.closest("[data-zoom-svg]");
+        if (zSvg && SVG_DIAGRAMS[zSvg.dataset.zoomSvg]) {
+          openLightbox(
+            zSvg.dataset.zoomTitle || "教學圖解",
+            SVG_DIAGRAMS[zSvg.dataset.zoomSvg](false),
+            zSvg.dataset.zoomCap || ""
+          );
+          return;
+        }
+      }
+
+      // 播放 SVG 動畫
+      const animBtn = e.target.closest("[data-play-anim]");
+      if (animBtn) {
+        const key = animBtn.dataset.playAnim;
+        const mode = animBtn.dataset.animMode || "play";
+        const target = document.getElementById(animBtn.dataset.target);
+        if (target && SVG_DIAGRAMS[key]) {
+          target.innerHTML = SVG_DIAGRAMS[key]("");
+          void target.offsetWidth;
+          target.innerHTML = SVG_DIAGRAMS[key](mode);
+        }
+        return;
+      }
+
+      // 暖身檢查
+      const warmBtn = e.target.closest("[data-check-warm]");
+      if (warmBtn) {
+        const wid = warmBtn.dataset.checkWarm;
+        const checked = app.querySelector(`input[name="warm-${wid}"]:checked`);
+        if (!checked) { alert("請先選擇一個選項再檢查喔！"); return; }
+        state.warmups[wid] = Number(checked.value);
+        saveState();
+        renderHome();
+        return;
+      }
+
+      // 魔法棒證據檢核
+      const evBtn = e.target.closest("[data-check-evidence]");
+      if (evBtn) {
+        const id = evBtn.dataset.checkEvidence;
+        const L = LESSONS[id];
+        const checked = Array.from(app.querySelectorAll(`input[name="ev-${id}"]:checked`)).map(i => Number(i.value));
+        const totalCorrect = L.evidence.items.filter(x => x.correct).length;
+        const foundCorrect = checked.filter(idx => L.evidence.items[idx].correct).length;
+        const wrongPicked = checked.filter(idx => !L.evidence.items[idx].correct).length;
+        const passed = foundCorrect === totalCorrect && wrongPicked === 0;
+        state.evidence[id] = { checked, checkedOnce: true, passed, foundCorrect, totalCorrect, wrongPicked };
+        saveState();
+        renderLesson(id);
+        const wand = document.getElementById(`wand-${id}`);
+        if (wand) wand.classList.add("wand-active");
+        return;
+      }
+
+      // 配對表檢查
+      const toolBtn = e.target.closest("[data-check-tool]");
+      if (toolBtn) {
+        const id = toolBtn.dataset.checkTool;
+        const L = LESSONS[id];
+        const answers = L.tool.rows.map((_, rIdx) => {
+          const sel = app.querySelector(`[data-tool-row="${id}-${rIdx}"]`);
+          return sel ? sel.value : "";
+        });
+        const passed = L.tool.rows.every((r, rIdx) => String(answers[rIdx]) === String(r.ans));
+        state.tools[id] = { answers, checkedOnce: true, passed };
+        saveState();
+        renderLesson(id);
+        return;
+      }
+
+      // 三道探究挑戰
+      const taskBtn = e.target.closest("[data-check-task]");
+      if (taskBtn) {
+        const id = taskBtn.dataset.checkTask;
+        const tIdx = Number(taskBtn.dataset.tidx);
+        const checked = app.querySelector(`input[name="task-${id}-${tIdx}"]:checked`);
+        if (!checked) { alert("請先選擇一個答案喔！"); return; }
+        state.tasks[`${id}-${tIdx}`] = Number(checked.value);
+        saveState();
+        renderLesson(id);
+        return;
+      }
+
+      // 生活遷移題（兩題）
+      const scenBtn = e.target.closest("[data-check-scen]");
+      if (scenBtn) {
+        const id = scenBtn.dataset.checkScen;
+        const sIdx = Number(scenBtn.dataset.sidx);
+        const checked = app.querySelector(`input[name="scen-${id}-${sIdx}"]:checked`);
+        if (!checked) { alert("請先選擇一個判斷喔！"); return; }
+        state.scenarios[`${id}-${sIdx}`] = Number(checked.value);
+        saveState();
+        renderLesson(id);
+        return;
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      const predEl = e.target.closest("[data-pred]");
+      if (predEl) {
+        const id = predEl.dataset.pred;
+        state.predictions[id] = Number(predEl.value);
+        saveState();
+        renderLesson(id);
+      }
+    });
+
+    function router() {
+      const raw = (location.hash || "#home").replace(/^#/, "");
+      const route = raw === "warmup-box" ? "home" : raw;
+      document.querySelectorAll("nav.main-nav a").forEach(a => {
+        const key = a.dataset.nav;
+        const active = (route === key) || (key === "home" && ["land", "coast", "future", "transfer"].includes(route));
+        if (active) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+
+      if (route === "land" || route === "coast" || route === "future") renderLesson(route);
+      else if (route === "transfer") renderTransfer();
+      else if (route === "quiz") renderQuiz();
+      else if (route === "teacher") renderTeacher();
+      else if (route === "log") renderLog();
+      else renderHome();
+
+      updateNavPill();
+      if (raw === "warmup-box") {
+        setTimeout(() => document.getElementById("warmup-box")?.scrollIntoView({ behavior: "smooth" }), 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    window.addEventListener("hashchange", router);
+    router();
+  })();
+  </script>
+</body>
+</html>
