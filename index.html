@@ -166,11 +166,25 @@
       gap: 10px; margin-top: 14px;
     }
     .vocab-chip {
-      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
+    .vocab-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .vocab-word { font-weight: 800; color: var(--forest); font-size: 1rem; }
     .vocab-zh { font-size: 0.88rem; color: var(--ink); font-weight: 600; }
     .vocab-note { font-size: 0.78rem; color: var(--muted); }
+    .btn-wand-audio {
+      padding: 4px 10px; font-size: 0.8rem; font-weight: 800; border-radius: 999px;
+      background: var(--ochre-soft); color: #7a4f0f; border: 1px solid #e2c48c;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+      transition: background .18s, transform .15s, color .18s;
+    }
+    .btn-wand-audio:hover { background: var(--ochre); color: #fff; border-color: var(--ochre); }
+    .btn-wand-audio.playing { background: var(--earth); color: #fff; border-color: var(--earth); }
+    .btn-wand-audio.playing .wand-ico { display: inline-block; animation: wandSpin .7s ease infinite; }
+    .audio-status-bar {
+      margin-top: 10px; font-size: 0.84rem; color: var(--stream); font-weight: 700; min-height: 1.4em;
+    }
     .t-word {
       font-weight: 700; color: var(--earth);
       background: var(--earth-soft); padding: 1px 6px; border-radius: 6px; font-size: 0.94em;
@@ -546,25 +560,27 @@
   <script>
   (() => {
     /* ============================================================
-       1. 宜蘭澤敖利泰雅語詞彙表（依族語E樂園 klokah.iformosa.com.tw 校對）
+       1. 宜蘭澤敖利泰雅語詞彙表（依族語E樂園 did=11 宜蘭澤敖利泰雅語校對＋官方真人音檔）
        ============================================================ */
     const VOCAB = [
-      { word: "Lokah su!", zh: "你好！加油！", note: "課堂問候與彼此鼓勵的溫暖招呼語" },
-      { word: "Mhway su balay!", zh: "非常謝謝你！", note: "感謝 uba、uya、夥伴與大自然的回饋語" },
-      { word: "rgyax / rrgyax", zh: "山／山林", note: "環繞金岳部落、河川發源的山脈" },
-      { word: "khoni", zh: "森林", note: "祖先守護、涵養溪流水源的茂密山林" },
-      { word: "gong", zh: "溪流、小溪", note: "流經部落旁的清澈溪流（如鹿皮溪 Ropwe）" },
-      { word: "llyung", zh: "河、河流", note: "匯流奔向太平洋的大河（如南澳北溪）" },
-      { word: "’sya", zh: "水", note: "潔淨珍貴的生命水源（’sya llyung 河水）" },
-      { word: "uraw", zh: "土地、泥土", note: "滋養小米、作物與部落家園的大地" },
-      { word: "btunux", zh: "石頭、岩石", note: "溪谷巨石與山林地景的組成" },
-      { word: "alang", zh: "部落、村莊", note: "我們的家園——宜蘭南澳金岳部落" },
-      { word: "bcilung", zh: "海", note: "南澳東方遼闊的太平洋（海洋 bcilung mtux ’sya）" },
-      { word: "wagi", zh: "太陽、陽光", note: "照耀山林與農作的溫暖陽光" },
-      { word: "’cyux", zh: "魚、魚類", note: "清澈鹿皮溪裡珍貴的苦花魚生態指標" },
-      { word: "uba / uya", zh: "祖父（阿公）／祖母（阿嬤）", note: "傳承流興社、老武塔故事與山林智慧的長輩" },
-      { word: "sali / khu", zh: "房子（家）／穀倉", note: "金岳文化園區呈現的傳統家屋與高腳穀倉" },
-      { word: "Gaga", zh: "祖訓與生活規範", note: "泰雅族人與土地、溪流、族人共生的準則" }
+      { word: "Lokah su!", zh: "你好！加油！", note: "課堂問候與彼此鼓勵的溫暖招呼語", audio: "https://klokah.tw/extension/con_data/sound/11/word/11c16w2.mp3" },
+      { word: "Mhway su calay!", zh: "謝謝／非常謝謝你", note: "感謝 uba、uya、夥伴與大自然（音檔為 mhway 謝謝）", audio: "https://web.klokah.tw/vocabulary/audio/word/11/34-35.wav" },
+      { word: "rgyax", zh: "山、山脈", note: "環繞金岳部落、河川發源的高山", audio: "https://klokah.tw/extension/ab_data/sound/11/11A16_3.mp3" },
+      { word: "khoni", zh: "森林／樹木", note: "祖先守護、涵養溪流水源的茂密山林", audio: "https://klokah.tw/extension/ab_data/sound/11/11A10_2.mp3" },
+      { word: "gong", zh: "溪流、小溪", note: "流經部落旁的清澈溪流（如鹿皮溪 Ropwe）", audio: "https://klokah.tw/extension/ab_data/sound/11/11A8_3.mp3" },
+      { word: "llyung", zh: "河、河流", note: "匯流奔向太平洋的大河（如南澳北溪）", audio: "https://klokah.tw/extension/ab_data/sound/11/11A11_4.mp3" },
+      { word: "’sya", zh: "水", note: "潔淨珍貴的生命水源（’sya llyung 河水）", audio: "https://klokah.tw/extension/ab_data/sound/11/11A23_4.mp3" },
+      { word: "uraw", zh: "土地、泥土", note: "滋養小米、作物與部落家園的大地", audio: "https://web.klokah.tw/vocabulary/audio/word/11/10-06.wav" },
+      { word: "btunux", zh: "石頭、岩石", note: "溪谷巨石與山林地景的組成", audio: "https://klokah.tw/extension/ab_data/sound/11/11A20_3.mp3" },
+      { word: "alang", zh: "部落、村莊", note: "我們的家園——宜蘭南澳金岳部落", audio: "https://klokah.tw/extension/ab_data/sound/11/11A1_5.mp3" },
+      { word: "bcilung", zh: "海", note: "南澳東方遼闊的太平洋（海洋 bcilung mtux ’sya）", audio: "https://web.klokah.tw/twelve/sound/42/S5/09/9-A.mp3" },
+      { word: "wagi", zh: "太陽、陽光", note: "照耀山林與農作的溫暖陽光", audio: "https://klokah.tw/extension/ab_data/sound/11/11A19_3.mp3" },
+      { word: "’cyux", zh: "魚、魚類", note: "清澈鹿皮溪裡珍貴的苦花魚生態指標", audio: "https://klokah.tw/extension/ab_data/sound/11/11A23_3.mp3" },
+      { word: "uba", zh: "祖父、阿公", note: "傳承流興社、老武塔山林智慧的男性長輩", audio: "https://klokah.tw/extension/ab_data/sound/11/11A5_2.mp3" },
+      { word: "uya", zh: "祖母、阿嬤", note: "傳承編織、飲食與生活智慧的女性長輩", audio: "https://klokah.tw/extension/ab_data/sound/11/11A5_3.mp3" },
+      { word: "sali", zh: "房子、家屋", note: "原木橫疊、牆腳墊石的泰雅傳統家屋", audio: "https://klokah.tw/extension/ab_data/sound/11/11A17_2.mp3" },
+      { word: "khu", zh: "穀倉", note: "架高防潮、裝設防鼠板守護小米的穀倉", audio: "https://web.klokah.tw/vocabulary/audio/word/11/15-09.wav" },
+      { word: "Gaga", zh: "祖訓與生活規範", note: "泰雅族人與土地、溪流共生的準則（由長輩或老師帶讀）", audio: "" }
     ];
 
     /* ============================================================
@@ -2057,19 +2073,28 @@
 
         <details class="vocab-box" open>
           <summary>
-            <span>✦ 宜蘭澤敖利泰雅語（族語E樂園校對）本單元母語詞彙小卡（點此收合 / 展開）</span>
+            <span>✦ 宜蘭澤敖利泰雅語母語詞彙小卡（點擊「✦ 魔法棒」聽正確真人發音）</span>
             <span style="font-size:.82rem;color:var(--muted);">共 ${VOCAB.length} 個核心詞與招呼語</span>
           </summary>
           <div class="vocab-grid">
-            ${VOCAB.map(v => `
+            ${VOCAB.map((v, idx) => `
               <div class="vocab-chip">
-                <div class="vocab-word">${escapeHtml(v.word)}</div>
-                <div class="vocab-zh">${escapeHtml(v.zh)}</div>
-                <div class="vocab-note">${escapeHtml(v.note)}</div>
+                <div>
+                  <div class="vocab-top">
+                    <span class="vocab-word">${escapeHtml(v.word)}</span>
+                  </div>
+                  <div class="vocab-zh">${escapeHtml(v.zh)}</div>
+                  <div class="vocab-note">${escapeHtml(v.note)}</div>
+                </div>
+                ${v.audio
+                  ? `<button type="button" class="btn-wand-audio" data-play-vocab="${idx}" aria-label="播放 ${escapeHtml(v.word)}（${escapeHtml(v.zh)}）的宜蘭澤敖利泰雅語發音"><span class="wand-ico">✦</span> 魔法棒聽發音</button>`
+                  : `<span style="font-size:.76rem;color:var(--muted);font-weight:700;">✦ 由老師／長輩現場帶讀</span>`
+                }
               </div>
             `).join("")}
           </div>
-          <p style="margin:10px 0 0;font-size:.82rem;color:var(--muted);">※ 詞彙參考來源：<a href="https://klokah.iformosa.com.tw/" target="_blank" rel="noopener">族語E樂園（宜蘭澤敖利泰雅語）</a>。上課時也可向部落 uba（阿公）、uya（阿嬤）或族語老師請教在地慣用語喔！</p>
+          <div class="audio-status-bar" id="vocab-audio-status" role="status"></div>
+          <p style="margin:6px 0 0;font-size:.82rem;color:var(--muted);">※ 詞彙與真人發音來源：原住民族語言研究發展基金會 <a href="https://klokah.iformosa.com.tw/" target="_blank" rel="noopener">《族語E樂園》（宜蘭澤敖利泰雅語）</a>。請開啟平板音量，點擊魔法棒跟著唸唸看喔！</p>
         </details>
 
         <section class="section-block">
@@ -2899,7 +2924,7 @@
               <p style="margin:8px 0;">Lokah su! 茲證明金岳小探究員</p>
               <div class="cert-name" id="cert-name-display">${escapeHtml(state.certName || "（請輸入姓名）")}</div>
               <p style="max-width:620px;margin:10px auto;color:var(--ink);">
-                完成翰林版五上社會第四單元〈土地的利用與變遷〉四大站點探究，並以證據提出「金岳部落鹿皮溪（Ropwe）與金岳瀑布生態復育與觀光平衡」行動提案，單元檢核成績達 <strong>${score} 分</strong>，Mhway su balay！特頒此狀，以資鼓勵！
+                完成翰林版五上社會第四單元〈土地的利用與變遷〉四大站點探究，並以證據提出「金岳部落鹿皮溪（Ropwe）與金岳瀑布生態復育與觀光平衡」行動提案，單元檢核成績達 <strong>${score} 分</strong>，Mhway su calay！特頒此狀，以資鼓勵！
               </p>
               <div style="margin-top:20px;font-size:.88rem;color:var(--muted);">
                 發證日期：${new Date().toLocaleDateString("zh-TW")} ｜ 核心精神：順應 uraw、遵循 Gaga、守護 rgyax ru gong
@@ -2933,9 +2958,66 @@
     }
 
     /* ============================================================
-       7. 頂層事件委派與 Hash 路由
+       7. 魔法棒母語語音播放器（族語E樂園官方真人發音）
+       ============================================================ */
+    let activeAudio = null;
+    let activeAudioBtn = null;
+
+    function resetAudioBtn() {
+      if (activeAudioBtn) {
+        activeAudioBtn.classList.remove("playing");
+        activeAudioBtn.innerHTML = `<span class="wand-ico">✦</span> 魔法棒聽發音`;
+        activeAudioBtn = null;
+      }
+    }
+
+    function playVocabAudio(idx, btn) {
+      const v = VOCAB[idx];
+      if (!v || !v.audio) return;
+      const statusEl = document.getElementById("vocab-audio-status");
+
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      resetAudioBtn();
+
+      const audio = new Audio(v.audio);
+      activeAudio = audio;
+      activeAudioBtn = btn;
+      btn.classList.add("playing");
+      btn.innerHTML = `<span class="wand-ico">✦</span> 播放中…`;
+      if (statusEl) statusEl.textContent = `✦ 正在播放宜蘭澤敖利泰雅語：${v.word}（${v.zh}）`;
+
+      audio.addEventListener("ended", () => {
+        if (activeAudio === audio) {
+          resetAudioBtn();
+          if (statusEl) statusEl.textContent = `✓ 播放完畢：${v.word}（${v.zh}）— 再按一次魔法棒可以跟著重聽！`;
+        }
+      });
+      audio.addEventListener("error", () => {
+        if (activeAudio === audio) {
+          resetAudioBtn();
+          if (statusEl) statusEl.textContent = `目前無法載入「${v.word}」線上音檔，請確認平板已連上網路後再試一次。`;
+        }
+      });
+      audio.play().catch(() => {
+        resetAudioBtn();
+        if (statusEl) statusEl.textContent = `請再輕點一次魔法棒按鈕以播放「${v.word}」發音。`;
+      });
+    }
+
+    /* ============================================================
+       8. 頂層事件委派與 Hash 路由
        ============================================================ */
     document.addEventListener("click", (e) => {
+      // 魔法棒母語發音按鈕
+      const vocabBtn = e.target.closest("[data-play-vocab]");
+      if (vocabBtn) {
+        playVocabAudio(Number(vocabBtn.dataset.playVocab), vocabBtn);
+        return;
+      }
       // 燈箱：放大圖片
       const zImg = e.target.closest("[data-zoom-img]");
       if (zImg) {
