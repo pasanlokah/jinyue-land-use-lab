@@ -1343,7 +1343,14 @@
             ok: "答對了！桃園台地「千塘之鄉」的埤塘正是先民因應台地高起取水不易的智慧（課本 p.83）。",
             hint: "回想台地地形獨立大圖中，人們怎麼把雨水留在台頂上？（課本 p.83）"
           }
-        ]
+        ],
+        bonusGame: {
+          badge: "趣味挑戰｜Padlet Arcade 互動練習",
+          title: "第一站課後趣味練習遊戲",
+          desc: "Lokah su! 完成上面的探究挑戰與生活遷移後，點擊下方按鈕開啟 Padlet Arcade 互動小遊戲，用好玩的方式再練習一次第一站的地形與土地利用吧！",
+          url: "https://arcade.padlet.com/game/5K5MbEMoKY?link_shared=1",
+          btnText: "▶ 開始玩第一站趣味練習（另開新頁）"
+        }
       },
 
       coast: {
@@ -2360,6 +2367,17 @@
             `;
           }).join("")}
         </section>
+
+        ${L.bonusGame ? `
+          <section class="section-block" style="background:linear-gradient(135deg,#fbf3e2,#eef6f0);border-color:#d8c79e;">
+            <span class="stage-tag tag-engage">${L.bonusGame.badge}</span>
+            <h3 style="margin:4px 0 8px;">${L.bonusGame.title}</h3>
+            <p style="margin:0 0 14px;color:var(--ink);">${L.bonusGame.desc}</p>
+            <div class="btn-row">
+              <a class="btn btn-earth" href="${L.bonusGame.url}" target="_blank" rel="noopener">${L.bonusGame.btnText}</a>
+            </div>
+          </section>
+        ` : ""}
 
         <div class="btn-row" style="justify-content:space-between;">
           <a class="btn btn-secondary" href="#home">← 回探究地圖</a>
