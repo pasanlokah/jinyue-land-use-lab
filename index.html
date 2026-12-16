@@ -262,6 +262,248 @@
     .play-subsidence .anim-ground-sink { animation: groundSink 2.4s ease-in-out forwards; }
     .play-subsidence .anim-house-tilt { animation: houseTilt 2.4s ease-in-out forwards; transform-origin: 50px 92px; }
 
+    /* Mountain Forestry Transformation & Atayal Gaga Animation */
+    .forest-s1, .forest-s2, .forest-s3 { opacity: 0; pointer-events: none; }
+    .play-forest-1 .forest-default,
+    .play-forest-2 .forest-default,
+    .play-forest-3 .forest-default,
+    .play-forest-all .forest-default { opacity: 0; transition: opacity 0.25s; }
+
+    .play-forest-1 .forest-s1 { animation: stageHold 1.8s ease forwards; }
+    .play-forest-1 .anim-tree-fall { animation: treeFall 1.3s ease-in forwards; transform-origin: 152px 190px; }
+    .play-forest-1 .anim-log-slide { animation: logSlide 1.5s ease-out forwards; }
+    .play-forest-1 .step-pill-1 { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; }
+
+    .play-forest-2 .forest-s2 { animation: stageHold 1.8s ease forwards; }
+    .play-forest-2 .anim-ban-pop { animation: popIn 0.8s ease-out forwards; transform-origin: 425px 142px; }
+    .play-forest-2 .anim-sapling { animation: saplingGrow 1.4s ease-out forwards; transform-origin: center bottom; }
+    .play-forest-2 .step-pill-2 { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; }
+
+    .play-forest-3 .forest-s3 { animation: stageHold 1.8s ease forwards; }
+    .play-forest-3 .anim-lush-forest { animation: saplingGrow 1.3s ease-out forwards; transform-origin: center bottom; }
+    .play-forest-3 .anim-gaga-glow { animation: popIn 1s ease-out forwards; transform-origin: 132px 194px; }
+    .play-forest-3 .step-pill-3 { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; }
+
+    .play-forest-all .forest-s1 { animation: seqPhase1 9s ease forwards; }
+    .play-forest-all .anim-tree-fall { animation: seqTreeFall 9s ease forwards; transform-origin: 152px 190px; }
+    .play-forest-all .anim-log-slide { animation: seqLogSlide 9s ease forwards; }
+    .play-forest-all .step-pill-1 { animation: pillGlow1 9s ease forwards; }
+
+    .play-forest-all .forest-s2 { animation: seqPhase2 9s ease forwards; }
+    .play-forest-all .anim-ban-pop { animation: seqBanPop 9s ease forwards; transform-origin: 425px 142px; }
+    .play-forest-all .anim-sapling { animation: seqSapling 9s ease forwards; transform-origin: center bottom; }
+    .play-forest-all .step-pill-2 { animation: pillGlow2 9s ease forwards; }
+
+    .play-forest-all .forest-s3 { animation: seqPhase3 9s ease forwards; }
+    .play-forest-all .anim-lush-forest { animation: seqLush 9s ease forwards; transform-origin: center bottom; }
+    .play-forest-all .anim-gaga-glow { animation: seqGagaPop 9s ease forwards; transform-origin: 132px 194px; }
+    .play-forest-all .step-pill-3 { animation: pillGlow3 9s ease forwards; }
+
+    @keyframes stageHold { 0% { opacity: 0; } 20%, 100% { opacity: 1; } }
+    @keyframes treeFall { 0% { transform: rotate(0deg); } 100% { transform: rotate(68deg); } }
+    @keyframes logSlide { 0% { transform: translateX(18px); opacity: 0.3; } 100% { transform: translateX(0); opacity: 1; } }
+    @keyframes popIn { 0% { transform: scale(0.75); opacity: 0; } 65% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes saplingGrow { 0% { transform: scaleY(0.25); opacity: 0.2; } 100% { transform: scaleY(1); opacity: 1; } }
+
+    @keyframes seqPhase1 { 0% { opacity: 0; } 4%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+    @keyframes seqTreeFall { 0%, 4% { transform: rotate(0deg); } 18%, 34% { transform: rotate(68deg); } 100% { transform: rotate(68deg); } }
+    @keyframes seqLogSlide { 0% { transform: translateX(18px); opacity: 0.2; } 15%, 31% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(0); opacity: 1; } }
+    @keyframes pillGlow1 { 0%, 33% { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; } 34%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+
+    @keyframes seqPhase2 { 0%, 32% { opacity: 0; } 36%, 64% { opacity: 1; } 67%, 100% { opacity: 0; } }
+    @keyframes seqBanPop { 0%, 33% { transform: scale(0.75); opacity: 0; } 40%, 64% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes seqSapling { 0%, 36% { transform: scaleY(0.25); opacity: 0.2; } 56%, 64% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes pillGlow2 { 0%, 32% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 33%, 66% { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; } 67%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+
+    @keyframes seqPhase3 { 0%, 65% { opacity: 0; } 70%, 100% { opacity: 1; } }
+    @keyframes seqLush { 0%, 65% { transform: scaleY(0.35); opacity: 0.2; } 80%, 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes seqGagaPop { 0%, 68% { transform: scale(0.8); opacity: 0; } 84%, 100% { transform: scale(1); opacity: 1; } }
+    @keyframes pillGlow3 { 0%, 65% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 66%, 100% { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; } }
+
+    /* Hill Adaptation Animation (竹東丘陵・北埔茶園) */
+    .hill-s1, .hill-s2, .hill-s3 { opacity: 0; pointer-events: none; }
+    .play-hill-1 .hill-default,
+    .play-hill-2 .hill-default,
+    .play-hill-3 .hill-default,
+    .play-hill-all .hill-default { opacity: 0; transition: opacity 0.25s; }
+
+    .play-hill-1 .hill-s1 { animation: stageHold 1.8s ease forwards; }
+    .play-hill-1 .anim-hill-rain { animation: rainFall 0.65s linear 4; }
+    .play-hill-1 .anim-drain-flow { stroke-dasharray: 160; stroke-dashoffset: 160; animation: riverFlow 1.5s ease-out forwards; }
+    .play-hill-1 .hstep-pill-1 { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; }
+
+    .play-hill-2 .hill-s2 { animation: stageHold 1.8s ease forwards; }
+    .play-hill-2 .anim-tea-row { stroke-dasharray: 240; stroke-dashoffset: 240; animation: riverFlow 1.4s ease-out forwards; }
+    .play-hill-2 .anim-hill-house { animation: popIn 0.9s ease-out forwards; transform-origin: 416px 158px; }
+    .play-hill-2 .hstep-pill-2 { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; }
+
+    .play-hill-3 .hill-s3 { animation: stageHold 1.8s ease forwards; }
+    .play-hill-3 .anim-tea-pop { animation: popIn 0.9s ease-out forwards; transform-origin: 420px 155px; }
+    .play-hill-3 .hstep-pill-3 { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; }
+
+    .play-hill-all .hill-s1 { animation: seqPhase1 9s ease forwards; }
+    .play-hill-all .anim-hill-rain { animation: rainFall 0.7s linear 4; }
+    .play-hill-all .anim-drain-flow { stroke-dasharray: 160; stroke-dashoffset: 160; animation: hillSeqDrain 9s ease forwards; }
+    .play-hill-all .hstep-pill-1 { animation: hpillGlow1 9s ease forwards; }
+
+    .play-hill-all .hill-s2 { animation: seqPhase2 9s ease forwards; }
+    .play-hill-all .anim-tea-row { stroke-dasharray: 240; stroke-dashoffset: 240; animation: hillSeqTea 9s ease forwards; }
+    .play-hill-all .anim-hill-house { animation: hillSeqHouse 9s ease forwards; transform-origin: 416px 158px; }
+    .play-hill-all .hstep-pill-2 { animation: hpillGlow2 9s ease forwards; }
+
+    .play-hill-all .hill-s3 { animation: seqPhase3 9s ease forwards; }
+    .play-hill-all .anim-tea-pop { animation: seqGagaPop 9s ease forwards; transform-origin: 420px 155px; }
+    .play-hill-all .hstep-pill-3 { animation: pillGlow3 9s ease forwards; }
+
+    @keyframes hillSeqDrain { 0%, 4% { stroke-dashoffset: 160; } 26%, 100% { stroke-dashoffset: 0; } }
+    @keyframes hillSeqTea { 0%, 34% { stroke-dashoffset: 240; } 56%, 100% { stroke-dashoffset: 0; } }
+    @keyframes hillSeqHouse { 0%, 36% { transform: scale(0.75); opacity: 0; } 52%, 100% { transform: scale(1); opacity: 1; } }
+    @keyframes hpillGlow1 { 0%, 33% { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; } 34%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+    @keyframes hpillGlow2 { 0%, 32% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 33%, 66% { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; } 67%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+
+    /* Tableland 4-Stage Adaptation Animation (桃園台地・千塘之鄉) */
+    .table-s1, .table-s2, .table-s3, .table-s4 { opacity: 0; pointer-events: none; }
+    .play-table-1 .table-default,
+    .play-table-2 .table-default,
+    .play-table-3 .table-default,
+    .play-table-4 .table-default,
+    .play-table-all .table-default { opacity: 0; transition: opacity 0.25s; }
+
+    .play-table-1 .table-s1 { animation: stageHold 1.8s ease forwards; }
+    .play-table-1 .anim-t-pulse { animation: popIn 0.8s ease-out forwards; transform-origin: 540px 160px; }
+    .play-table-1 .tstep-pill-1 { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; }
+
+    .play-table-2 .table-s2 { animation: stageHold 1.8s ease forwards; }
+    .play-table-2 .anim-table-rain { animation: rainFall 0.65s linear 4; }
+    .play-table-2 .anim-ponds-fill { animation: popIn 1s ease-out forwards; transform-origin: 295px 118px; }
+    .play-table-2 .tstep-pill-2 { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; }
+
+    .play-table-3 .table-s3 { animation: stageHold 1.8s ease forwards; }
+    .play-table-3 .anim-factory-rise { animation: saplingGrow 1.1s ease-out forwards; transform-origin: center bottom; }
+    .play-table-3 .tstep-pill-3 { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; }
+
+    .play-table-4 .table-s4 { animation: stageHold 1.8s ease forwards; }
+    .play-table-4 .anim-eco-park { animation: popIn 1s ease-out forwards; transform-origin: 295px 118px; }
+    .play-table-4 .tstep-pill-4 { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; }
+
+    .play-table-all .table-s1 { animation: tSeq1 10s ease forwards; }
+    .play-table-all .table-s2 { animation: tSeq2 10s ease forwards; }
+    .play-table-all .anim-table-rain { animation: rainFall 0.65s linear 12; }
+    .play-table-all .anim-ponds-fill { animation: tPondPop 10s ease forwards; transform-origin: 295px 118px; }
+    .play-table-all .table-s3 { animation: tSeq3 10s ease forwards; }
+    .play-table-all .anim-factory-rise { animation: tFactoryRise 10s ease forwards; transform-origin: center bottom; }
+    .play-table-all .table-s4 { animation: tSeq4 10s ease forwards; }
+    .play-table-all .anim-eco-park { animation: tEcoPop 10s ease forwards; transform-origin: 295px 118px; }
+
+    .play-table-all .tstep-pill-1 { animation: tpill1 10s ease forwards; }
+    .play-table-all .tstep-pill-2 { animation: tpill2 10s ease forwards; }
+    .play-table-all .tstep-pill-3 { animation: tpill3 10s ease forwards; }
+    .play-table-all .tstep-pill-4 { animation: tpill4 10s ease forwards; }
+
+    @keyframes tSeq1 { 0% { opacity: 0; } 3%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    @keyframes tSeq2 { 0%, 24% { opacity: 0; } 27%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes tSeq3 { 0%, 49% { opacity: 0; } 52%, 73% { opacity: 1; } 75%, 100% { opacity: 0; } }
+    @keyframes tSeq4 { 0%, 74% { opacity: 0; } 78%, 100% { opacity: 1; } }
+
+    @keyframes tPondPop { 0%, 25% { transform: scale(0.75); opacity: 0; } 34%, 48% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes tFactoryRise { 0%, 50% { transform: scaleY(0.3); opacity: 0.2; } 62%, 73% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes tEcoPop { 0%, 75% { transform: scale(0.8); opacity: 0; } 86%, 100% { transform: scale(1); opacity: 1; } }
+
+    @keyframes tpill1 { 0%, 24% { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; } 25%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+    @keyframes tpill2 { 0%, 23% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 24%, 49% { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; } 50%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+    @keyframes tpill3 { 0%, 48% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 49%, 74% { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; } 75%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+    @keyframes tpill4 { 0%, 73% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 74%, 100% { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; } }
+
+    /* Basin 3-Stage Animation (臺北盆地・河運到捷運) */
+    .basin-s1, .basin-s2, .basin-s3 { opacity: 0; pointer-events: none; }
+    .play-basin-1 .basin-default,
+    .play-basin-2 .basin-default,
+    .play-basin-3 .basin-default,
+    .play-basin-all .basin-default { opacity: 0; transition: opacity 0.25s; }
+
+    .play-basin-1 .basin-s1 { animation: stageHold 1.8s ease forwards; }
+    .play-basin-1 .anim-boat-sail { animation: boatSail 1.8s ease-out forwards; }
+    .play-basin-1 .anim-street-pop { animation: saplingGrow 1s ease-out forwards; transform-origin: center bottom; }
+    .play-basin-1 .bstep-pill-1 { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; }
+
+    .play-basin-2 .basin-s2 { animation: stageHold 1.8s ease forwards; }
+    .play-basin-2 .anim-smog-rise { animation: smogRise 1.5s ease-out forwards; }
+    .play-basin-2 .bstep-pill-2 { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; }
+
+    .play-basin-3 .basin-s3 { animation: stageHold 1.8s ease forwards; }
+    .play-basin-3 .anim-mrt-glide { animation: mrtGlide 1.6s ease-out forwards; }
+    .play-basin-3 .bstep-pill-3 { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; }
+
+    .play-basin-all .basin-s1 { animation: seqPhase1 9s ease forwards; }
+    .play-basin-all .anim-boat-sail { animation: seqBoatSail 9s ease forwards; }
+    .play-basin-all .anim-street-pop { animation: seqStreetPop 9s ease forwards; transform-origin: center bottom; }
+    .play-basin-all .bstep-pill-1 { animation: hpillGlow1 9s ease forwards; }
+
+    .play-basin-all .basin-s2 { animation: seqPhase2 9s ease forwards; }
+    .play-basin-all .anim-smog-rise { animation: seqSmogRise 9s ease forwards; }
+    .play-basin-all .bstep-pill-2 { animation: bpillGlow2 9s ease forwards; }
+
+    .play-basin-all .basin-s3 { animation: seqPhase3 9s ease forwards; }
+    .play-basin-all .anim-mrt-glide { animation: seqMrtGlide 9s ease forwards; }
+    .play-basin-all .bstep-pill-3 { animation: pillGlow3 9s ease forwards; }
+
+    @keyframes boatSail { 0% { transform: translateX(85px); } 100% { transform: translateX(-25px); } }
+    @keyframes smogRise { 0% { transform: translateY(16px); opacity: 0.15; } 100% { transform: translateY(0); opacity: 0.92; } }
+    @keyframes mrtGlide { 0% { transform: translateX(-90px); opacity: 0.3; } 100% { transform: translateX(0); opacity: 1; } }
+
+    @keyframes seqBoatSail { 0% { transform: translateX(85px); } 28%, 100% { transform: translateX(-25px); } }
+    @keyframes seqStreetPop { 0% { transform: scaleY(0.35); opacity: 0.2; } 22%, 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes seqSmogRise { 0%, 33% { transform: translateY(16px); opacity: 0; } 46%, 64% { transform: translateY(0); opacity: 0.92; } 100% { transform: translateY(0); opacity: 0.92; } }
+    @keyframes seqMrtGlide { 0%, 66% { transform: translateX(-90px); opacity: 0; } 86%, 100% { transform: translateX(0); opacity: 1; } }
+    @keyframes bpillGlow2 { 0%, 32% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 33%, 66% { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; } 67%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+
+    /* Plain 4-Stage Adaptation Animation (屏東平原・農產轉型) */
+    .plain-s1, .plain-s2, .plain-s3, .plain-s4 { opacity: 0; pointer-events: none; }
+    .play-plain-1 .plain-default,
+    .play-plain-2 .plain-default,
+    .play-plain-3 .plain-default,
+    .play-plain-4 .plain-default,
+    .play-plain-all .plain-default { opacity: 0; transition: opacity 0.25s; }
+
+    .play-plain-1 .plain-s1 { animation: stageHold 1.8s ease forwards; }
+    .play-plain-1 .anim-canal-flow { stroke-dasharray: 560; stroke-dashoffset: 560; animation: riverFlow 1.5s ease-out forwards; }
+    .play-plain-1 .pstep-pill-1 { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; }
+
+    .play-plain-2 .plain-s2 { animation: stageHold 1.8s ease forwards; }
+    .play-plain-2 .anim-crop-grow { animation: saplingGrow 1.1s ease-out forwards; transform-origin: center bottom; }
+    .play-plain-2 .pstep-pill-2 { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; }
+
+    .play-plain-3 .plain-s3 { animation: stageHold 1.8s ease forwards; }
+    .play-plain-3 .anim-fruit-pop { animation: popIn 0.9s ease-out forwards; transform-origin: 210px 145px; }
+    .play-plain-3 .pstep-pill-3 { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; }
+
+    .play-plain-4 .plain-s4 { animation: stageHold 1.8s ease forwards; }
+    .play-plain-4 .anim-expo-pop { animation: popIn 0.9s ease-out forwards; transform-origin: 315px 135px; }
+    .play-plain-4 .pstep-pill-4 { fill: #dff2e7; stroke: #1f6e4a; stroke-width: 2.5; }
+
+    .play-plain-all .plain-s1 { animation: tSeq1 10s ease forwards; }
+    .play-plain-all .anim-canal-flow { stroke-dasharray: 560; stroke-dashoffset: 560; animation: pSeqCanal 10s ease forwards; }
+    .play-plain-all .pstep-pill-1 { animation: ppill1 10s ease forwards; }
+
+    .play-plain-all .plain-s2 { animation: tSeq2 10s ease forwards; }
+    .play-plain-all .anim-crop-grow { animation: pSeqCrop 10s ease forwards; transform-origin: center bottom; }
+    .play-plain-all .pstep-pill-2 { animation: ppill2 10s ease forwards; }
+
+    .play-plain-all .plain-s3 { animation: tSeq3 10s ease forwards; }
+    .play-plain-all .anim-fruit-pop { animation: pSeqFruit 10s ease forwards; transform-origin: 210px 145px; }
+    .play-plain-all .pstep-pill-3 { animation: ppill3 10s ease forwards; }
+
+    .play-plain-all .plain-s4 { animation: tSeq4 10s ease forwards; }
+    .play-plain-all .anim-expo-pop { animation: tEcoPop 10s ease forwards; transform-origin: 315px 135px; }
+    .play-plain-all .pstep-pill-4 { animation: tpill4 10s ease forwards; }
+
+    @keyframes pSeqCanal { 0% { stroke-dashoffset: 560; } 20%, 100% { stroke-dashoffset: 0; } }
+    @keyframes pSeqCrop { 0%, 24% { transform: scaleY(0.3); opacity: 0.2; } 38%, 48% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes pSeqFruit { 0%, 49% { transform: scale(0.75); opacity: 0; } 60%, 73% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes ppill1 { 0%, 24% { fill: #e4f1f4; stroke: #1d6878; stroke-width: 2.5; } 25%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+    @keyframes ppill2 { 0%, 23% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 24%, 49% { fill: #fdf0d5; stroke: #b57b24; stroke-width: 2.5; } 50%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+    @keyframes ppill3 { 0%, 48% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } 49%, 74% { fill: #fbe5de; stroke: #9c4a2d; stroke-width: 2.5; } 75%, 100% { fill: #f7f2e6; stroke: #dfd2b4; stroke-width: 1; } }
+
     @keyframes stormRain {
       0% { transform: translate(0, -12px); opacity: 0.2; }
       50% { opacity: 1; }
@@ -692,149 +934,680 @@
           <text x="28" y="291" font-size="12.5" font-weight="700" fill="#52615b">圖例：綠深→淺＝地勢由高到低 ｜ 藍線＝gong 溪流／llyung 河流方向 ｜ 課本 p.80</text>
         </svg>`;
       },
-      mountainCard() {
+      mountainCard(mode = "") {
+        const clsMap = {
+          forestAll: "play-forest-all",
+          forest1: "play-forest-1",
+          forest2: "play-forest-2",
+          forest3: "play-forest-3"
+        };
+        const cls = clsMap[mode] || "";
         return `
-        <svg viewBox="0 0 600 280" role="img" aria-label="山地地形 rgyax、河川發源地與太平山林業轉型永續經營示意圖">
-          <rect width="600" height="280" fill="#ebf4f1"/>
+        <svg viewBox="0 0 600 320" class="${cls}" role="img" aria-label="山地 rgyax 與太平山林業轉型三階段及呼應泰雅 Gaga 永續動態示意圖">
+          <rect width="600" height="320" fill="#ebf4f1"/>
           <!-- Distant misty peaks -->
-          <polygon points="0,245 95,88 195,245" fill="#63937a"/>
-          <polygon points="370,245 485,80 600,245" fill="#528269"/>
+          <polygon points="0,234 95,86 195,234" fill="#63937a"/>
+          <polygon points="370,234 485,82 600,234" fill="#528269"/>
           <!-- Main steep mountains (rgyax) -->
-          <polygon points="90,245 235,58 375,245" fill="#2d6349" stroke="#1e4432" stroke-width="2.5"/>
-          <polygon points="275,245 395,92 520,245" fill="#3f7a5b" stroke="#1e4432" stroke-width="2"/>
+          <polygon points="75,234 225,58 370,234" fill="#2d6349" stroke="#1e4432" stroke-width="2.5"/>
+          <polygon points="270,234 395,94 525,234" fill="#3f7a5b" stroke="#1e4432" stroke-width="2"/>
           <!-- Stream originating from mountain valley (gong) -->
-          <path d="M250 142 Q272 182 260 218 T275 268" fill="none" stroke="#3aa0ba" stroke-width="9" stroke-linecap="round"/>
-          <path d="M250 142 Q272 182 260 218 T275 268" fill="none" stroke="#c8eff8" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-          <!-- Forest trees on slopes -->
-          <g fill="#1c4733">
-            <polygon points="155,185 168,155 181,185"/>
-            <polygon points="182,195 196,162 210,195"/>
-            <polygon points="335,192 348,162 361,192"/>
-            <polygon points="365,202 379,170 393,202"/>
+          <path d="M248 134 Q270 172 258 205 T272 238" fill="none" stroke="#3aa0ba" stroke-width="10" stroke-linecap="round"/>
+          <path d="M248 134 Q270 172 258 205 T272 238" fill="none" stroke="#d0f4fc" stroke-width="2.8" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+          <!-- Title -->
+          <rect x="18" y="12" width="564" height="36" rx="10" fill="#fff" stroke="#bed8c8"/>
+          <text x="32" y="36" font-size="17.5" font-weight="800" fill="#234c3c">山地 rgyax 與 khoni 森林轉型：太平山 × 金岳 Gaga（p.81）</text>
+
+          <!-- Default Static View -->
+          <g class="forest-default">
+            <g fill="#1c4733">
+              <polygon points="145,176 158,144 171,176"/>
+              <polygon points="175,186 189,150 203,186"/>
+              <polygon points="332,182 346,150 360,182"/>
+              <polygon points="365,192 379,158 393,192"/>
+            </g>
+            <rect x="22" y="188" width="182" height="30" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
+            <text x="32" y="208" font-size="14" font-weight="800" fill="#234c3c">高聳 khoni 涵養水源</text>
+            <rect x="312" y="188" width="266" height="30" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
+            <text x="322" y="208" font-size="14" font-weight="800" fill="#1d6878">溪流 gong 發源於此往下奔流</text>
           </g>
-          <!-- Labels -->
-          <rect x="20" y="16" width="560" height="38" rx="10" fill="#fff" stroke="#bed8c8"/>
-          <text x="36" y="41" font-size="18" font-weight="800" fill="#234c3c">山地 rgyax：地勢高聳陡峭、河川發源地（太平山）</text>
-          <rect x="24" y="198" width="176" height="30" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
-          <text x="34" y="218" font-size="14" font-weight="800" fill="#234c3c">高聳森林涵養水源</text>
-          <rect x="305" y="198" width="275" height="30" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
-          <text x="315" y="218" font-size="14" font-weight="800" fill="#1d6878">溪流 gong 發源於此往下奔流</text>
-          <rect x="20" y="238" width="560" height="32" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
-          <text x="36" y="259" font-size="14.5" font-weight="700" fill="#7a4f0f">早期林場伐木 → 民國 80 年禁伐 → 轉型森林遊樂區＆呼應 Gaga 永續</text>
+
+          <!-- Stage 1: Early Logging (早期林場伐木) -->
+          <g class="forest-s1">
+            <rect x="20" y="54" width="360" height="28" rx="8" fill="#fbe5de" stroke="#9c4a2d" stroke-width="1.5"/>
+            <text x="32" y="73" font-size="13.5" font-weight="800" fill="#9b3b24">① 早期利用：太平山林場伐木（供應木材與經濟）</text>
+            <!-- Tree stumps left behind -->
+            <rect x="116" y="178" width="14" height="14" fill="#8b5a2b" stroke="#5c3a1a"/>
+            <rect x="145" y="184" width="14" height="14" fill="#8b5a2b" stroke="#5c3a1a"/>
+            <rect x="336" y="182" width="14" height="14" fill="#8b5a2b" stroke="#5c3a1a"/>
+            <!-- Falling tree -->
+            <g class="anim-tree-fall">
+              <rect x="149" y="168" width="6" height="22" fill="#6d4c3d"/>
+              <polygon points="136,170 152,130 168,170" fill="#3d6b47"/>
+            </g>
+            <!-- Stacked felled logs -->
+            <g class="anim-log-slide">
+              <rect x="32" y="196" width="68" height="26" rx="5" fill="#d9c39e" stroke="#7a542e" stroke-width="1.5"/>
+              <circle cx="48" cy="209" r="6" fill="#a67546" stroke="#5c3a1a"/>
+              <circle cx="64" cy="209" r="6" fill="#a67546" stroke="#5c3a1a"/>
+              <circle cx="80" cy="209" r="6" fill="#a67546" stroke="#5c3a1a"/>
+              <rect x="104" y="197" width="102" height="24" rx="6" fill="#fff3ef" stroke="#d98268"/>
+              <text x="111" y="214" font-size="12.5" font-weight="800" fill="#7d3320">原木砍伐堆置</text>
+            </g>
+            <rect x="324" y="192" width="254" height="28" rx="7" fill="#fff3ef" stroke="#d98268"/>
+            <text x="334" y="211" font-size="12.5" font-weight="800" fill="#9b3b24">過度砍伐易水土流失、影響溪流</text>
+          </g>
+
+          <!-- Stage 2: 1991 Logging Ban & Regrowth (民國80年禁伐天然林) -->
+          <g class="forest-s2">
+            <rect x="20" y="54" width="388" height="28" rx="8" fill="#fdf0d5" stroke="#b57b24" stroke-width="1.5"/>
+            <text x="32" y="73" font-size="13.5" font-weight="800" fill="#84540f">② 發展轉型：民國 80 年政府禁伐天然林木</text>
+            <!-- Stumps with sprouting saplings -->
+            <rect x="116" y="182" width="12" height="12" fill="#8b5a2b"/>
+            <rect x="158" y="186" width="12" height="12" fill="#8b5a2b"/>
+            <g class="anim-sapling">
+              <polygon points="112,182 122,158 132,182" fill="#5fb366"/>
+              <polygon points="154,186 164,160 174,186" fill="#5fb366"/>
+              <polygon points="334,186 346,156 358,186" fill="#5fb366"/>
+              <polygon points="366,192 378,164 390,192" fill="#5fb366"/>
+            </g>
+            <!-- Official Ban Shield -->
+            <g class="anim-ban-pop">
+              <rect x="334" y="114" width="182" height="54" rx="12" fill="#fffdf6" stroke="#c93b37" stroke-width="2.5"/>
+              <circle cx="358" cy="141" r="14" fill="#fcece8" stroke="#c93b37" stroke-width="2.5"/>
+              <line x1="349" y1="150" x2="367" y2="132" stroke="#c93b37" stroke-width="2.5"/>
+              <text x="380" y="137" font-size="14" font-weight="900" fill="#c93b37">民國 80 年禁伐</text>
+              <text x="380" y="156" font-size="12" font-weight="700" fill="#52615b">停止採伐・休養生息</text>
+            </g>
+            <rect x="30" y="198" width="205" height="26" rx="7" fill="#fffdf6" stroke="#639a67"/>
+            <text x="40" y="216" font-size="12.5" font-weight="800" fill="#1f6e4a">林業一度沒落 → 新苗重新長出</text>
+          </g>
+
+          <!-- Stage 3: Forest Recreation Area + Atayal Gaga Wisdom -->
+          <g class="forest-s3">
+            <rect x="20" y="54" width="424" height="28" rx="8" fill="#dff2e7" stroke="#1f6e4a" stroke-width="1.5"/>
+            <text x="32" y="73" font-size="13.5" font-weight="800" fill="#1f6e4a">③ 永續經營：國家森林遊樂區 × 泰雅 Gaga 智慧</text>
+            <!-- Lush restored khoni forest -->
+            <g class="anim-lush-forest">
+              <polygon points="104,186 122,134 140,186" fill="#1d543a"/>
+              <polygon points="134,178 154,122 174,178" fill="#256b49"/>
+              <polygon points="168,186 186,136 204,186" fill="#1d543a"/>
+              <polygon points="322,184 342,126 362,184" fill="#256b49"/>
+              <polygon points="358,188 378,132 398,188" fill="#1d543a"/>
+              <polygon points="396,196 414,146 432,196" fill="#256b49"/>
+            </g>
+            <!-- Wooden trail & viewing pavilion -->
+            <rect x="436" y="182" width="138" height="42" rx="9" fill="#fffdf6" stroke="#234c3c" stroke-width="1.8"/>
+            <polygon points="448,198 466,186 484,198" fill="#9c4a2d"/>
+            <rect x="454" y="198" width="24" height="16" fill="#c9a57b"/>
+            <text x="490" y="201" font-size="12.5" font-weight="800" fill="#234c3c">森林遊樂區</text>
+            <text x="490" y="217" font-size="11.5" fill="#52615b">生態旅遊步道</text>
+            <!-- Atayal Gaga Wisdom Callout -->
+            <g class="anim-gaga-glow">
+              <rect x="20" y="176" width="234" height="48" rx="10" fill="#fff9ea" stroke="#b57b24" stroke-width="2"/>
+              <text x="32" y="196" font-size="13" font-weight="900" fill="#9c4a2d">✦ 呼應泰雅 Gaga 永續智慧</text>
+              <text x="32" y="215" font-size="12" font-weight="700" fill="#234c3c">輪耕休耕・取用有度・khoni 護 ’sya</text>
+            </g>
+          </g>
+
+          <!-- Bottom 3-Stage Timeline Bar -->
+          <g>
+            <rect class="step-pill-1" x="20" y="246" width="174" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="32" y="269" font-size="13.5" font-weight="800" fill="#9b3b24">① 早期林場伐木</text>
+            <text x="32" y="291" font-size="12" fill="#52615b">太平山著名林場採伐</text>
+
+            <path d="M198 276 L209 276" stroke="#7a4f0f" stroke-width="3"/><polygon points="207,271 214,276 207,281" fill="#7a4f0f"/>
+
+            <rect class="step-pill-2" x="214" y="246" width="172" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="226" y="269" font-size="13.5" font-weight="800" fill="#84540f">② 民國 80 年禁伐</text>
+            <text x="226" y="291" font-size="12" fill="#52615b">禁伐天然林、保育觀念</text>
+
+            <path d="M390 276 L401 276" stroke="#7a4f0f" stroke-width="3"/><polygon points="399,271 406,276 399,281" fill="#7a4f0f"/>
+
+            <rect class="step-pill-3" x="406" y="246" width="174" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="416" y="269" font-size="13.5" font-weight="800" fill="#1f6e4a">③ 森林遊樂區×Gaga</text>
+            <text x="416" y="291" font-size="12" fill="#52615b">永續經營、護林保水源</text>
+          </g>
         </svg>`;
       },
-      hillCard() {
+      hillCard(mode = "") {
+        const clsMap = {
+          hillAll: "play-hill-all",
+          hill1: "play-hill-1",
+          hill2: "play-hill-2",
+          hill3: "play-hill-3"
+        };
+        const cls = clsMap[mode] || "";
         return `
-        <svg viewBox="0 0 600 280" role="img" aria-label="丘陵地形與新竹北埔階梯茶園示意圖">
-          <rect width="600" height="280" fill="#eef6ee"/>
+        <svg viewBox="0 0 600 320" class="${cls}" role="img" aria-label="丘陵地形排水良好、緩坡建屋與階梯茶園、結合茶文化觀光動態示意圖">
+          <rect width="600" height="320" fill="#eef6ee"/>
           <!-- Soft rolling hills -->
-          <path d="M0 245 Q135 88 285 188 Q420 105 600 215 L600 280 L0 280 Z" fill="#6f9f64" stroke="#3f6e3a" stroke-width="2.5"/>
-          <!-- Terraced tea rows -->
-          <path d="M46 218 Q138 148 238 205" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <path d="M70 192 Q140 132 216 184" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <path d="M98 168 Q144 124 194 162" stroke="#dff0d5" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <!-- House on gentle slope -->
-          <rect x="385" y="156" width="52" height="34" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>
-          <polygon points="376,158 411,132 446,158" fill="#b85d3b"/>
-          <!-- Drainage arrows -->
-          <path d="M210 155 L262 185" stroke="#1d6878" stroke-width="3.5" stroke-dasharray="6 4"/>
-          <polygon points="260,177 272,190 254,191" fill="#1d6878"/>
-          <rect x="20" y="18" width="560" height="38" rx="10" fill="#fff" stroke="#c8d9c4"/>
-          <text x="36" y="43" font-size="18" font-weight="800" fill="#234c3c">丘陵：地勢低緩起伏、排水良好（新竹北埔竹東丘陵）</text>
-          <rect x="285" y="218" width="295" height="44" rx="10" fill="#fffdf6" stroke="#b7cbbd"/>
-          <text x="300" y="245" font-size="15" font-weight="700" fill="#52615b">緩坡闢階梯茶園 → 轉型茶文化體驗</text>
+          <path d="M0 236 Q135 86 290 184 Q435 102 600 205 L600 238 L0 238 Z" fill="#6f9f64" stroke="#3f6e3a" stroke-width="2.5"/>
+
+          <!-- Title -->
+          <rect x="18" y="12" width="564" height="36" rx="10" fill="#fff" stroke="#c8d9c4"/>
+          <text x="32" y="36" font-size="17.5" font-weight="800" fill="#234c3c">丘陵的適應：竹東丘陵（新竹北埔茶園，課本 p.82）</text>
+
+          <!-- Default Static View -->
+          <g class="hill-default">
+            <path d="M46 206 Q138 136 238 193" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M70 180 Q140 120 216 172" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M98 156 Q144 112 194 150" stroke="#dff0d5" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="385" y="146" width="52" height="34" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>
+            <polygon points="376,148 411,122 446,148" fill="#b85d3b"/>
+            <path d="M210 144 L262 174" stroke="#1d6878" stroke-width="3.5" stroke-dasharray="6 4"/>
+            <polygon points="260,166 272,179 254,180" fill="#1d6878"/>
+            <rect x="22" y="200" width="210" height="28" rx="8" fill="#fffdf6" stroke="#bfd9df"/>
+            <text x="34" y="219" font-size="13.5" font-weight="800" fill="#1d6878">緩坡起伏・排水良好</text>
+            <rect x="310" y="200" width="268" height="28" rx="8" fill="#fffdf6" stroke="#b7cbbd"/>
+            <text x="322" y="219" font-size="13.5" font-weight="800" fill="#234c3c">緩坡建屋＋階梯茶園與觀光</text>
+          </g>
+
+          <!-- Stage 1: Well-drained gentle slope (排水良好) -->
+          <g class="hill-s1">
+            <rect x="20" y="54" width="376" height="28" rx="8" fill="#e4f1f4" stroke="#1d6878" stroke-width="1.5"/>
+            <text x="32" y="73" font-size="13.5" font-weight="800" fill="#1d6878">① 自然條件：地勢低緩起伏，雨水順坡「排水良好」</text>
+            <!-- Rain falling onto hilltop -->
+            <g class="anim-hill-rain" stroke="#2980b9" stroke-width="2.8" stroke-linecap="round">
+              <line x1="112" y1="88" x2="104" y2="110"/><line x1="142" y1="84" x2="134" y2="106"/>
+              <line x1="172" y1="88" x2="164" y2="110"/><line x1="422" y1="96" x2="414" y2="118"/>
+              <line x1="452" y1="92" x2="444" y2="114"/>
+            </g>
+            <!-- Water draining smoothly down slopes -->
+            <path class="anim-drain-flow" d="M132 126 Q192 146 254 192" fill="none" stroke="#1b829e" stroke-width="6" stroke-linecap="round"/>
+            <path class="anim-drain-flow" d="M108 140 Q70 164 34 206" fill="none" stroke="#1b829e" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="248,186 262,198 244,197" fill="#1b829e"/>
+            <polygon points="36,196 26,212 44,209" fill="#1b829e"/>
+            <rect x="308" y="140" width="268" height="58" rx="10" fill="#fffdf6" stroke="#1d6878" stroke-width="2"/>
+            <text x="320" y="164" font-size="14" font-weight="800" fill="#1d6878">雨水順著緩坡快速排走不積水</text>
+            <text x="320" y="186" font-size="12.5" font-weight="700" fill="#234c3c">→ 土壤透氣，最適合種植「茶樹」！</text>
+          </g>
+
+          <!-- Stage 2: Houses on gentle slopes & Terraced tea gardens (緩坡建屋＋階梯狀茶園) -->
+          <g class="hill-s2">
+            <rect x="20" y="54" width="404" height="28" rx="8" fill="#fdf0d5" stroke="#b57b24" stroke-width="1.5"/>
+            <text x="32" y="73" font-size="13.5" font-weight="800" fill="#84540f">② 早期適應：在緩坡建造房屋、開闢階梯狀茶園</text>
+            <!-- Animated curved terraced tea rows -->
+            <path class="anim-tea-row" d="M40 210 Q138 134 246 196" stroke="#dff0d5" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path class="anim-tea-row" d="M62 186 Q140 118 224 174" stroke="#dff0d5" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path class="anim-tea-row" d="M88 162 Q142 104 198 152" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path class="anim-tea-row" d="M114 140 Q144 96 174 132" stroke="#dff0d5" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <!-- Houses built on gentle slope -->
+            <g class="anim-hill-house">
+              <rect x="366" y="148" width="50" height="32" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>
+              <polygon points="357,150 391,126 425,150" fill="#b85d3b"/>
+              <rect x="434" y="160" width="44" height="28" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>
+              <polygon points="426,162 456,141 486,162" fill="#c9724e"/>
+            </g>
+            <rect x="24" y="198" width="212" height="28" rx="8" fill="#fffdf6" stroke="#3f6e3a" stroke-width="1.5"/>
+            <text x="34" y="217" font-size="13" font-weight="800" fill="#234c3c">階梯狀茶園（順坡開墾）</text>
+            <rect x="330" y="196" width="248" height="30" rx="8" fill="#fffdf6" stroke="#b57b24" stroke-width="1.5"/>
+            <text x="340" y="216" font-size="13" font-weight="800" fill="#84540f">緩坡建屋（可用土地有限）</text>
+          </g>
+
+          <!-- Stage 3: Tea Culture & Leisure Tourism (茶文化與休閒觀光體驗) -->
+          <g class="hill-s3">
+            <rect x="20" y="54" width="388" height="28" rx="8" fill="#dff2e7" stroke="#1f6e4a" stroke-width="1.5"/>
+            <text x="32" y="73" font-size="13.5" font-weight="800" fill="#1f6e4a">③ 發展轉型：結合茶文化與休閒觀光體驗</text>
+            <!-- Lush tea terraces -->
+            <path d="M40 210 Q138 134 246 196" stroke="#dff0d5" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M62 186 Q140 118 224 174" stroke="#dff0d5" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M88 162 Q142 104 198 152" stroke="#dff0d5" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <!-- Tea Picking Experience tag on terraces -->
+            <rect x="26" y="188" width="166" height="38" rx="9" fill="#fffdf6" stroke="#1f6e4a" stroke-width="1.8"/>
+            <text x="36" y="206" font-size="13" font-weight="800" fill="#234c3c">採茶・製茶體驗步道</text>
+            <text x="36" y="221" font-size="11.5" fill="#52615b">親子走進茶園認識農業</text>
+            <!-- Tea House Pavilion & Tea Cup emblem -->
+            <g class="anim-tea-pop">
+              <rect x="346" y="132" width="224" height="58" rx="12" fill="#fff9ea" stroke="#9c4a2d" stroke-width="2"/>
+              <polygon points="356,158 378,142 400,158" fill="#9c4a2d"/>
+              <rect x="362" y="158" width="32" height="22" fill="#f4efe3" stroke="#7a5a3a"/>
+              <text x="408" y="154" font-size="14" font-weight="900" fill="#9c4a2d">北埔茶文化館</text>
+              <text x="408" y="174" font-size="12.5" font-weight="700" fill="#234c3c">品茶・茶文化體驗觀光</text>
+            </g>
+            <rect x="288" y="196" width="290" height="30" rx="8" fill="#fffdf6" stroke="#1f6e4a" stroke-width="1.5"/>
+            <text x="298" y="216" font-size="13" font-weight="800" fill="#1f6e4a">傳統農業轉型休閒觀光，吸引遊客造訪</text>
+          </g>
+
+          <!-- Bottom 3-Stage Timeline Bar -->
+          <g>
+            <rect class="hstep-pill-1" x="20" y="246" width="174" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="32" y="269" font-size="13.5" font-weight="800" fill="#1d6878">① 排水良好</text>
+            <text x="32" y="291" font-size="12" fill="#52615b">緩坡不積水、利茶樹</text>
+
+            <path d="M198 276 L209 276" stroke="#7a4f0f" stroke-width="3"/><polygon points="207,271 214,276 207,281" fill="#7a4f0f"/>
+
+            <rect class="hstep-pill-2" x="214" y="246" width="172" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="224" y="269" font-size="13.5" font-weight="800" fill="#84540f">② 緩坡建屋＋茶園</text>
+            <text x="224" y="291" font-size="12" fill="#52615b">闢階梯狀茶園與聚落</text>
+
+            <path d="M390 276 L401 276" stroke="#7a4f0f" stroke-width="3"/><polygon points="399,271 406,276 399,281" fill="#7a4f0f"/>
+
+            <rect class="hstep-pill-3" x="406" y="246" width="174" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="418" y="269" font-size="13.5" font-weight="800" fill="#1f6e4a">③ 茶文化與觀光</text>
+            <text x="418" y="291" font-size="12" fill="#52615b">結合休閒體驗吸引遊客</text>
+          </g>
         </svg>`;
       },
-      tablelandCard() {
+      tablelandCard(mode = "") {
+        const clsMap = {
+          tableAll: "play-table-all",
+          table1: "play-table-1",
+          table2: "play-table-2",
+          table3: "play-table-3",
+          table4: "play-table-4"
+        };
+        const cls = clsMap[mode] || "";
         return `
-        <svg viewBox="0 0 600 280" role="img" aria-label="台地立體地形剖面：高起平頂、低處河谷不易引水與桃園埤塘儲水示意圖">
-          <rect width="600" height="280" fill="#f8f4ea"/>
-          <!-- Surrounding lower ground & river valley at bottom -->
-          <rect x="0" y="212" width="600" height="68" fill="#d5e3c6"/>
+        <svg viewBox="0 0 600 320" class="${cls}" role="img" aria-label="桃園台地取水不易、挖埤塘儲水、工商業填平與師生保育四階段動態示意圖">
+          <rect width="600" height="320" fill="#f8f4ea"/>
+          <!-- Surrounding lower valley -->
+          <rect x="0" y="206" width="600" height="34" fill="#d5e3c6"/>
           <!-- Lower river flowing far below tableland -->
-          <path d="M0 236 Q48 228 92 238 L92 254 Q48 246 0 252 Z" fill="#4f9db2"/>
-          <text x="10" y="270" font-size="13.5" font-weight="800" fill="#1d6878">河谷在低處，引水不易</text>
+          <path d="M0 214 Q48 206 94 216 L94 234 Q48 226 0 232 Z" fill="#4f9db2"/>
           <!-- 3D Elevated Tableland (steep cliff sides + wide flat top) -->
-          <polygon points="82,228 132,126 472,126 522,228" fill="#b99b63" stroke="#7d6436" stroke-width="2.5"/>
-          <polygon points="132,126 164,98 440,98 472,126" fill="#9bc26b" stroke="#5b7a48" stroke-width="2.5"/>
-          <!-- Height difference double arrow on right -->
-          <line x1="542" y1="102" x2="542" y2="222" stroke="#9c4a2d" stroke-width="3"/>
-          <polygon points="535,110 542,96 549,110" fill="#9c4a2d"/>
-          <polygon points="535,214 542,228 549,214" fill="#9c4a2d"/>
-          <text x="514" y="168" font-size="13.5" font-weight="800" fill="#9c4a2d">地勢高起</text>
-          <!-- Rain falling onto flat top -->
-          <g stroke="#2980b9" stroke-width="2.8" stroke-linecap="round">
-            <line x1="258" y1="62" x2="250" y2="88"/>
-            <line x1="292" y1="58" x2="284" y2="84"/>
-            <line x1="326" y1="62" x2="318" y2="88"/>
+          <polygon points="88,226 134,132 468,132 514,226" fill="#b99b63" stroke="#7d6436" stroke-width="2.5"/>
+          <polygon points="134,132 166,100 436,100 468,132" fill="#9bc26b" stroke="#5b7a48" stroke-width="2.5"/>
+
+          <!-- Title -->
+          <rect x="18" y="12" width="564" height="36" rx="10" fill="#fff" stroke="#dfd2b4"/>
+          <text x="32" y="36" font-size="17.5" font-weight="800" fill="#7a4f0f">台地的適應：桃園台地（千塘之鄉，課本 p.83）</text>
+
+          <!-- Default Static View -->
+          <g class="table-default">
+            <line x1="540" y1="104" x2="540" y2="222" stroke="#9c4a2d" stroke-width="3"/>
+            <polygon points="533,112 540,98 547,112" fill="#9c4a2d"/>
+            <polygon points="533,214 540,228 547,214" fill="#9c4a2d"/>
+            <text x="512" y="168" font-size="13.5" font-weight="800" fill="#9c4a2d">地勢高起</text>
+            <ellipse cx="290" cy="116" rx="64" ry="10" fill="#3a92ad" stroke="#1d6878" stroke-width="2"/>
+            <ellipse cx="195" cy="116" rx="24" ry="7" fill="#4fa8c2" stroke="#1d6878" stroke-width="1.5"/>
+            <text x="258" y="120" font-size="13" font-weight="800" fill="#fff">埤塘儲水</text>
+            <rect x="20" y="170" width="186" height="28" rx="7" fill="#fffdf6" stroke="#bfd9df"/>
+            <text x="30" y="189" font-size="12.5" font-weight="800" fill="#1d6878">河谷在低處，引水不易</text>
+            <rect x="330" y="170" width="248" height="28" rx="7" fill="#fffdf6" stroke="#c8decb"/>
+            <text x="340" y="189" font-size="12.5" font-weight="800" fill="#234c3c">挖埤塘儲雨水・今重生態保育</text>
           </g>
-          <!-- Multiple Ponds (埤塘) on the flat top -->
-          <ellipse cx="290" cy="113" rx="68" ry="11" fill="#3a92ad" stroke="#1d6878" stroke-width="2"/>
-          <ellipse cx="195" cy="114" rx="26" ry="7" fill="#4fa8c2" stroke="#1d6878" stroke-width="1.5"/>
-          <text x="258" y="117" font-size="13.5" font-weight="800" fill="#fff">埤塘儲水</text>
-          <text x="366" y="117" font-size="13.5" font-weight="800" fill="#234c3c">頂部平坦農田</text>
-          <!-- Title & bottom takeaway -->
-          <rect x="20" y="14" width="560" height="36" rx="10" fill="#fff" stroke="#dfd2b4"/>
-          <text x="36" y="38" font-size="18" font-weight="800" fill="#7a4f0f">台地：四周陡坡高起、頂部平坦（桃園千塘之鄉）</text>
-          <rect x="195" y="236" width="385" height="34" rx="9" fill="#fffdf6" stroke="#dfd2b4"/>
-          <text x="208" y="258" font-size="14.5" font-weight="700" fill="#52615b">挖埤塘儲雨水灌溉 → 今日轉型保護生態與文化</text>
+
+          <!-- Stage 1: High elevation, hard to draw river water (地勢較高，取水不易) -->
+          <g class="table-s1">
+            <rect x="18" y="54" width="406" height="28" rx="8" fill="#fbe5de" stroke="#9c4a2d" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#9b3b24">① 環境限制：台地地勢較高，河谷在低處「取水不易」</text>
+            <g class="anim-t-pulse">
+              <line x1="540" y1="104" x2="540" y2="222" stroke="#9c4a2d" stroke-width="3.5"/>
+              <polygon points="532,113 540,97 548,113" fill="#9c4a2d"/>
+              <polygon points="532,213 540,229 548,213" fill="#9c4a2d"/>
+              <rect x="498" y="148" width="84" height="26" rx="6" fill="#fff3ef" stroke="#9c4a2d"/>
+              <text x="506" y="166" font-size="13" font-weight="800" fill="#9b3b24">地勢高起</text>
+            </g>
+            <!-- Blocked water arrow from valley river -->
+            <path d="M74 208 L114 148" stroke="#c93b37" stroke-width="3.5" stroke-dasharray="5 4"/>
+            <text x="86" y="164" font-size="16" font-weight="900" fill="#c93b37">✕</text>
+            <rect x="18" y="158" width="224" height="40" rx="9" fill="#fff3ef" stroke="#c93b37" stroke-width="1.8"/>
+            <text x="28" y="176" font-size="13" font-weight="800" fill="#9b3b24">河水在低處流過，引不上台頂</text>
+            <text x="28" y="192" font-size="11.5" fill="#52615b">不利直接發展灌溉農業</text>
+          </g>
+
+          <!-- Stage 2: Dig thousands of ponds to store rainwater (挖掘數千口埤塘儲水灌溉) -->
+          <g class="table-s2">
+            <rect x="18" y="54" width="430" height="28" rx="8" fill="#e4f1f4" stroke="#1d6878" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#1d6878">② 先民智慧：挖掘數千口「埤塘」儲存雨水灌溉</text>
+            <g class="anim-table-rain" stroke="#2980b9" stroke-width="2.6" stroke-linecap="round">
+              <line x1="210" y1="84" x2="202" y2="104"/><line x1="258" y1="82" x2="250" y2="102"/>
+              <line x1="306" y1="84" x2="298" y2="104"/><line x1="354" y1="82" x2="346" y2="102"/>
+            </g>
+            <g class="anim-ponds-fill">
+              <ellipse cx="195" cy="117" rx="28" ry="8" fill="#4fa8c2" stroke="#1d6878" stroke-width="1.8"/>
+              <ellipse cx="288" cy="116" rx="54" ry="11" fill="#3a92ad" stroke="#1d6878" stroke-width="2"/>
+              <ellipse cx="386" cy="117" rx="34" ry="8" fill="#4fa8c2" stroke="#1d6878" stroke-width="1.8"/>
+              <text x="260" y="120" font-size="12.5" font-weight="800" fill="#fff">埤塘儲水</text>
+            </g>
+            <rect x="20" y="164" width="234" height="44" rx="9" fill="#fffdf6" stroke="#1d6878" stroke-width="1.8"/>
+            <text x="32" y="183" font-size="13" font-weight="800" fill="#1d6878">曾多達數千口 → 「千塘之鄉」</text>
+            <text x="32" y="200" font-size="11.5" fill="#52615b">靠老天降雨儲水灌溉平坦農田</text>
+          </g>
+
+          <!-- Stage 3: Some ponds filled for industry & housing (部分因工商業被填平) -->
+          <g class="table-s3">
+            <rect x="18" y="54" width="424" height="28" rx="8" fill="#fdf0d5" stroke="#b57b24" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#84540f">③ 社會變遷：人口與工商業發展，部分埤塘被填平</text>
+            <!-- Left pond still exists -->
+            <ellipse cx="198" cy="117" rx="32" ry="8" fill="#4fa8c2" stroke="#1d6878" stroke-width="1.5"/>
+            <!-- Filled-in brown earth over center-right ponds -->
+            <ellipse cx="330" cy="117" rx="82" ry="10" fill="#c7b28f" stroke="#8c7443" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Factories & residential apartments built on filled ponds -->
+            <g class="anim-factory-rise">
+              <rect x="275" y="90" width="36" height="28" fill="#6b8291" stroke="#3c4c57" stroke-width="1.5"/>
+              <rect x="298" y="76" width="8" height="16" fill="#4f5f6b"/>
+              <rect x="322" y="84" width="28" height="34" fill="#d98a6c" stroke="#7d3320" stroke-width="1.5"/>
+              <rect x="358" y="92" width="32" height="26" fill="#7a8f9c" stroke="#3c4c57" stroke-width="1.5"/>
+            </g>
+            <rect x="312" y="164" width="268" height="44" rx="9" fill="#fffdf6" stroke="#b57b24" stroke-width="1.8"/>
+            <text x="324" y="183" font-size="13" font-weight="800" fill="#84540f">填平埤塘 → 蓋工業園區與住宅</text>
+            <text x="324" y="200" font-size="11.5" fill="#52615b">埤塘數量減少、生態面臨挑戰</text>
+          </g>
+
+          <!-- Stage 4: Teachers, students & residents protect pond ecology & culture (師生與居民積極保護) -->
+          <g class="table-s4">
+            <rect x="18" y="54" width="452" height="28" rx="8" fill="#dff2e7" stroke="#1f6e4a" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#1f6e4a">④ 永續行動：許多師生與居民積極保護埤塘生態與文化</text>
+            <g class="anim-eco-park">
+              <!-- Sparkling preserved ecological pond -->
+              <ellipse cx="294" cy="117" rx="68" ry="11" fill="#46a3bd" stroke="#1d6878" stroke-width="2"/>
+              <ellipse cx="204" cy="118" rx="22" ry="6.5" fill="#5cb8d1" stroke="#1d6878" stroke-width="1.5"/>
+              <!-- Green park trees around pond -->
+              <circle cx="242" cy="102" r="9" fill="#2f664b"/><circle cx="358" cy="101" r="10" fill="#234c3c"/>
+              <circle cx="384" cy="105" r="8" fill="#3f7a58"/>
+              <text x="266" y="121" font-size="12" font-weight="800" fill="#fff">生態公園</text>
+            </g>
+            <rect x="20" y="164" width="248" height="44" rx="9" fill="#fffdf6" stroke="#1f6e4a" stroke-width="1.8"/>
+            <text x="30" y="183" font-size="13" font-weight="800" fill="#1f6e4a">保留埤塘轉型「生態公園」</text>
+            <text x="30" y="200" font-size="11.5" fill="#52615b">提供生物棲地與社區親水空間</text>
+            <rect x="310" y="164" width="270" height="44" rx="9" fill="#fff9ea" stroke="#b57b24" stroke-width="1.8"/>
+            <text x="320" y="183" font-size="13" font-weight="800" fill="#9c4a2d">✦ 師生與居民實際護塘行動</text>
+            <text x="320" y="200" font-size="11.5" fill="#52615b">記錄生態、傳承桃園埤塘文化</text>
+          </g>
+
+          <!-- Bottom 4-Stage Timeline Bar -->
+          <g>
+            <rect class="tstep-pill-1" x="18" y="248" width="130" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="27" y="270" font-size="12.5" font-weight="800" fill="#9b3b24">① 取水不易</text>
+            <text x="27" y="290" font-size="11" fill="#52615b">地勢高、河在低處</text>
+
+            <path d="M150 277 L157 277" stroke="#7a4f0f" stroke-width="2.5"/><polygon points="156,273 162,277 156,281" fill="#7a4f0f"/>
+
+            <rect class="tstep-pill-2" x="162" y="248" width="130" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="171" y="270" font-size="12.5" font-weight="800" fill="#1d6878">② 挖埤塘儲水</text>
+            <text x="171" y="290" font-size="11" fill="#52615b">千塘之鄉儲雨水</text>
+
+            <path d="M294 277 L301 277" stroke="#7a4f0f" stroke-width="2.5"/><polygon points="300,273 306,277 300,281" fill="#7a4f0f"/>
+
+            <rect class="tstep-pill-3" x="306" y="248" width="130" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="315" y="270" font-size="12.5" font-weight="800" fill="#84540f">③ 部分被填平</text>
+            <text x="315" y="290" font-size="11" fill="#52615b">工商業與住宅需求</text>
+
+            <path d="M438 277 L445 277" stroke="#7a4f0f" stroke-width="2.5"/><polygon points="444,273 450,277 444,281" fill="#7a4f0f"/>
+
+            <rect class="tstep-pill-4" x="450" y="248" width="132" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="459" y="270" font-size="12.5" font-weight="800" fill="#1f6e4a">④ 師生護文化</text>
+            <text x="459" y="290" font-size="11" fill="#52615b">保留生態與文化</text>
+          </g>
         </svg>`;
       },
-      basinCard() {
+      basinCard(mode = "") {
+        const clsMap = {
+          basinAll: "play-basin-all",
+          basin1: "play-basin-1",
+          basin2: "play-basin-2",
+          basin3: "play-basin-3"
+        };
+        const cls = clsMap[mode] || "";
         return `
-        <svg viewBox="0 0 600 280" role="img" aria-label="盆地地形與臺北盆地淡水河及捷運示意圖">
-          <rect width="600" height="280" fill="#edf5f8"/>
+        <svg viewBox="0 0 600 320" class="${cls}" role="img" aria-label="臺北盆地淡水河航運市街、汽機車空汙與捷運改善交通動態示意圖">
+          <rect width="600" height="320" fill="#edf5f8"/>
           <!-- Surrounding mountains & flat basin floor -->
-          <path d="M0 245 L0 102 L95 102 L158 192 L442 192 L505 102 L600 102 L600 245 Z" fill="#88a885" stroke="#4f6d5a" stroke-width="2.5"/>
-          <rect x="150" y="192" width="300" height="53" fill="#d9e5d1"/>
+          <path d="M0 238 L0 94 L82 94 L148 188 L452 188 L518 94 L600 94 L600 238 Z" fill="#88a885" stroke="#4f6d5a" stroke-width="2.5"/>
+          <rect x="142" y="188" width="316" height="50" fill="#d9e5d1"/>
+          <text x="16" y="132" font-size="13.5" font-weight="800" fill="#fff">四周高</text>
+          <text x="536" y="132" font-size="13.5" font-weight="800" fill="#fff">四周高</text>
           <!-- River (淡水河) -->
-          <rect x="170" y="218" width="260" height="18" rx="8" fill="#4f9db2"/>
-          <text x="266" y="232" font-size="13.5" font-weight="800" fill="#fff">淡水河</text>
-          <!-- City buildings -->
-          <rect x="190" y="138" width="32" height="54" fill="#547a88"/>
-          <rect x="230" y="120" width="36" height="72" fill="#3a5e6d"/>
-          <rect x="274" y="148" width="28" height="44" fill="#6b8f9c"/>
-          <!-- Elevated MRT train -->
-          <rect x="315" y="156" width="112" height="22" rx="7" fill="#234c3c"/>
-          <rect x="326" y="162" width="18" height="9" rx="2" fill="#dff0f5"/>
-          <rect x="352" y="162" width="18" height="9" rx="2" fill="#dff0f5"/>
-          <rect x="378" y="162" width="18" height="9" rx="2" fill="#dff0f5"/>
-          <text x="326" y="148" font-size="14.5" font-weight="800" fill="#234c3c">捷運大眾運輸</text>
-          <text x="16" y="92" font-size="14" font-weight="700" fill="#234c3c">四周高</text>
-          <text x="530" y="92" font-size="14" font-weight="700" fill="#234c3c">四周高</text>
-          <rect x="20" y="18" width="560" height="38" rx="10" fill="#fff" stroke="#bfd6dd"/>
-          <text x="36" y="43" font-size="18" font-weight="800" fill="#1d6878">盆地：四周高、中間低平（臺北盆地）</text>
-          <rect x="96" y="246" width="408" height="28" rx="8" fill="#fffdf6" stroke="#bfd6dd"/>
-          <text x="112" y="265" font-size="14.5" font-weight="700" fill="#52615b">早期河運形成市街 → 建捷運改善壅塞與空汙</text>
+          <rect x="156" y="212" width="288" height="20" rx="8" fill="#4f9db2"/>
+          <text x="274" y="227" font-size="13" font-weight="800" fill="#fff">淡水河</text>
+
+          <!-- Title -->
+          <rect x="18" y="12" width="564" height="36" rx="10" fill="#fff" stroke="#bfd6dd"/>
+          <text x="32" y="36" font-size="17.5" font-weight="800" fill="#1d6878">盆地的適應：臺北盆地（河運到捷運，課本 p.84）</text>
+
+          <!-- Default Static View -->
+          <g class="basin-default">
+            <rect x="184" y="136" width="32" height="52" fill="#547a88"/>
+            <rect x="224" y="118" width="36" height="70" fill="#3a5e6d"/>
+            <rect x="268" y="146" width="28" height="42" fill="#6b8f9c"/>
+            <rect x="315" y="152" width="112" height="22" rx="7" fill="#234c3c"/>
+            <rect x="326" y="158" width="18" height="9" rx="2" fill="#dff0f5"/>
+            <rect x="352" y="158" width="18" height="9" rx="2" fill="#dff0f5"/>
+            <rect x="378" y="158" width="18" height="9" rx="2" fill="#dff0f5"/>
+            <text x="326" y="142" font-size="14" font-weight="800" fill="#234c3c">捷運大眾運輸</text>
+          </g>
+
+          <!-- Stage 1: Early Tamsui River Shipping & Market Street (早期河運市街) -->
+          <g class="basin-s1">
+            <rect x="18" y="54" width="430" height="28" rx="8" fill="#e4f1f4" stroke="#1d6878" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#1d6878">① 早期利用：淡水河航運發達，沿河岸開墾交易成市街</text>
+            <!-- Early riverside shophouses (市街) -->
+            <g class="anim-street-pop">
+              <rect x="166" y="156" width="36" height="32" fill="#e8d6b9" stroke="#7a5a3a" stroke-width="1.5"/>
+              <polygon points="162,158 184,142 206,158" fill="#9c4a2d"/>
+              <rect x="208" y="152" width="38" height="36" fill="#f3e6cf" stroke="#7a5a3a" stroke-width="1.5"/>
+              <polygon points="204,154 227,136 250,154" fill="#b85d3b"/>
+              <rect x="252" y="158" width="36" height="30" fill="#e8d6b9" stroke="#7a5a3a" stroke-width="1.5"/>
+              <polygon points="248,160 270,144 292,160" fill="#9c4a2d"/>
+            </g>
+            <!-- Sailing cargo boat on river -->
+            <g class="anim-boat-sail">
+              <polygon points="290,210 340,210 332,220 298,220" fill="#7a4f0f"/>
+              <polygon points="314,208 314,178 336,204" fill="#fffdf6" stroke="#7a4f0f" stroke-width="1.2"/>
+            </g>
+            <rect x="304" y="144" width="138" height="40" rx="8" fill="#fffdf6" stroke="#1d6878" stroke-width="1.6"/>
+            <text x="314" y="162" font-size="12.5" font-weight="800" fill="#1d6878">船運載貨・沿河開墾</text>
+            <text x="314" y="178" font-size="11.5" fill="#52615b">商業熱絡形成熱鬧市街</text>
+          </g>
+
+          <!-- Stage 2: Rapid population & vehicle growth causing congestion & air pollution (人口汽機車大增與空汙) -->
+          <g class="basin-s2">
+            <rect x="18" y="54" width="424" height="28" rx="8" fill="#fbe5de" stroke="#9c4a2d" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#9b3b24">② 社會變遷：人口與汽機車大增，帶來壅塞與環境汙染</text>
+            <!-- Dense skyscrapers -->
+            <rect x="166" y="128" width="28" height="60" fill="#547a88"/>
+            <rect x="198" y="112" width="32" height="76" fill="#3a5e6d"/>
+            <rect x="234" y="136" width="26" height="52" fill="#6b8f9c"/>
+            <rect x="264" y="120" width="30" height="68" fill="#466875"/>
+            <!-- Crowded cars & scooters -->
+            <rect x="166" y="190" width="276" height="14" fill="#7c878e"/>
+            <rect x="180" y="182" width="24" height="10" rx="3" fill="#d9534f"/>
+            <rect x="214" y="182" width="24" height="10" rx="3" fill="#e2b455"/>
+            <rect x="248" y="182" width="24" height="10" rx="3" fill="#d9534f"/>
+            <rect x="282" y="182" width="24" height="10" rx="3" fill="#4f6d7a"/>
+            <rect x="316" y="182" width="24" height="10" rx="3" fill="#d9534f"/>
+            <!-- Trapped gray smog clouds inside basin bowl -->
+            <g class="anim-smog-rise">
+              <ellipse cx="220" cy="108" rx="44" ry="16" fill="#6f7d85" opacity="0.92"/>
+              <ellipse cx="290" cy="102" rx="56" ry="18" fill="#5b6870" opacity="0.95"/>
+              <ellipse cx="364" cy="110" rx="44" ry="15" fill="#6f7d85" opacity="0.92"/>
+              <rect x="220" y="92" width="144" height="22" rx="6" fill="#465259"/>
+              <text x="228" y="108" font-size="12.5" font-weight="800" fill="#fff">廢氣與空汙聚集盆地</text>
+            </g>
+            <rect x="310" y="136" width="136" height="42" rx="8" fill="#fff3ef" stroke="#9c4a2d" stroke-width="1.6"/>
+            <text x="320" y="155" font-size="12.5" font-weight="800" fill="#9b3b24">汽機車大增・交通塞車</text>
+            <text x="320" y="172" font-size="11.5" fill="#52615b">四周高山讓空汙不易散去</text>
+          </g>
+
+          <!-- Stage 3: MRT Mass Transit improves traffic & air quality (建捷運改善交通與空汙) -->
+          <g class="basin-s3">
+            <rect x="18" y="54" width="436" height="28" rx="8" fill="#dff2e7" stroke="#1f6e4a" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#1f6e4a">③ 永續對策：興建捷運等大眾運輸，改善交通與空汙</text>
+            <!-- City buildings + green trees -->
+            <rect x="168" y="128" width="28" height="60" fill="#547a88"/>
+            <rect x="200" y="114" width="32" height="74" fill="#3a5e6d"/>
+            <rect x="236" y="138" width="26" height="50" fill="#6b8f9c"/>
+            <circle cx="156" cy="176" r="10" fill="#2f664b"/><circle cx="436" cy="176" r="10" fill="#2f664b"/>
+            <!-- Elevated Viaduct -->
+            <rect x="160" y="172" width="280" height="5" fill="#7c8c85"/>
+            <rect x="200" y="177" width="8" height="12" fill="#7c8c85"/>
+            <rect x="310" y="177" width="8" height="12" fill="#7c8c85"/>
+            <rect x="410" y="177" width="8" height="12" fill="#7c8c85"/>
+            <!-- Gliding Green MRT Train -->
+            <g class="anim-mrt-glide">
+              <rect x="280" y="148" width="136" height="24" rx="8" fill="#234c3c" stroke="#153226" stroke-width="1.5"/>
+              <rect x="292" y="154" width="22" height="10" rx="2" fill="#dff0f5"/>
+              <rect x="322" y="154" width="22" height="10" rx="2" fill="#dff0f5"/>
+              <rect x="352" y="154" width="22" height="10" rx="2" fill="#dff0f5"/>
+              <rect x="382" y="154" width="22" height="10" rx="2" fill="#dff0f5"/>
+            </g>
+            <rect x="268" y="100" width="184" height="40" rx="9" fill="#fffdf6" stroke="#1f6e4a" stroke-width="1.8"/>
+            <text x="278" y="118" font-size="13" font-weight="800" fill="#1f6e4a">✦ 捷運大眾運輸上路</text>
+            <text x="278" y="134" font-size="11.5" fill="#52615b">減少汽機車 → 交通順、空氣清</text>
+          </g>
+
+          <!-- Bottom 3-Stage Timeline Bar -->
+          <g>
+            <rect class="bstep-pill-1" x="20" y="246" width="174" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="32" y="269" font-size="13.5" font-weight="800" fill="#1d6878">① 早期河運市街</text>
+            <text x="32" y="291" font-size="12" fill="#52615b">淡水河航運交易成市</text>
+
+            <path d="M198 276 L209 276" stroke="#7a4f0f" stroke-width="3"/><polygon points="207,271 214,276 207,281" fill="#7a4f0f"/>
+
+            <rect class="bstep-pill-2" x="214" y="246" width="172" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="224" y="269" font-size="13.5" font-weight="800" fill="#9b3b24">② 汽機車與空汙</text>
+            <text x="224" y="291" font-size="12" fill="#52615b">人口大增、壅塞汙染</text>
+
+            <path d="M390 276 L401 276" stroke="#7a4f0f" stroke-width="3"/><polygon points="399,271 406,276 399,281" fill="#7a4f0f"/>
+
+            <rect class="bstep-pill-3" x="406" y="246" width="174" height="60" rx="10" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="418" y="269" font-size="13.5" font-weight="800" fill="#1f6e4a">③ 建捷運減空汙</text>
+            <text x="418" y="291" font-size="12" fill="#52615b">大眾運輸改善環境</text>
+          </g>
         </svg>`;
       },
-      plainCard() {
+      plainCard(mode = "") {
+        const clsMap = {
+          plainAll: "play-plain-all",
+          plain1: "play-plain-1",
+          plain2: "play-plain-2",
+          plain3: "play-plain-3",
+          plain4: "play-plain-4"
+        };
+        const cls = clsMap[mode] || "";
         return `
-        <svg viewBox="0 0 600 280" role="img" aria-label="平原地形與屏東平原熱帶水果農業示意圖">
-          <rect width="600" height="280" fill="#f3f8ea"/>
+        <svg viewBox="0 0 600 320" class="${cls}" role="img" aria-label="屏東平原地勢平坦水源充足、稻米甘蔗轉型蓮霧與熱帶農業博覽會動態示意圖">
+          <rect width="600" height="320" fill="#f3f8ea"/>
           <!-- Wide flat plain & irrigation canal -->
-          <rect x="0" y="165" width="600" height="115" fill="#b7d484"/>
-          <path d="M0 220 Q200 205 400 222 T600 215 L600 240 Q400 248 200 232 T0 245 Z" fill="#4f9db2"/>
-          <text x="24" y="238" font-size="14" font-weight="800" fill="#fff">充足水源灌溉</text>
-          <!-- Early sugarcane -->
-          <g stroke="#4f7c3c" stroke-width="5" stroke-linecap="round">
-            <line x1="78" y1="185" x2="78" y2="112"/>
-            <line x1="98" y1="185" x2="98" y2="108"/>
-            <line x1="118" y1="185" x2="118" y2="115"/>
+          <rect x="0" y="168" width="600" height="72" fill="#b7d484"/>
+          <path d="M0 206 Q200 194 400 208 T600 202 L600 226 Q400 232 200 218 T0 230 Z" fill="#4f9db2"/>
+          <text x="20" y="220" font-size="13" font-weight="800" fill="#fff">充足水源灌溉水圳</text>
+
+          <!-- Title -->
+          <rect x="18" y="12" width="564" height="36" rx="10" fill="#fff" stroke="#cdd9b8"/>
+          <text x="32" y="36" font-size="17.5" font-weight="800" fill="#2f664b">平原的適應：屏東平原（農產轉型，課本 p.85）</text>
+
+          <!-- Default Static View -->
+          <g class="plain-default">
+            <g stroke="#4f7c3c" stroke-width="5" stroke-linecap="round">
+              <line x1="78" y1="185" x2="78" y2="112"/><line x1="98" y1="185" x2="98" y2="108"/><line x1="118" y1="185" x2="118" y2="115"/>
+            </g>
+            <text x="54" y="100" font-size="14" font-weight="800" fill="#3f6e3a">早期：稻米、甘蔗</text>
+            <path d="M185 148 L248 148" stroke="#9c4a2d" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="246,138 265,148 246,158" fill="#9c4a2d"/>
+            <circle cx="315" cy="148" r="18" fill="#d9534f"/><path d="M315 130 L322 120" stroke="#3f6e3a" stroke-width="4"/>
+            <circle cx="362" cy="142" r="18" fill="#c93b37"/><path d="M362 124 L369 114" stroke="#3f6e3a" stroke-width="4"/>
+            <text x="280" y="100" font-size="14" font-weight="800" fill="#9c4a2d">轉型：熱帶水果</text>
+            <rect x="434" y="120" width="144" height="60" rx="10" fill="#fffdf6" stroke="#b7cbbd" stroke-width="2"/>
+            <text x="448" y="146" font-size="14.5" font-weight="800" fill="#234c3c">熱帶農業博覽會</text>
+            <text x="448" y="168" font-size="13" fill="#52615b">結合觀光與創新</text>
           </g>
-          <text x="58" y="100" font-size="14.5" font-weight="800" fill="#3f6e3a">早期：稻米、甘蔗</text>
-          <!-- Transition arrow -->
-          <path d="M185 148 L248 148" stroke="#9c4a2d" stroke-width="5" stroke-linecap="round"/>
-          <polygon points="246,138 265,148 246,158" fill="#9c4a2d"/>
-          <!-- Tropical wax apples (蓮霧) & Expo -->
-          <circle cx="315" cy="148" r="18" fill="#d9534f"/><path d="M315 130 L322 120" stroke="#3f6e3a" stroke-width="4"/>
-          <circle cx="362" cy="142" r="18" fill="#c93b37"/><path d="M362 124 L369 114" stroke="#3f6e3a" stroke-width="4"/>
-          <text x="284" y="102" font-size="14.5" font-weight="800" fill="#9c4a2d">轉型：蓮霧等熱帶水果</text>
-          <rect x="438" y="122" width="136" height="62" rx="10" fill="#fffdf6" stroke="#b7cbbd" stroke-width="2"/>
-          <text x="454" y="148" font-size="15" font-weight="800" fill="#234c3c">熱帶農業博覽會</text>
-          <text x="454" y="170" font-size="13.5" fill="#52615b">結合觀光與創新</text>
-          <rect x="20" y="18" width="560" height="38" rx="10" fill="#fff" stroke="#cdd9b8"/>
-          <text x="36" y="43" font-size="18" font-weight="800" fill="#2f664b">平原：地勢平坦、水源充足（屏東平原）</text>
+
+          <!-- Stage 1: Flat land & abundant water (地勢平坦且水源充足) -->
+          <g class="plain-s1">
+            <rect x="18" y="54" width="430" height="28" rx="8" fill="#e4f1f4" stroke="#1d6878" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#1d6878">① 自然條件：地勢平坦且水源充足，是農業精華區</text>
+            <line x1="48" y1="148" x2="262" y2="148" stroke="#234c3c" stroke-width="3.5"/>
+            <polygon points="54,141 40,148 54,155" fill="#234c3c"/>
+            <polygon points="256,141 270,148 256,155" fill="#234c3c"/>
+            <rect x="92" y="114" width="128" height="26" rx="7" fill="#fffdf6" stroke="#3f6e3a"/>
+            <text x="102" y="132" font-size="13" font-weight="800" fill="#234c3c">地勢寬廣平坦</text>
+            <path class="anim-canal-flow" d="M12 212 Q200 200 400 214 T588 208" fill="none" stroke="#c8eff8" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+            <rect x="306" y="102" width="272" height="54" rx="10" fill="#fffdf6" stroke="#1d6878" stroke-width="1.8"/>
+            <text x="318" y="125" font-size="13.5" font-weight="800" fill="#1d6878">平坦土壤肥沃＋充足水源</text>
+            <text x="318" y="145" font-size="12" fill="#52615b">→ 最適合大規模耕作的農業精華區</text>
+          </g>
+
+          <!-- Stage 2: Early rice & sugarcane + sugar industry (早期稻米與甘蔗、製糖業) -->
+          <g class="plain-s2">
+            <rect x="18" y="54" width="406" height="28" rx="8" fill="#fdf0d5" stroke="#b57b24" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#84540f">② 早期利用：種植稻米與甘蔗，製糖業興盛</text>
+            <g class="anim-crop-grow">
+              <g stroke="#d49b2a" stroke-width="4" stroke-linecap="round">
+                <line x1="48" y1="184" x2="44" y2="142"/><line x1="68" y1="184" x2="64" y2="140"/>
+                <line x1="88" y1="184" x2="84" y2="142"/><line x1="108" y1="184" x2="104" y2="140"/>
+              </g>
+              <circle cx="43" cy="138" r="5" fill="#e6b843"/><circle cx="63" cy="136" r="5" fill="#e6b843"/>
+              <circle cx="83" cy="138" r="5" fill="#e6b843"/><circle cx="103" cy="136" r="5" fill="#e6b843"/>
+              <g stroke="#3f7c3c" stroke-width="5.5" stroke-linecap="round">
+                <line x1="184" y1="184" x2="184" y2="112"/><line x1="206" y1="184" x2="206" y2="108"/>
+                <line x1="228" y1="184" x2="228" y2="114"/><line x1="250" y1="184" x2="250" y2="110"/>
+              </g>
+            </g>
+            <rect x="334" y="120" width="72" height="48" fill="#c9936b" stroke="#7d4a2b" stroke-width="1.8"/>
+            <rect x="382" y="96" width="14" height="26" fill="#7d4a2b"/>
+            <text x="352" y="148" font-size="13" font-weight="800" fill="#fff">糖廠</text>
+            <rect x="24" y="94" width="136" height="26" rx="7" fill="#fffdf6" stroke="#b57b24"/>
+            <text x="34" y="112" font-size="12.5" font-weight="800" fill="#84540f">金黃稻米＋甘蔗</text>
+            <rect x="424" y="116" width="156" height="48" rx="9" fill="#fffdf6" stroke="#8c5a3c" stroke-width="1.6"/>
+            <text x="434" y="137" font-size="13" font-weight="800" fill="#7d3320">製糖業興盛</text>
+            <text x="434" y="155" font-size="11.5" fill="#52615b">坐落糖廠帶動農村經濟</text>
+          </g>
+
+          <!-- Stage 3: Sugar decline -> Tropical fruits like wax apples (糖業沒落改種蓮霧等熱帶水果) -->
+          <g class="plain-s3">
+            <rect x="18" y="54" width="448" height="28" rx="8" fill="#fbe5de" stroke="#9c4a2d" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#9b3b24">③ 發展轉型：糖業沒落後，善用炎熱氣候改種熱帶水果</text>
+            <circle cx="534" cy="96" r="20" fill="#f2b84b"/>
+            <text x="444" y="102" font-size="13" font-weight="800" fill="#9c4a2d">氣候炎熱充足</text>
+            <g class="anim-fruit-pop">
+              <circle cx="105" cy="146" r="24" fill="#3f7a58"/><rect x="101" y="164" width="8" height="18" fill="#6d4c3d"/>
+              <circle cx="205" cy="142" r="26" fill="#2f664b"/><rect x="201" y="164" width="8" height="18" fill="#6d4c3d"/>
+              <circle cx="295" cy="148" r="22" fill="#3f7a58"/><rect x="291" y="164" width="8" height="18" fill="#6d4c3d"/>
+              <circle cx="98" cy="146" r="7" fill="#d94440"/><circle cx="114" cy="150" r="6.5" fill="#d94440"/>
+              <circle cx="196" cy="138" r="8" fill="#d94440"/><circle cx="216" cy="144" r="7.5" fill="#c93b37"/>
+              <circle cx="290" cy="146" r="7" fill="#d94440"/><circle cx="303" cy="152" r="6.5" fill="#c93b37"/>
+            </g>
+            <rect x="334" y="132" width="244" height="44" rx="9" fill="#fff3ef" stroke="#c93b37" stroke-width="1.8"/>
+            <text x="344" y="151" font-size="13" font-weight="800" fill="#9b3b24">改種「蓮霧」等高價值熱帶水果</text>
+            <text x="344" y="168" font-size="11.5" fill="#52615b">順應炎熱氣候轉型，提升農民收入</text>
+          </g>
+
+          <!-- Stage 4: Tropical Agricultural Expo & Tourism (熱帶農業博覽會吸引觀光) -->
+          <g class="plain-s4">
+            <rect x="18" y="54" width="444" height="28" rx="8" fill="#dff2e7" stroke="#1f6e4a" stroke-width="1.5"/>
+            <text x="30" y="73" font-size="13.5" font-weight="800" fill="#1f6e4a">④ 永續創新：舉辦「熱帶農業博覽會」吸引觀光人潮</text>
+            <g class="anim-expo-pop">
+              <path d="M214 176 Q304 102 394 176" fill="none" stroke="#d9534f" stroke-width="8" stroke-linecap="round"/>
+              <path d="M232 176 Q304 120 376 176" fill="none" stroke="#f2b84b" stroke-width="5" stroke-linecap="round"/>
+              <rect x="268" y="144" width="72" height="34" rx="6" fill="#fffdf6" stroke="#234c3c" stroke-width="1.8"/>
+              <text x="278" y="166" font-size="13" font-weight="900" fill="#234c3c">熱帶農博</text>
+            </g>
+            <rect x="20" y="114" width="180" height="50" rx="9" fill="#fffdf6" stroke="#3f7a58" stroke-width="1.6"/>
+            <text x="30" y="135" font-size="13" font-weight="800" fill="#234c3c">展示在地農業創新</text>
+            <text x="30" y="154" font-size="11.5" fill="#52615b">特色果園・彩繪農田體驗</text>
+            <rect x="412" y="114" width="168" height="50" rx="9" fill="#fff9ea" stroke="#b57b24" stroke-width="1.8"/>
+            <text x="422" y="135" font-size="13" font-weight="800" fill="#9c4a2d">✦ 吸引大批觀光人潮</text>
+            <text x="422" y="154" font-size="11.5" fill="#52615b">農業結合文化休閒觀光</text>
+          </g>
+
+          <!-- Bottom 4-Stage Timeline Bar -->
+          <g>
+            <rect class="pstep-pill-1" x="18" y="248" width="130" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="27" y="270" font-size="12.5" font-weight="800" fill="#1d6878">① 平坦水足</text>
+            <text x="27" y="290" font-size="11" fill="#52615b">農業生產精華區</text>
+
+            <path d="M150 277 L157 277" stroke="#7a4f0f" stroke-width="2.5"/><polygon points="156,273 162,277 156,281" fill="#7a4f0f"/>
+
+            <rect class="pstep-pill-2" x="162" y="248" width="130" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="171" y="270" font-size="12.5" font-weight="800" fill="#84540f">② 早期稻米甘蔗</text>
+            <text x="171" y="290" font-size="11" fill="#52615b">製糖業與糖廠</text>
+
+            <path d="M294 277 L301 277" stroke="#7a4f0f" stroke-width="2.5"/><polygon points="300,273 306,277 300,281" fill="#7a4f0f"/>
+
+            <rect class="pstep-pill-3" x="306" y="248" width="130" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="315" y="270" font-size="12.5" font-weight="800" fill="#9b3b24">③ 改種熱帶水果</text>
+            <text x="315" y="290" font-size="11" fill="#52615b">糖業沒落轉蓮霧</text>
+
+            <path d="M438 277 L445 277" stroke="#7a4f0f" stroke-width="2.5"/><polygon points="444,273 450,277 444,281" fill="#7a4f0f"/>
+
+            <rect class="pstep-pill-4" x="450" y="248" width="132" height="58" rx="9" fill="#f7f2e6" stroke="#dfd2b4"/>
+            <text x="459" y="270" font-size="12.5" font-weight="800" fill="#1f6e4a">④ 熱帶農博觀光</text>
+            <text x="459" y="290" font-size="11" fill="#52615b">展現創新吸引人潮</text>
+          </g>
         </svg>`;
       },
       westCoastCard() {
@@ -1223,35 +1996,67 @@
             page: "課本 p.81",
             body: "山地是 ’sya（水）與河川的發源地，就像金岳部落上游的鹿皮溪與金岳瀑布，全靠茂密的 khoni（森林）涵養水源。宜蘭太平山過去是著名伐木林場，民國 80 年禁伐天然林後轉型為國家森林遊樂區；這與我們祖先從深山舊社 Ryohen（流興社）、Buta（老武塔）一路傳承的 Gaga 護林、輪耕休耕永續智慧相呼應。",
             diagram: "mountainCard",
-            caption: "山地地形獨立大圖：觀察高聳山勢、溪流發源與森林永續轉型（點擊可再放大）。"
+            animBtns: [
+              { label: "▶ 播放完整轉型動畫", key: "mountainCard", mode: "forestAll", style: "btn-primary" },
+              { label: "1. 早期伐木", key: "mountainCard", mode: "forest1", style: "btn-earth" },
+              { label: "2. 80年禁伐", key: "mountainCard", mode: "forest2", style: "btn-secondary" },
+              { label: "3. 森林遊樂區×Gaga", key: "mountainCard", mode: "forest3", style: "btn-stream" }
+            ],
+            caption: "可按「▶ 播放完整轉型動畫」連貫觀看三階段，或依序點擊 1、2、3 停下來討論各階段變化。"
           },
           {
             title: "4. 丘陵的適應：竹東丘陵（北埔茶園）",
             page: "課本 p.82",
             body: "河川中游經過地勢低緩起伏的丘陵，雖然可用平地有限，但排水良好。新竹北埔居民在緩坡建造房屋、開闢階梯狀茶園，近年更結合茶文化與休閒觀光體驗。",
             diagram: "hillCard",
-            caption: "丘陵地形獨立大圖：觀察緩坡、排水與階梯茶園（點擊可再放大）。"
+            animBtns: [
+              { label: "▶ 播放完整適應動畫", key: "hillCard", mode: "hillAll", style: "btn-primary" },
+              { label: "1. 排水良好", key: "hillCard", mode: "hill1", style: "btn-stream" },
+              { label: "2. 緩坡建屋＋階梯茶園", key: "hillCard", mode: "hill2", style: "btn-earth" },
+              { label: "3. 茶文化與觀光體驗", key: "hillCard", mode: "hill3", style: "btn-secondary" }
+            ],
+            caption: "可按「▶ 播放完整適應動畫」看三階段變化，或依序點 1、2、3 停下來討論。"
           },
           {
             title: "5. 台地的適應：桃園台地（千塘之鄉）",
             page: "課本 p.83",
             body: "台地頂部平坦但地勢較高，造成取水不易。桃園台地先民挖掘數千口「埤塘」儲存雨水灌溉；今日部分因工商業被填平，許多師生與居民則積極保護埤塘生態與文化。",
             diagram: "tablelandCard",
-            caption: "台地地形獨立大圖：觀察地勢高起與埤塘儲水智慧（點擊可再放大）。"
+            animBtns: [
+              { label: "▶ 播放完整演變動畫", key: "tablelandCard", mode: "tableAll", style: "btn-primary" },
+              { label: "1. 取水不易", key: "tablelandCard", mode: "table1", style: "btn-earth" },
+              { label: "2. 挖埤塘儲水", key: "tablelandCard", mode: "table2", style: "btn-stream" },
+              { label: "3. 工商業填平", key: "tablelandCard", mode: "table3", style: "btn-secondary" },
+              { label: "4. 師生保育文化", key: "tablelandCard", mode: "table4", style: "btn-secondary" }
+            ],
+            caption: "可按「▶ 播放完整演變動畫」連貫觀看四階段，或點 1–4 分段停下來討論。"
           },
           {
             title: "6. 盆地的適應：臺北盆地（河運到捷運）",
             page: "課本 p.84",
             body: "盆地四周高、中間低平。早期淡水河具航運功能，人們沿河岸開墾交易形成市街；隨著人口與汽機車大增帶來環境汙染，政府興建捷運等大眾運輸改善交通與空汙。",
             diagram: "basinCard",
-            caption: "盆地地形獨立大圖：觀察四周高起、淡水河與現代捷運（點擊可再放大）。"
+            animBtns: [
+              { label: "▶ 播放完整轉變動畫", key: "basinCard", mode: "basinAll", style: "btn-primary" },
+              { label: "1. 河運成市街", key: "basinCard", mode: "basin1", style: "btn-stream" },
+              { label: "2. 汽機車空汙", key: "basinCard", mode: "basin2", style: "btn-earth" },
+              { label: "3. 建捷運減汙", key: "basinCard", mode: "basin3", style: "btn-secondary" }
+            ],
+            caption: "可按「▶ 播放完整轉變動畫」看三階段變化，或點 1、2、3 停下來討論。"
           },
           {
             title: "7. 平原的適應：屏東平原（農產轉型）",
             page: "課本 p.85",
             body: "平原地勢平坦且水源充足，是農業精華區。屏東平原早期種稻米與甘蔗，製糖業沒落後，善用炎熱氣候改種蓮霧等熱帶水果，近年並舉辦熱帶農業博覽會吸引觀光。",
             diagram: "plainCard",
-            caption: "平原地形獨立大圖：觀察平坦農地從甘蔗轉型熱帶水果（點擊可再放大）。"
+            animBtns: [
+              { label: "▶ 播放完整轉型動畫", key: "plainCard", mode: "plainAll", style: "btn-primary" },
+              { label: "1. 平坦水足", key: "plainCard", mode: "plain1", style: "btn-stream" },
+              { label: "2. 早期稻米甘蔗", key: "plainCard", mode: "plain2", style: "btn-secondary" },
+              { label: "3. 改種熱帶水果", key: "plainCard", mode: "plain3", style: "btn-earth" },
+              { label: "4. 熱帶農業博覽會", key: "plainCard", mode: "plain4", style: "btn-secondary" }
+            ],
+            caption: "可按「▶ 播放完整轉型動畫」連貫觀看四階段，或點 1–4 分段停下來討論。"
           }
         ],
         evidence: {
