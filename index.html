@@ -270,6 +270,29 @@
     .group-padlet-title { font-weight: 800; font-size: 0.96rem; color: var(--ink); line-height: 1.35; }
     .group-padlet-cta { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
+    /* Station PNG Record Export & Padlet Upload Box */
+    .padlet-export-box {
+      background: linear-gradient(145deg, #fffdf8 0%, #eef5f2 100%);
+      border: 1.5px solid #c3d6cc;
+    }
+    .padlet-export-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 12px 0;
+    }
+    .padlet-section-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--ochre-soft); color: #7a4f0f; border: 1px solid #e2c48c;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
+    }
+    .padlet-preview-wrap {
+      margin-top: 14px; background: #fff; border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px;
+    }
+    .padlet-preview-wrap img {
+      width: 100%; max-width: 740px; height: auto; display: block;
+      border-radius: 10px; border: 1px solid #e5dfd1; margin: 8px auto 0;
+    }
+
     /* SVG Animations */
     .anim-plate-left, .anim-plate-right, .anim-uplift, .anim-river-path {
       transition: transform 0.6s ease;
@@ -2889,14 +2912,53 @@
         quizDone: false,
         bestScore: null,
         bestWrongRefs: [],
-        certName: ""
+        certName: "",
+        groupName: "",
+        stationNotes: {}
       };
     }
     let state = defaultState();
     try {
       const saved = localStorage.getItem(STORE_KEY);
       if (saved) state = Object.assign(defaultState(), JSON.parse(saved));
+      if (!state.stationNotes || typeof state.stationNotes !== "object") state.stationNotes = {};
     } catch (e) { storageOK = false; }
+
+    const PADLET_BOARD_URL = "https://padlet.com/lokahtayal/padlet-s0266gj8qiw6alkl1enp";
+    const PADLET_STATIONS = {
+      land: {
+        stationLabel: "第一站｜山林與河流",
+        sectionTitle: "第一站｜山林與河流",
+        accent: "#234c3c",
+        softBg: "#e6f0eb",
+        url: PADLET_BOARD_URL,
+        notePlaceholder: "例：我學到桃園台地地勢高起，先民挖埤塘儲水；山地要保護 khoni 才能護水源！"
+      },
+      coast: {
+        stationLabel: "第二站｜跟著溪水去看海",
+        sectionTitle: "第二站｜跟著溪水去看海",
+        accent: "#1d6878",
+        softBg: "#e4f1f4",
+        url: PADLET_BOARD_URL,
+        notePlaceholder: "例：我發現西部沙岸有潟湖養蚵，東部斷崖陡峭、南澳海岸山海相連！"
+      },
+      future: {
+        stationLabel: "第三站｜開發與守護",
+        sectionTitle: "第三站｜開發與守護",
+        accent: "#9c4a2d",
+        softBg: "#f7eae4",
+        url: PADLET_BOARD_URL,
+        notePlaceholder: "例：不當開發山坡地遇強降雨易土石流，我們要做到日常減塑與護溪！"
+      },
+      transfer: {
+        stationLabel: "第四站｜金岳行動提案",
+        sectionTitle: "第四站｜金岳行動提案",
+        accent: "#b57b24",
+        softBg: "#fbf3e2",
+        url: PADLET_BOARD_URL,
+        notePlaceholder: "例：我支持方案丙，希望兼顧鹿皮溪苦花魚保育與部落青年導覽生計！"
+      }
+    };
 
     function saveState() {
       updateNavPill();
@@ -3313,6 +3375,8 @@
           </section>
         ` : ""}
 
+        ${renderPadletUploadSection(id)}
+
         <div class="btn-row" style="justify-content:space-between;">
           <a class="btn btn-secondary" href="#home">← 回探究地圖</a>
           <a class="btn btn-primary" href="${nextMap[id].hash}">${nextMap[id].label}</a>
@@ -3475,6 +3539,8 @@
             </article>
           </div>
         </section>
+
+        ${renderPadletUploadSection("transfer")}
 
         <div class="btn-row" style="justify-content:space-between;">
           <a class="btn btn-secondary" href="#future">← 回第三站</a>
@@ -3910,6 +3976,266 @@
     }
 
     /* ============================================================
+       6B. 各站 PNG 紀錄圖卡生成與 Padlet 上傳區
+       ============================================================ */
+    function renderPadletUploadSection(stationId) {
+      const cfg = PADLET_STATIONS[stationId];
+      if (!cfg) return "";
+      const note = (state.stationNotes && state.stationNotes[stationId]) || "";
+      return `
+        <section class="section-block padlet-export-box" id="padlet-export-${stationId}">
+          <span class="stage-tag tag-focus">成果留存｜下載 PNG 紀錄圖卡並上傳 Padlet</span>
+          <h3>把我在「${cfg.stationLabel}」的學習紀錄傳到 Padlet</h3>
+          <p style="margin:0 0 8px;color:var(--ink);">
+            步驟 ① 輸入座號與姓名後下載 <strong>PNG 紀錄圖卡</strong>；步驟 ② 點擊右側按鈕開啟 Padlet，找到 <span class="padlet-section-pill">📌 ${cfg.sectionTitle}</span> 區段，按 <strong>＋</strong> 號上傳圖卡！
+          </p>
+          <div class="padlet-export-grid">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="rec-name-${stationId}">1. 座號與姓名（或族名）</label>
+              <input type="text" id="rec-name-${stationId}" data-record-name value="${escapeHtml(state.certName)}" placeholder="例：5號 Lokah" />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="rec-group-${stationId}">2. 組別（選填）</label>
+              <select id="rec-group-${stationId}" class="form-select" data-record-group>
+                <option value="">— 不分組 / 個人 —</option>
+                <option value="第一組" ${state.groupName === "第一組" ? "selected" : ""}>第一組</option>
+                <option value="第二組" ${state.groupName === "第二組" ? "selected" : ""}>第二組</option>
+                <option value="第三組" ${state.groupName === "第三組" ? "selected" : ""}>第三組</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:12px;">
+            <label class="field-label" for="rec-note-${stationId}">3. 我在這站的一句話收穫或問題（會印在圖卡上，選填）</label>
+            <input type="text" id="rec-note-${stationId}" data-record-note="${stationId}" maxlength="120" value="${escapeHtml(note)}" placeholder="${escapeHtml(cfg.notePlaceholder)}" />
+          </div>
+          <div class="btn-row" style="align-items:center;">
+            <button type="button" class="btn-primary" data-download-record="${stationId}">⬇ 下載本站 PNG 紀錄圖卡</button>
+            <a class="btn btn-earth" href="${cfg.url}" target="_blank" rel="noopener noreferrer">開啟 Padlet 上傳到「${cfg.sectionTitle}」↗</a>
+          </div>
+          <div id="rec-status-${stationId}" role="status"></div>
+          <div id="rec-preview-${stationId}"></div>
+        </section>
+      `;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r, fill, stroke, lineW) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineW || 2; ctx.stroke(); }
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const str = String(text || "");
+      const chars = Array.from(str);
+      let line = "";
+      let drawn = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (ch === "\n") {
+          ctx.fillText(line, x, y + drawn * lineHeight);
+          drawn++;
+          line = "";
+          if (drawn >= maxLines) return y + drawn * lineHeight;
+          continue;
+        }
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          if (drawn + 1 >= maxLines) {
+            let trimmed = line;
+            while (trimmed.length > 1 && ctx.measureText(trimmed + "…").width > maxWidth) {
+              trimmed = trimmed.slice(0, -1);
+            }
+            ctx.fillText(trimmed + "…", x, y + drawn * lineHeight);
+            return y + (drawn + 1) * lineHeight;
+          }
+          ctx.fillText(line, x, y + drawn * lineHeight);
+          drawn++;
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y + drawn * lineHeight);
+        drawn++;
+      }
+      return y + Math.max(1, drawn) * lineHeight;
+    }
+
+    function buildStationRecordItems(stationId) {
+      const note = (state.stationNotes && state.stationNotes[stationId] || "").trim();
+      if (stationId === "transfer") {
+        const tr = state.transfer;
+        const planObj = TRANSFER_DATA.plans.find(p => p.id === tr.plan);
+        const citedStr = (tr.cited && tr.cited.length) ? ("資料 " + tr.cited.join("、資料 ")) : "尚未勾選";
+        return {
+          doneText: tr.submitted ? "✓ 部落行動提案已送出" : "草稿紀錄（尚未送出提案）",
+          isDone: Boolean(tr.submitted),
+          rows: [
+            { label: "支持方案", value: planObj ? planObj.name : "尚未選擇方案" },
+            { label: "引用證據與合作對象", value: `${citedStr} ｜ 優先合作：${tr.role || "尚未選擇"}` },
+            { label: "理由與環境生計影響", value: tr.reason ? tr.reason.trim() : "尚未填寫" },
+            { label: "部落與學校追蹤方式", value: tr.monitor ? tr.monitor.trim() : "尚未填寫" },
+            { label: "我的補充筆記", value: note || "順應 uraw、遵循 Gaga、守護鹿皮溪 Ropwe！" }
+          ]
+        };
+      }
+      const L = LESSONS[stationId];
+      const predIdx = state.predictions[stationId];
+      const predText = typeof predIdx === "number" ? L.predictOptions[predIdx] : "尚未點選預測";
+      const ev = state.evidence[stationId];
+      const evText = ev && ev.passed
+        ? `✓ 魔法棒證據檢核過關（找到 ${ev.foundCorrect}/${ev.totalCorrect} 條正確證據）`
+        : (ev && ev.checkedOnce ? `已檢核：找到 ${ev.foundCorrect}/${ev.totalCorrect} 條（待修正）` : "尚未進行證據檢核");
+      const tl = state.tools[stationId];
+      let toolOkCnt = 0;
+      if (tl && Array.isArray(tl.answers)) {
+        toolOkCnt = L.tool.rows.filter((r, i) => String(tl.answers[i]) === String(r.ans)).length;
+      }
+      const toolText = tl && tl.passed
+        ? `✓ 配對表全部正確（${L.tool.rows.length}/${L.tool.rows.length} 欄）`
+        : (tl && tl.checkedOnce ? `已配對檢查：正確 ${toolOkCnt}/${L.tool.rows.length} 欄` : "尚未完成條件配對表");
+
+      const taskMarks = L.tasks.map((t, i) => {
+        const p = state.tasks[`${stationId}-${i}`];
+        if (typeof p !== "number") return `挑戰${i + 1}：未答`;
+        return `挑戰${i + 1}：${p === t.answer ? "✓" : "待修正"}`;
+      });
+      const taskRight = L.tasks.filter((t, i) => state.tasks[`${stationId}-${i}`] === t.answer).length;
+
+      const scenMarks = L.scenarios.map((s, i) => {
+        const p = state.scenarios[`${stationId}-${i}`];
+        if (typeof p !== "number") return `遷移${i + 1}：未答`;
+        return `遷移${i + 1}：${p === s.answer ? "✓" : "待修正"}`;
+      });
+      const scenRight = L.scenarios.filter((s, i) => state.scenarios[`${stationId}-${i}`] === s.answer).length;
+
+      const doneCount = (typeof predIdx === "number" ? 1 : 0) + (ev && ev.passed ? 1 : 0) + (tl && tl.passed ? 1 : 0) + taskRight + scenRight;
+      const totalItems = 3 + L.tasks.length + L.scenarios.length;
+      const allDone = isLessonDone(stationId);
+      return {
+        doneText: allDone ? `✓ 本站 ${totalItems} 項任務全過關` : `進行中：已完成 ${doneCount} / ${totalItems} 項任務`,
+        isDone: allDone,
+        rows: [
+          { label: "投入｜我的直覺預測", value: predText },
+          { label: "聚焦｜魔法棒證據檢核", value: evText },
+          { label: "組織｜條件配對表", value: toolText },
+          { label: `組織與遷移｜探究挑戰(${taskRight}/${L.tasks.length}) & 生活遷移(${scenRight}/${L.scenarios.length})`, value: `${taskMarks.join("  ")} ｜ ${scenMarks.join("  ")}` },
+          { label: "我的學習收穫", value: note || "（未填寫補充筆記）" }
+        ]
+      };
+    }
+
+    function downloadStationRecordPNG(stationId) {
+      const cfg = PADLET_STATIONS[stationId];
+      if (!cfg) return;
+      const studentName = (state.certName || "").trim();
+      const statusBox = document.getElementById(`rec-status-${stationId}`);
+      const previewBox = document.getElementById(`rec-preview-${stationId}`);
+      if (!studentName) {
+        if (statusBox) {
+          statusBox.innerHTML = `<div class="fb warn" style="margin-top:10px;">請先在上方輸入「座號與姓名」，這樣老師在 Padlet 才知道這張紀錄圖卡是你的喔！</div>`;
+        }
+        document.getElementById(`rec-name-${stationId}`)?.focus();
+        return;
+      }
+
+      const data = buildStationRecordItems(stationId);
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 880;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#fcfaf5";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Outer border card
+      drawRoundRect(ctx, 26, 26, 1148, 828, 26, "#ffffff", "#d6ccb8", 3);
+
+      // Header Banner
+      drawRoundRect(ctx, 48, 48, 1104, 118, 20, cfg.accent, null, 0);
+      ctx.fillStyle = "#d9ebe2";
+      ctx.font = '700 20px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText("RGYAX RU LLYUNG · 宜蘭金岳泰雅土地探究站", 78, 86);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '900 36px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(`${cfg.stationLabel}｜學習紀錄卡`, 78, 136);
+
+      // Status Pill on Header Right
+      const pillW = 330;
+      drawRoundRect(ctx, 1126 - pillW, 76, pillW, 56, 28, data.isDone ? "#e7f6ee" : "#fbf3e2", null, 0);
+      ctx.fillStyle = data.isDone ? "#1f6e4a" : "#84540f";
+      ctx.font = '800 21px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText(data.doneText, 1126 - pillW / 2, 111);
+      ctx.textAlign = "left";
+
+      // Student Info Strip
+      drawRoundRect(ctx, 48, 182, 1104, 64, 14, cfg.softBg, "#d2ddd6", 1.5);
+      ctx.fillStyle = "#1e2824";
+      ctx.font = '800 24px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      const groupStr = state.groupName ? `　｜　組別：${state.groupName}` : "";
+      const dateStr = new Date().toLocaleDateString("zh-TW");
+      ctx.fillText(`小探究員：${studentName}${groupStr}　｜　日期：${dateStr}`, 72, 222);
+
+      // Content Rows (5 boxes)
+      let curY = 264;
+      const boxHList = stationId === "transfer" ? [84, 84, 126, 112, 84] : [100, 88, 88, 100, 114];
+      data.rows.forEach((row, idx) => {
+        const bh = boxHList[idx] || 96;
+        drawRoundRect(ctx, 48, curY, 1104, bh, 14, idx === 4 ? "#fffdf6" : "#faf8f2", "#e2dac8", 1.5);
+        // Accent left bar
+        drawRoundRect(ctx, 48, curY, 10, bh, 5, cfg.accent, null, 0);
+
+        ctx.fillStyle = cfg.accent;
+        ctx.font = '800 20px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+        ctx.fillText(row.label, 76, curY + 32);
+
+        ctx.fillStyle = "#1e2824";
+        ctx.font = '600 21px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+        const maxLines = bh >= 110 ? 3 : 2;
+        wrapCanvasText(ctx, row.value, 76, curY + 62, 1052, 28, maxLines);
+        curY += bh + 12;
+      });
+
+      // Footer
+      ctx.fillStyle = "#52615b";
+      ctx.font = '700 18px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText("翰林版五上社會第四單元〈土地的利用與變遷〉｜ 順應 uraw・遵循 Gaga・守護 rgyax ru gong", 60, 834);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const safeName = studentName.replace(/[\\/:*?"<>|\s]+/g, "_");
+      const fileName = `金岳探究站_${stationId}_${safeName}.png`;
+
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      if (statusBox) {
+        statusBox.innerHTML = `<div class="fb ok" style="margin-top:10px;">✓ 已為 <strong>${escapeHtml(studentName)}</strong> 產生並下載圖卡（<code>${escapeHtml(fileName)}</code>）！現在請點右側「開啟 Padlet」按鈕上傳到 <strong>${cfg.sectionTitle}</strong> 區段。</div>`;
+      }
+      if (previewBox) {
+        previewBox.innerHTML = `
+          <div class="padlet-preview-wrap">
+            <div style="font-size:.86rem;color:var(--muted);font-weight:700;">圖卡預覽（若平板未自動下載，可直接長按下方圖片儲存）：</div>
+            <img src="${dataUrl}" alt="${escapeHtml(cfg.stationLabel)}學習紀錄圖卡預覽" />
+          </div>
+        `;
+      }
+    }
+
+    /* ============================================================
        7. 魔法棒母語語音播放器（族語E樂園官方真人發音）
        ============================================================ */
     let activeAudio = null;
@@ -4007,6 +4333,13 @@
         return;
       }
 
+      // 下載本站 PNG 紀錄圖卡
+      const dlRecBtn = e.target.closest("[data-download-record]");
+      if (dlRecBtn) {
+        downloadStationRecordPNG(dlRecBtn.dataset.downloadRecord);
+        return;
+      }
+
       // 暖身檢查
       const warmBtn = e.target.closest("[data-check-warm]");
       if (warmBtn) {
@@ -4080,7 +4413,29 @@
       }
     });
 
+    document.addEventListener("input", (e) => {
+      const nameEl = e.target.closest("[data-record-name]");
+      if (nameEl) {
+        state.certName = nameEl.value;
+        saveState();
+        return;
+      }
+      const noteEl = e.target.closest("[data-record-note]");
+      if (noteEl) {
+        const sid = noteEl.dataset.recordNote;
+        if (!state.stationNotes) state.stationNotes = {};
+        state.stationNotes[sid] = noteEl.value;
+        saveState();
+      }
+    });
+
     document.addEventListener("change", (e) => {
+      const grpEl = e.target.closest("[data-record-group]");
+      if (grpEl) {
+        state.groupName = grpEl.value;
+        saveState();
+        return;
+      }
       const predEl = e.target.closest("[data-pred]");
       if (predEl) {
         const id = predEl.dataset.pred;
